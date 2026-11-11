@@ -1800,25 +1800,25 @@ When an interrupt signal is asserted, the hardware CPU core and the operating sy
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Dev as Hardware Device / MMU / Timer
-    participant CPU as CPU Execution Core
-    participant Kernel as OS Kernel / Interrupt Vector Table
-    participant ISR as Interrupt Service Routine (ISR)
-    participant PCB as Process Control Block (PCB)
+    actor Dev as "Hardware Device / MMU / Timer"
+    participant CPU as "CPU Execution Core"
+    participant Kernel as "OS Kernel / Interrupt Vector Table"
+    participant ISR as "Interrupt Service Routine (ISR)"
+    participant PCB as "Process Control Block (PCB)"
 
     Dev->>CPU: Asserts Hardware Interrupt Signal (IRQ line)
-    CPU->>Kernel: Pauses instruction cycle; fetches Interrupt Vector ID
-    Kernel->>PCB: ATOMIC STATE SAVE: Saves Program Counter, Status Flags, Registers
+    CPU->>Kernel: Pauses instruction cycle and fetches Interrupt Vector ID
+    Kernel->>PCB: ATOMIC STATE SAVE - Saves Program Counter, Status Flags, Registers
     Kernel->>ISR: Dispatches execution to specific ISR address
     Note over ISR: Services device request, transfers buffer, or logs trap
     alt Recoverable Event (I/O Finished / Page Loaded)
         ISR->>Kernel: Acknowledges completion (EOI signal)
-        Kernel->>PCB: Restores saved process registers & Program Counter
+        Kernel->>PCB: Restores saved process registers and Program Counter
         Kernel->>CPU: Resumes interrupted program execution
     else Non-Recoverable Fault (Segmentation Fault / Divide by Zero)
         ISR->>Kernel: Flags unrecoverable exception
-        Kernel->>Kernel: Instantiates OS error dialog / dumps core file
-        Kernel->>PCB: Updates process state to FINISHED; reclaims memory & handles
+        Kernel->>Kernel: Instantiates OS error dialog or dumps core file
+        Kernel->>PCB: Updates process state to FINISHED, reclaims memory and handles
     end
 ```
 

@@ -16,7 +16,7 @@ This skill orchestrates the end-to-end transformation of raw course materials (P
 | **Phase 1: Ingest & Audit** | Audit page count, flag visual/hybrid slides, extract verbatim text | `node .agents/skills/pdf-extractor/scripts/extract_document.js` |
 | **Phase 2: Author & Enrich** | Full code blocks, LaTeX math, Mermaid diagrams, extra callouts | Native multimodal inspection via `read_file` |
 | **Phase 3: Merge & Align** | Integrate into course master note, renumber headings, sync links | `node .agents/skills/rearrange-topics/scripts/rearrange.js` |
-| **Phase 4: Sync & Validate** | Update `knowledge_Y1.md` / `knowledge_Y2.md`, validate link anchors | `node .agents/skills/update-knowledge/scripts/validate_links.js` |
+| **Phase 4: Sync & Validate** | Update `knowledge_Y1.md` / `knowledge_Y2.md`, validate link anchors, lint Mermaid diagrams | `validate_links.js` & `lint_mermaid.js` |
 
 ---
 
@@ -94,7 +94,12 @@ This skill orchestrates the end-to-end transformation of raw course materials (P
    node .agents/skills/update-knowledge/scripts/validate_links.js
    ```
    - Verifies 100% of newly added wikilinks resolve to valid headings. Use `--fix` to auto-repair drifted anchors.
-4. **Intermediate Cleanup Audit**:
+4. **Automated Headless Mermaid Validation**:
+   ```bash
+   node .agents/skills/obsidian-markdown/scripts/lint_mermaid.js "<path-to-master-note>"
+   ```
+   - Validates all Mermaid diagrams against the official headless Mermaid compiler before concluding the note.
+5. **Intermediate Cleanup Audit**:
    - Audit scratch or temp files generated during extraction and present deletion breakdown to user before removing.
 
 ---

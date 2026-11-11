@@ -1,0 +1,11 @@
+{
+  "name": "obsidian-markdown-scripts",
+  "version": "1.0.0",
+  "description": "Validation and linting tools for Obsidian Markdown",
+  "main": "scripts/lint_mermaid.js",
+  "type": "module",
+  "dependencies": {
+    "jsdom": "^26.0.0",
+    "mermaid": "^11.4.1"
+  }
+}

@@ -170,9 +170,17 @@ To prevent syntax and rendering errors in Obsidian and Quartz, you must strictly
    - Stereotypes for classes must ALWAYS be placed INSIDE the class definition braces (e.g. `class Sale { <<abstract>> ... }`). Placing them on a separate line outside the class causes Mermaid runtime parser crashes.
 4. **Always Quote Edge / Link Labels with Parentheses**:
    - In flowcharts, if an arrow label contains parentheses, colons, or slashes, you MUST wrap the label in double quotes: `A -->|"Label (with parens)"| B` or `A ==>|"Protocol (TCP/IP)"| B`. Unquoted parentheses inside `|...|` trigger instant syntax errors.
-4. **No Markdown Lists in Node Labels (Unsupported markdown: list)**:
+5. **No Markdown Lists in Node Labels (Unsupported markdown: list)**:
    - Node labels and titles must not contain text that parses as a Markdown list item (e.g., text starting with `- `, `* `, `+ `, or `1. `).
    - If a numbered label is needed, escape the period with a backslash (e.g. `Step1["1\. Classification"]`) or use a colon (e.g. `Step1[1: Classification]`).
+6. **No Semicolons in Sequence Diagrams**:
+   - In sequence diagrams, semicolons `;` act as statement terminators in the Jison grammar. Placing raw semicolons in message text (e.g., `CPU->>Kernel: Pause; fetch ID`) crashes the parser. Use natural conjunctions (`and` or `,`) instead.
+7. **Automated Headless AST Validation**:
+   - Whenever authoring or updating notes containing Mermaid diagrams, run:
+     ```bash
+     node .agents/skills/obsidian-markdown/scripts/lint_mermaid.js "<path/to/note.md>"
+     ```
+   - This validates diagrams against the official headless Mermaid compiler (`mermaid.parse()` via Node.js + JSDOM), guaranteeing zero runtime errors in Obsidian.
 
 ---
 
