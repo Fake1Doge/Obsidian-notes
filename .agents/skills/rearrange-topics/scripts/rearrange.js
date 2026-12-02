@@ -1,14 +1,49 @@
 const fs = require('fs');
 const path = require('path');
 
-// Helper to clean leading delimiters and trim whitespace from title
 function cleanTitleText(rest) {
     if (!rest) return '';
-    // Strip leading colons, dashes, dots, and spaces
     return rest.replace(/^[\:\-\.\s]+/, '').trim();
 }
 
-// Vault-wide wikilink synchronizer
+// Resolve vault root by walking upward for .agents or .git, falling back to process.cwd()
+function findVaultRoot(startPath) {
+    let dir = path.resolve(fs.statSync(startPath).isDirectory() ? startPath : path.dirname(startPath));
+    while (true) {
+        if (fs.existsSync(path.join(dir, '.agents')) || fs.existsSync(path.join(dir, '.git'))) {
+            return dir;
+        }
+        const parent = path.dirname(dir);
+        if (parent === dir) break;
+        dir = parent;
+    }
+    return process.cwd();
+}
+
+// Track fenced code blocks (supports variable-length ``` or ~~~ fences)
+function updateFenceState(line, fenceState) {
+    const trimmed = line.trim();
+    const match = trimmed.match(/^(`{3,}|~{3,})/);
+    if (!match) return fenceState;
+    const marker = match[1];
+    const ch = marker[0];
+    const len = marker.length;
+
+    if (!fenceState) {
+        return { ch, len };
+    }
+    if (fenceState.ch === ch && len >= fenceState.len && trimmed === marker) {
+        return null;
+    }
+    return fenceState;
+}
+
+// Check if a standalone integer looks like a calendar year (e.g., 2024, 2026) rather than a topic number
+function isLikelyYear(numStr) {
+    return /^\d{4}$/.test(numStr) && parseInt(numStr, 10) >= 1900 && parseInt(numStr, 10) <= 2100;
+}
+
+// Vault-wide wikilink synchronizer (code-fence aware, preserves CRLF/LF)
 function syncVaultWikilinks(workspaceRoot, targetFilePath, headingRenames) {
     if (headingRenames.size === 0) return;
 
@@ -18,21 +53,15 @@ function syncVaultWikilinks(workspaceRoot, targetFilePath, headingRenames) {
     const baseWithExt = path.basename(targetAbs);
     const baseNoExt = path.basename(targetAbs, '.md');
 
-    // Possible note target names in wikilinks
-    const targetNames = new Set([
-        relWithExt,
-        relNoExt,
-        baseWithExt,
-        baseNoExt
-    ]);
+    const targetNames = new Set([relWithExt, relNoExt, baseWithExt, baseNoExt]);
+    const IGNORED_DIRS = new Set(['node_modules', 'scratch', 'extra', 'extras']);
 
-    // Scan target directory and knowledge bases
     function getMdFiles(dir) {
         let results = [];
         if (!fs.existsSync(dir)) return results;
         const entries = fs.readdirSync(dir, { withFileTypes: true });
         for (const entry of entries) {
-            if (entry.name.startsWith('.') || entry.name === 'node_modules') continue;
+            if (entry.name.startsWith('.') || IGNORED_DIRS.has(entry.name.toLowerCase())) continue;
             const fullPath = path.join(dir, entry.name);
             if (entry.isDirectory()) {
                 results = results.concat(getMdFiles(fullPath));
@@ -48,43 +77,55 @@ function syncVaultWikilinks(workspaceRoot, targetFilePath, headingRenames) {
     let filesModified = 0;
 
     for (const file of mdFiles) {
-        let fileContent = fs.readFileSync(file, 'utf8');
+        const raw = fs.readFileSync(file, 'utf8');
+        const hasCRLF = raw.includes('\r\n');
+        const lines = raw.replace(/\r\n/g, '\n').split('\n');
         const isSelf = path.resolve(file) === targetAbs;
         let modified = false;
+        let fenceState = null;
 
-        // Process wikilinks
         const wikilinkPattern = /\[\[([^[\]]+)\]\]/g;
-        let newContent = fileContent.replace(wikilinkPattern, (match, inner) => {
-            const parts = inner.split(/\\?\|/);
-            const linkPart = parts[0].trim();
-            const aliasPart = parts.length > 1 ? parts.slice(1).join('|').trim() : null;
 
-            const hashIdx = linkPart.indexOf('#');
-            if (hashIdx === -1) return match; // No anchor
-
-            const notePart = linkPart.substring(0, hashIdx).trim();
-            const anchorPart = linkPart.substring(hashIdx + 1).replace(/\\+$/, '').trim();
-
-            const isMatchingTarget = isSelf 
-                ? (notePart === '' || targetNames.has(notePart))
-                : targetNames.has(notePart);
-
-            if (isMatchingTarget && headingRenames.has(anchorPart)) {
-                const newAnchor = headingRenames.get(anchorPart);
-                totalUpdatedLinks++;
-                modified = true;
-                const escapedPipe = match.includes('\\|') ? '\\|' : '|';
-                const newInner = aliasPart !== null
-                    ? `${linkPart.substring(0, hashIdx)}#${newAnchor}${escapedPipe}${aliasPart}`
-                    : `${linkPart.substring(0, hashIdx)}#${newAnchor}`;
-                return `[[${newInner}]]`;
+        for (let i = 0; i < lines.length; i++) {
+            const nextFence = updateFenceState(lines[i], fenceState);
+            if (nextFence !== fenceState) {
+                fenceState = nextFence;
+                continue;
             }
+            if (fenceState) continue;
 
-            return match;
-        });
+            lines[i] = lines[i].replace(wikilinkPattern, (match, inner) => {
+                const parts = inner.split(/\\?\|/);
+                const linkPart = parts[0].trim();
+                const aliasPart = parts.length > 1 ? parts.slice(1).join('|').trim() : null;
+
+                const hashIdx = linkPart.indexOf('#');
+                if (hashIdx === -1) return match;
+
+                const notePart = linkPart.substring(0, hashIdx).trim();
+                const anchorPart = linkPart.substring(hashIdx + 1).replace(/\\+$/, '').trim();
+                if (anchorPart.startsWith('^')) return match; // Block IDs are not heading anchors
+
+                const isMatchingTarget = isSelf
+                    ? (notePart === '' || targetNames.has(notePart))
+                    : targetNames.has(notePart);
+
+                if (isMatchingTarget && headingRenames.has(anchorPart)) {
+                    const newAnchor = headingRenames.get(anchorPart);
+                    totalUpdatedLinks++;
+                    modified = true;
+                    const escapedPipe = match.includes('\\|') ? '\\|' : '|';
+                    const newInner = aliasPart !== null
+                        ? `${linkPart.substring(0, hashIdx)}#${newAnchor}${escapedPipe}${aliasPart}`
+                        : `${linkPart.substring(0, hashIdx)}#${newAnchor}`;
+                    return `[[${newInner}]]`;
+                }
+                return match;
+            });
+        }
 
         if (modified) {
-            fs.writeFileSync(file, newContent, 'utf8');
+            fs.writeFileSync(file, lines.join(hasCRLF ? '\r\n' : '\n'), 'utf8');
             filesModified++;
             console.log(`  🔗 Synced updated heading links in: ${path.relative(workspaceRoot, file)}`);
         }
@@ -103,11 +144,9 @@ function rearrangeHeadings(filePath, options = {}) {
 
     let content = fs.readFileSync(filePath, 'utf8');
     const hasCRLF = content.includes('\r\n');
-    // Normalize newlines before splitting
     content = content.replace(/\r\n/g, '\n');
     const lines = content.split('\n');
 
-    // Categories of valid prefixes
     const LECTURE_PREFIXES = new Set([
         'chapter', 'topic', 'week', 'lecture', 'module', 'unit', 'part', 'section'
     ]);
@@ -116,114 +155,98 @@ function rearrangeHeadings(filePath, options = {}) {
     ]);
     const VALID_PREFIXES = new Set([...LECTURE_PREFIXES, ...SPECIAL_PREFIXES]);
 
-    // Regexes for parsing
-    // 1. Heading with a prefix word and number: e.g. "Chapter 1: Title" or "Lab 2 - Title"
     const prefixNumberRegex = /^\s*([A-Za-z]+)\s+(\d+(?:\.\d+)*)([\:\-\.\s]+.*)?$/;
-    // 2. Heading with just a number: e.g. "1.1 Title" or "2 Title"
     const justNumberRegex = /^\s*(\d+(?:\.\d+)*)([\:\-\.\s]+.*)?$/;
 
-    let inCodeBlock = false;
-    let inFrontMatter = false;
+    let fenceState = null;
+    let inFrontMatter = lines.length > 0 && lines[0].trim() === '---';
     const matches = [];
     const lecturePrefixCounts = {};
 
-    // Check if the file starts with frontmatter
-    if (lines.length > 0 && lines[0].trim() === '---') {
-        inFrontMatter = true;
-    }
-
-    // First pass: scan all lines to find numbered headings and count lecture prefixes
+    // First pass: scan numbered headings and count Level-1 lecture prefixes
     for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
-        
-        // Handle frontmatter toggle
+
         if (inFrontMatter && i > 0 && line.trim() === '---') {
             inFrontMatter = false;
             continue;
         }
         if (inFrontMatter) continue;
 
-        if (line.trim().startsWith('```')) {
-            inCodeBlock = !inCodeBlock;
+        const nextFence = updateFenceState(line, fenceState);
+        if (nextFence !== fenceState) {
+            fenceState = nextFence;
             continue;
         }
-        if (inCodeBlock) continue;
+        if (fenceState) continue;
 
-        // Check if line starts with hashes
         const headingMatch = line.match(/^(#+)\s+(.*)$/);
-        if (headingMatch) {
-            const hashes = headingMatch[1];
-            const level = hashes.length;
-            const titlePart = headingMatch[2].trim();
+        if (!headingMatch) continue;
 
-            let parsed = null;
+        const hashes = headingMatch[1];
+        const level = hashes.length;
+        const titlePart = headingMatch[2].trim();
 
-            // Attempt to match with prefix and number
-            const matchA = titlePart.match(prefixNumberRegex);
-            if (matchA) {
-                const prefix = matchA[1];
-                const prefixLower = prefix.toLowerCase();
-                if (VALID_PREFIXES.has(prefixLower)) {
+        let parsed = null;
+        const matchA = titlePart.match(prefixNumberRegex);
+        if (matchA) {
+            const prefix = matchA[1];
+            const prefixLower = prefix.toLowerCase();
+            if (VALID_PREFIXES.has(prefixLower)) {
+                // At sublevels (>1), preserve special labels like "Step 1:" or "Part 1:" unless dotted (e.g., 1.1)
+                if (level === 1 || (LECTURE_PREFIXES.has(prefixLower) && matchA[2].includes('.'))) {
                     parsed = {
                         hasPrefix: true,
-                        prefix: prefix,
-                        prefixLower: prefixLower,
+                        prefix,
+                        prefixLower,
                         numStr: matchA[2],
-                        rest: matchA[3] || ""
+                        rest: matchA[3] || ''
                     };
                 }
             }
+        }
 
-            // If prefix not valid/matched, check if it starts with just a number
-            if (!parsed) {
-                const matchB = titlePart.match(justNumberRegex);
-                if (matchB) {
+        if (!parsed) {
+            const matchB = titlePart.match(justNumberRegex);
+            if (matchB && !isLikelyYear(matchB[1])) {
+                // Only renumber level 1 unprefixed headings or dotted/numbered subtopics (e.g., 1.1 or 1. Overview)
+                if (level === 1 || matchB[1].includes('.') || /^[\:\-\.\)]/.test((matchB[2] || '').trim())) {
                     parsed = {
                         hasPrefix: false,
-                        prefix: "",
-                        prefixLower: "",
+                        prefix: '',
+                        prefixLower: '',
                         numStr: matchB[1],
-                        rest: matchB[2] || ""
+                        rest: matchB[2] || ''
                     };
                 }
             }
+        }
 
-            if (parsed) {
-                // If it is a level 1 heading and falls under LECTURE_PREFIXES or has no prefix
-                if (level === 1) {
-                    if (!parsed.hasPrefix || LECTURE_PREFIXES.has(parsed.prefixLower)) {
-                        const p = parsed.hasPrefix ? parsed.prefixLower : 'chapter';
-                        lecturePrefixCounts[p] = (lecturePrefixCounts[p] || 0) + 1;
-                    }
-                }
-                matches.push({
-                    index: i,
-                    level: level,
-                    parsed: parsed,
-                    hashes: hashes,
-                    originalHeading: titlePart
-                });
+        if (parsed) {
+            if (level === 1 && (!parsed.hasPrefix || LECTURE_PREFIXES.has(parsed.prefixLower))) {
+                const p = parsed.hasPrefix ? parsed.prefixLower : 'chapter';
+                lecturePrefixCounts[p] = (lecturePrefixCounts[p] || 0) + 1;
             }
+            matches.push({
+                index: i,
+                level,
+                parsed,
+                hashes,
+                originalHeading: titlePart
+            });
         }
     }
 
-    // Determine the most common lecture prefix
-    let mostCommonLecturePrefix = '';
+    let mostCommonLecturePrefix = 'Chapter';
     let maxCount = 0;
     for (const [prefix, count] of Object.entries(lecturePrefixCounts)) {
         if (count > maxCount) {
             maxCount = count;
-            mostCommonLecturePrefix = prefix;
+            mostCommonLecturePrefix = prefix.charAt(0).toUpperCase() + prefix.slice(1);
         }
     }
 
-    if (mostCommonLecturePrefix) {
-        mostCommonLecturePrefix = mostCommonLecturePrefix.charAt(0).toUpperCase() + mostCommonLecturePrefix.slice(1);
-    } else {
-        mostCommonLecturePrefix = 'Chapter'; // Default fallback
-    }
-
-    // Second pass: renumber headings sequentially and hierarchically
+    // Second pass: sequential hierarchical renumbering
     const currentNums = Array(10).fill(0);
     let lectureCounter = 0;
     const specialCounters = {};
@@ -231,61 +254,43 @@ function rearrangeHeadings(filePath, options = {}) {
     let subtopicRenumberedCount = 0;
     const specialStats = {};
     const headingRenames = new Map();
+    const seenHeadings = new Set();
+    const duplicateWarnings = [];
 
     for (const item of matches) {
         const { index, level, parsed, hashes, originalHeading } = item;
-
-        if (level >= currentNums.length) {
-            continue; // Ignore excessively deep headings
-        }
+        if (level >= currentNums.length) continue;
 
         let newHeadingTitle = '';
 
         if (level === 1) {
-            // Main topic heading (Level 1)
             let chosenPrefix = '';
             let assignedNumber = 0;
 
             if (!parsed.hasPrefix || LECTURE_PREFIXES.has(parsed.prefixLower)) {
-                // Lecture topic
                 lectureCounter++;
                 assignedNumber = lectureCounter;
                 chosenPrefix = mostCommonLecturePrefix;
             } else if (SPECIAL_PREFIXES.has(parsed.prefixLower)) {
-                // Special section (Lab, Assignment, etc.)
                 const pLower = parsed.prefixLower;
                 specialCounters[pLower] = (specialCounters[pLower] || 0) + 1;
                 assignedNumber = specialCounters[pLower];
-                // Keep original prefix name properly capitalized
                 chosenPrefix = parsed.prefix.charAt(0).toUpperCase() + parsed.prefix.slice(1).toLowerCase();
-                
                 specialStats[chosenPrefix] = (specialStats[chosenPrefix] || 0) + 1;
             }
 
-            // Set current level 1 number and reset child levels
             currentNums[1] = assignedNumber;
-            for (let i = 2; i < currentNums.length; i++) {
-                currentNums[i] = 0;
-            }
+            for (let i = 2; i < currentNums.length; i++) currentNums[i] = 0;
 
             const cleanTitle = cleanTitleText(parsed.rest);
             newHeadingTitle = `${chosenPrefix} ${assignedNumber}${cleanTitle ? ': ' + cleanTitle : ''}`;
             lines[index] = `${hashes} ${newHeadingTitle}`;
             mainTopicRenumberedCount++;
         } else {
-            // Subtopic heading (Level > 1)
             currentNums[level]++;
-
-            // Reset all levels below the current level to 0
-            for (let i = level + 1; i < currentNums.length; i++) {
-                currentNums[i] = 0;
-            }
-
-            // Ensure parent levels are initialized to at least 1 if they are 0
+            for (let i = level + 1; i < currentNums.length; i++) currentNums[i] = 0;
             for (let i = 1; i < level; i++) {
-                if (currentNums[i] === 0) {
-                    currentNums[i] = 1;
-                }
+                if (currentNums[i] === 0) currentNums[i] = 1;
             }
 
             const cleanTitle = cleanTitleText(parsed.rest);
@@ -294,6 +299,11 @@ function rearrangeHeadings(filePath, options = {}) {
             lines[index] = `${hashes} ${newHeadingTitle}`;
             subtopicRenumberedCount++;
         }
+
+        if (seenHeadings.has(newHeadingTitle)) {
+            duplicateWarnings.push(newHeadingTitle);
+        }
+        seenHeadings.add(newHeadingTitle);
 
         if (originalHeading !== newHeadingTitle) {
             headingRenames.set(originalHeading, newHeadingTitle);
@@ -305,14 +315,15 @@ function rearrangeHeadings(filePath, options = {}) {
         for (const [oldH, newH] of headingRenames) {
             console.log(`   "${oldH}" -> "${newH}"`);
         }
+        if (duplicateWarnings.length > 0) {
+            console.warn(`[Warning] Duplicate heading anchors detected: ${duplicateWarnings.join(', ')}`);
+        }
         return;
     }
 
-    // Write back with appropriate newline
     const joinChar = hasCRLF ? '\r\n' : '\n';
     fs.writeFileSync(filePath, lines.join(joinChar), 'utf8');
 
-    // Build detailed stats output
     let statsStr = `${lectureCounter} lecture topics (using prefix '${mostCommonLecturePrefix}')`;
     const specialParts = Object.entries(specialStats).map(([pref, cnt]) => `${cnt} ${pref}s`);
     if (specialParts.length > 0) {
@@ -321,9 +332,12 @@ function rearrangeHeadings(filePath, options = {}) {
 
     console.log(`Success: Renumbered ${mainTopicRenumberedCount} main topics (${statsStr}) and ${subtopicRenumberedCount} subtopics sequentially.`);
 
-    // Perform two-way link synchronization across vault if enabled
+    if (duplicateWarnings.length > 0) {
+        console.warn(`[Warning] Duplicate heading anchors detected (Obsidian/Quartz anchors may collide): ${duplicateWarnings.join(', ')}`);
+    }
+
     if (!options.noSync && headingRenames.size > 0) {
-        const workspaceRoot = process.cwd();
+        const workspaceRoot = findVaultRoot(filePath);
         syncVaultWikilinks(workspaceRoot, filePath, headingRenames);
     }
 }
@@ -336,7 +350,7 @@ const options = {
 const fileArgs = rawArgs.filter(a => !a.startsWith('--'));
 
 if (fileArgs.length !== 1) {
-    console.error("Usage: node rearrange.js <file-path> [--no-sync] [--dry-run]");
+    console.error('Usage: node rearrange.js <file-path> [--no-sync] [--dry-run]');
     process.exit(1);
 }
 

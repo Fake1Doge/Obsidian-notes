@@ -90,18 +90,19 @@ See [CALLOUTS.md](references/CALLOUTS.md) for the full list with aliases, nestin
 ```yaml
 ---
 title: My Note
-date: 2024-01-15
+course_code: CCA201
+course_name: Operating Systems
+course_type: core   # core | field-elective | free-module
+semester: Y2S1
 tags:
   - project
   - active
 aliases:
   - Alternative Name
-cssclasses:
-  - custom-class
 ---
 ```
 
-Default properties: `tags` (searchable labels), `aliases` (alternative note names for link suggestions), `cssclasses` (CSS classes for styling).
+Default properties: `tags` (searchable labels), `aliases` (alternative note names for link suggestions), `cssclasses` (CSS classes for styling). For course notes, include `course_type` (`core`, `field-elective`, or `free-module`) so knowledge-base routing is unambiguous.
 
 See [PROPERTIES.md](references/PROPERTIES.md) for all property types, tag syntax rules, and advanced usage.
 
@@ -180,6 +181,7 @@ To prevent syntax and rendering errors in Obsidian and Quartz, you must strictly
      ```bash
      node .agents/skills/obsidian-markdown/scripts/lint_mermaid.js "<path/to/note.md>"
      ```
+   - Pass `--strict` to also flag unescaped `|` in table wikilinks (Quartz compatibility) and LaTeX/backticks inside headings.
    - This validates diagrams against the official headless Mermaid compiler (`mermaid.parse()` via Node.js + JSDOM), guaranteeing zero runtime errors in Obsidian.
 
 ---

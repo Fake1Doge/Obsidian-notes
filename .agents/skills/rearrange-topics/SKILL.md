@@ -5,52 +5,34 @@ description: Rearranges and renumbers headings like 'Chapter X' or 'Topic Y' seq
 
 # Rearrange Topics Skill
 
-This skill renumbers topic and chapter headings in a markdown file so they are sequential, without gaps. It automatically handles multiple content types (e.g., lectures, labs, tutorials, assignments, appendices) by grouping them into independent numbering sequences and formatting subheadings hierarchically.
+Sequentially renumbers chapter/topic and special-section headings in a course master note, aligns hierarchical subtopics (`## X.Y`, `### X.Y.Z`), and automatically propagates updated heading anchors to all incoming wikilinks across the vault.
 
-## How to Use
+---
 
-Run the bundled script on the target markdown file:
+## Usage
 
 ```bash
+# Renumber headings and sync incoming vault wikilinks:
 node .agents/skills/rearrange-topics/scripts/rearrange.js "<path-to-markdown-file>"
+
+# Preview changes without writing files:
+node .agents/skills/rearrange-topics/scripts/rearrange.js "<path-to-markdown-file>" --dry-run
+
+# Renumber without scanning/updating other vault notes:
+node .agents/skills/rearrange-topics/scripts/rearrange.js "<path-to-markdown-file>" --no-sync
 ```
 
-### Automatic Two-Way Vault Link Synchronization
-When headings in a master note are renumbered (e.g., `Chapter 1: ...` or `## 1.5 ...`), `rearrange.js` **automatically scans and updates all incoming wikilinks** across `knowledge_Y1.md`, `knowledge_Y2.md`, and other vault notes pointing to those headings. This eliminates broken anchors caused by renumbering.
-- **Preview mode (`--dry-run`)**: Preview renumbering changes without modifying files:
-  ```bash
-  node .agents/skills/rearrange-topics/scripts/rearrange.js "<path-to-markdown-file>" --dry-run
-  ```
-- **Skip link sync (`--no-sync`)**: Renumber headings without propagating link updates across other notes:
-  ```bash
-  node .agents/skills/rearrange-topics/scripts/rearrange.js "<path-to-markdown-file>" --no-sync
-  ```
-
 ---
 
-## Prefix System & Hierarchy Alignment
+## Prefix & Hierarchy Rules
 
-### 1. Advanced Multi-Sequence Prefix System
-The script categorizes prefixes into two groups:
-1. **Lecture Topic Synonyms** (standardized automatically to the most common prefix in the file, e.g., `Chapter` or `Topic`):
+1. **Lecture Topic Prefixes** *(normalized to the most common prefix in the file, defaulting to `Chapter`)*:
    - `Chapter`, `Topic`, `Week`, `Lecture`, `Part`, `Section`, `Module`, `Unit`
-2. **Special Section Prefixes** (retain their original prefix name and are numbered in their own independent, separate sequence):
+2. **Special Section Prefixes** *(kept distinct and numbered in independent sequences)*:
    - `Lab`, `Tutorial`, `Assignment`, `Appendix`, `Project`, `Step`
-
-### 2. Hierarchy Alignment for Subtopics
-When any level 1 heading is processed (lecture topic or special section), it sets the baseline for all level > 1 subtopics beneath it.
-- **Example**:
-  - `# Chapter 1: Structured Data` (Lecture 1)
-    - `## 1.1 Abstract Data Types`
-  - `# Lab 1: Pointer Practice` (Lab 1 - starts a new independent sequence)
-    - `## 1.1 Syntax` (Subtopics under Lab 1 align automatically to Lab 1's number)
-  - `# Chapter 2: Object Basics` (Lecture 2)
-    - `## 2.1 Constructors` (Subtopics align to Chapter 2's number)
-
----
-
-## Agent Instructions
-1. **Trigger Frequency**: Run this script **immediately after writing or updating each topic** in the master markdown note.
-2. **Execution**: Run using `node .agents/skills/rearrange-topics/scripts/rearrange.js "<path-to-file>"`.
-3. **Consistency Check**: Verify that all main headings share the consistent prefix (e.g. `Chapter X: [Title]`) and all subheadings follow hierarchical numbering (`## X.Y [Subtitle]`).
-4. **Verification**: Confirm that the script logs indicate a successful run with the correct number of renumbered headings and synced wikilinks.
+3. **Subtopic Alignment**:
+   - Any level $> 1$ numbered subheading (e.g., `## 1.5 Title`, `### 2.1.3 Sub`) aligns to its parent Level 1 heading's assigned number.
+   - Non-prefix headings like `### 2026 Overview` (4-digit years) or prose headings without numbers are left untouched.
+4. **Two-Way Vault Link Sync**:
+   - Automatically detects the vault root (nearest parent containing `.agents` or `.git`) and updates incoming `[[Note#Old Heading]]` links across vault Markdown files (skipping fenced code blocks and `Extra/`/`scratch/` directories).
+   - Warns if independent sequences (e.g., `# Chapter 1` and `# Lab 1`) produce duplicate subheading anchors (such as two identical `## 1.1 Overview` headings) that would collide in Obsidian/Quartz.

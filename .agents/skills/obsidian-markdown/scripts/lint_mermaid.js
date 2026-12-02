@@ -2,29 +2,20 @@
 /**
  * Headless Mermaid AST Validator via Node.js + JSDOM + Official Mermaid Compiler
  *
- * Compiles Mermaid diagrams directly using Mermaid's official Jison parser in a
- * headless browser DOM environment. Guarantees 100% AST parse compliance with Obsidian.
- *
  * Usage:
- *   node .agents/skills/obsidian-markdown/scripts/lint_mermaid.js [fileOrDir]
- *
- * Examples:
- *   node .agents/skills/obsidian-markdown/scripts/lint_mermaid.js "Y2S1/CCA201 Operating Systems.md"
- *   node .agents/skills/obsidian-markdown/scripts/lint_mermaid.js .
+ *   node .agents/skills/obsidian-markdown/scripts/lint_mermaid.js [fileOrDir ...] [--strict]
  */
 
 import fs from 'fs';
 import path from 'path';
 import { JSDOM } from 'jsdom';
 
-// 1. Initialize Headless Browser DOM for Mermaid Jison parser
 const dom = new JSDOM('<!DOCTYPE html><html><body></body></html>');
 global.window = dom.window;
 global.document = dom.window.document;
 global.DOMParser = dom.window.DOMParser;
 global.XMLSerializer = dom.window.XMLSerializer;
 
-// 2. Import Mermaid dynamically once DOM globals are registered
 const { default: mermaid } = await import('mermaid');
 mermaid.initialize({
   startOnLoad: false,
@@ -32,14 +23,13 @@ mermaid.initialize({
   securityLevel: 'loose'
 });
 
-// Helper to find all markdown files recursively
+const IGNORED_DIRS = new Set(['node_modules', '.venv', '.git', '.obsidian', 'scratch', '.system_generated', 'extra', 'extras']);
+
 function findMarkdownFiles(dir, files = []) {
   const entries = fs.readdirSync(dir, { withFileTypes: true });
   for (const entry of entries) {
     if (entry.isDirectory()) {
-      if (['node_modules', '.venv', '.git', '.obsidian', 'scratch', '.system_generated'].includes(entry.name)) {
-        continue;
-      }
+      if (IGNORED_DIRS.has(entry.name.toLowerCase())) continue;
       findMarkdownFiles(path.join(dir, entry.name), files);
     } else if (entry.isFile() && entry.name.endsWith('.md')) {
       files.push(path.join(dir, entry.name));
@@ -48,54 +38,123 @@ function findMarkdownFiles(dir, files = []) {
   return files;
 }
 
-const targetPath = process.argv[2] || '.';
-let files = [];
+const rawArgs = process.argv.slice(2);
+const strictMode = rawArgs.includes('--strict');
+const targets = rawArgs.filter(a => !a.startsWith('--'));
+if (targets.length === 0) targets.push('.');
 
-if (fs.existsSync(targetPath)) {
+const fileSet = new Set();
+for (const targetPath of targets) {
+  if (!fs.existsSync(targetPath)) {
+    console.error(`Target '${targetPath}' does not exist.`);
+    process.exit(1);
+  }
   const stat = fs.statSync(targetPath);
   if (stat.isDirectory()) {
-    files = findMarkdownFiles(targetPath);
+    findMarkdownFiles(targetPath).forEach(f => fileSet.add(path.resolve(f)));
   } else if (stat.isFile() && targetPath.endsWith('.md')) {
-    files = [targetPath];
+    fileSet.add(path.resolve(targetPath));
   } else {
     console.error(`Target '${targetPath}' is not a markdown file or directory.`);
     process.exit(1);
   }
-} else {
-  console.error(`Target '${targetPath}' does not exist.`);
-  process.exit(1);
 }
 
+const files = Array.from(fileSet);
 let totalBlocks = 0;
 const errors = [];
+const warnings = [];
 const startTime = Date.now();
 
 for (const file of files) {
+  const relFile = path.relative(process.cwd(), file) || file;
   const content = fs.readFileSync(file, 'utf8');
   const lines = content.split(/\r?\n/);
-  let inMermaid = false;
+
+  let outerFence = null; // Tracks non-mermaid fences (including 4-backtick wrappers)
+  let mermaidFence = null;
   let startLine = 0;
   let blockLines = [];
+  let inFrontMatter = lines.length > 0 && lines[0].trim() === '---';
 
   for (let i = 0; i < lines.length; i++) {
     const rawLine = lines[i];
     const trimmed = rawLine.trim();
 
-    if (trimmed.startsWith('```mermaid')) {
-      inMermaid = true;
-      startLine = i + 1; // 1-indexed line of ```mermaid
-      blockLines = [];
-    } else if (inMermaid && trimmed.startsWith('```')) {
-      inMermaid = false;
-      totalBlocks++;
-
-      const diagramCode = blockLines.map(b => b.text).join('\n');
-      await validateDiagram(file, startLine, blockLines, diagramCode);
-
-      blockLines = [];
-    } else if (inMermaid) {
-      blockLines.push({ text: rawLine, lineNum: i + 1 });
+    if (inFrontMatter && i > 0 && trimmed === '---') {
+      inFrontMatter = false;
+      continue;
     }
+    if (inFrontMatter) continue;
+
+    // Check fence opening/closing
+    const fenceMatch = trimmed.match(/^(`{3,}|~{3,})(.*)$/);
+    if (fenceMatch) {
+      const marker = fenceMatch[1];
+      const info = fenceMatch[2].trim().toLowerCase();
+      const ch = marker[0];
+      const len = marker.length;
+
+      if (mermaidFence) {
+        if (ch === mermaidFence.ch && len >= mermaidFence.len && info === '') {
+          totalBlocks++;
+          const diagramCode = blockLines.map(b => b.text).join('\n');
+          await validateDiagram(relFile, startLine, blockLines, diagramCode);
+          mermaidFence = null;
+          blockLines = [];
+        } else {
+          blockLines.push({ text: rawLine, lineNum: i + 1 });
+        }
+        continue;
+      }
+
+      if (outerFence) {
+        if (ch === outerFence.ch && len >= outerFence.len && info === '') {
+          outerFence = null;
+        }
+        continue;
+      }
+
+      if (info === 'mermaid') {
+        mermaidFence = { ch, len };
+        startLine = i + 1;
+        blockLines = [];
+      } else {
+        outerFence = { ch, len };
+      }
+      continue;
+    }
+
+    if (mermaidFence) {
+      blockLines.push({ text: rawLine, lineNum: i + 1 });
+      continue;
+    }
+
+    // Optional strict Quartz/Obsidian hygiene checks outside code blocks
+    if (strictMode && !outerFence) {
+      if (trimmed.startsWith('|') && /\[\[[^[\]]*[^\\]\|[^[\]]*\]\]/.test(rawLine)) {
+        warnings.push({
+          file: relFile,
+          line: i + 1,
+          issue: 'Unescaped "|" inside wikilink in Markdown table (use "\\|" to avoid breaking GFM tables in Quartz)'
+        });
+      }
+      if (/^#+\s+.*(\$[^$]+\$|`[^`]+`)/.test(trimmed)) {
+        warnings.push({
+          file: relFile,
+          line: i + 1,
+          issue: 'Heading contains LaTeX ($) or backticks (`), which weakens wikilink anchor stability'
+        });
+      }
+    }
+  }
+
+  if (mermaidFence) {
+    errors.push({
+      file: relFile,
+      line: startLine,
+      issue: 'Unclosed ```mermaid code block (missing closing fence)'
+    });
   }
 }
 
@@ -116,16 +175,13 @@ async function validateDiagram(file, startLine, blockLines, diagramCode) {
     const errMsg = err.message || err.str || String(err);
     let errorLine = startLine;
 
-    // Extract line offset from Mermaid's parse error: "Parse error on line X:"
     const lineMatch = errMsg.match(/Parse error on line (\d+)/i);
     if (lineMatch) {
-      const offset = parseInt(lineMatch[1], 10);
-      errorLine = startLine + offset;
+      errorLine = startLine + parseInt(lineMatch[1], 10);
     } else if (err.hash && err.hash.line) {
       errorLine = startLine + err.hash.line;
     }
 
-    // Format clean single-line error message
     const firstLine = errMsg.split('\n')[0].trim();
     errors.push({
       file,
@@ -141,7 +197,21 @@ console.log('========================================');
 console.log('    HEADLESS MERMAID AST VALIDATOR      ');
 console.log('========================================');
 console.log(`Audited: ${files.length} file(s), ${totalBlocks} Mermaid diagrams in ${elapsedSec}s.`);
-console.log(`Errors found: ${errors.length}\n`);
+console.log(`Errors found: ${errors.length}`);
+if (strictMode) {
+  console.log(`Strict Markdown/Quartz warnings: ${warnings.length}`);
+}
+console.log('');
+
+if (strictMode && warnings.length > 0) {
+  warnings.slice(0, 30).forEach((w, idx) => {
+    console.log(`[WARN ${idx + 1}] ${w.file}:${w.line} -> ${w.issue}`);
+  });
+  if (warnings.length > 30) {
+    console.log(`...and ${warnings.length - 30} more warnings.`);
+  }
+  console.log('');
+}
 
 if (errors.length > 0) {
   errors.forEach((err, idx) => {
