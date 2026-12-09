@@ -2,6 +2,7 @@
 title: CKS221 Software Architecture and Design
 course_code: CKS221
 course_name: Software Architecture and Design
+course_type: core
 semester: Y2S1
 tags:
   - software-architecture
@@ -2998,127 +2999,238 @@ flowchart LR
    - **Performance, Availability, and Concurrency** are governed by **Component-and-Connector Structures**.
    - **Deployability, Cost, and Governance** are governed by **Allocation Structures**.
 
+---
 
-# Topic 3: Software Design Fundamentals and Issues (Part 1)
+# Topic 3: Software Design Fundamentals and Issues
 
-## 3.1 Software Design Fundamentals and Process
+## 3.1 Bridging Software Architecture and Software Design
+
+While **software architecture** establishes the high-level structural blueprint of a system (its decomposition into major subsystems, component interactions, and quality-attribute trade-offs), **software design** addresses how that architecture is actually translated and implemented into the complete working system.
 
 ### 3.1.1 Software Architecture vs. Software Design
-While **software architecture** defines the high-level structural blueprint, **software design** focuses on how that architecture is implemented into the overall system. This involves:
-- **Coding** and translating structural blueprints into executable modules.
-- **Using specific design patterns** to solve recurring structural and behavioral problems.
-- **Choosing classes, interfaces, functions, and responsibilities**.
-- **Working with specific components and modules**.
 
-A complete **software design** provides a description of:
-- The **software structure** to be implemented.
-- The **data models and structures** used by the system.
-- The **interfaces** between system components.
-- The **algorithms** used (where applicable).
+Software design bridges abstract architectural decisions and executable source code. Specifically, software design involves:
+- **Coding:** Writing concrete program logic that fulfills architectural contracts.
+- **Applying Specific Design Patterns:** Leveraging proven object-oriented and behavioral patterns (e.g., Factory, Observer, Strategy) within components.
+- **Choosing Classes, Interfaces, Functions, and Responsibilities:** Defining exact data types, method signatures, and class boundaries.
+- **Working with Specific Components and Modules:** Selecting off-the-shelf libraries or detailing custom module internals.
 
-The design is developed in stages and revised iteratively throughout development.
+### 3.1.2 Formal Description of Software Design
 
-### 3.1.2 General Model of the Design Process
-The software design process follows an **input–process–output** model where activities are interleaved and interdependent. New information about the design is constantly being generated, which in turn affects previous design decisions and requires modifying the design.
+A comprehensive **software design** serves as an evolving engineering specification describing four primary artifacts:
+1. **The software structure to be implemented** (modules, classes, packages, and hierarchies).
+2. **The data models and structures used by the system** (database schemas, in-memory structures, and records).
+3. **The interfaces between system components** (APIs, function signatures, and protocol contracts).
+4. **The algorithms used** (where non-trivial computational logic is required).
+
+> [!note] Iterative Evolution
+> Software design is **not** a rigid single-pass artifact. It is developed in progressive stages and continuously revised throughout the development lifecycle as new technical insights and constraints emerge.
+
+### 3.1.3 General Model of the Software Design Process
+
+The software design process operates as an **Input–Process–Output** system whose internal activities are deeply **interleaved and interdependent**. New information uncovered in any design activity propagates back and modifies prior design decisions:
 
 ```mermaid
-flowchart LR
-    subgraph Activities["Interleaved Design Activities"]
-        direction TB
-        AD["<b>Architectural Design</b><br/>Identify overall structure, principal components, relationships, and distribution"]
-        ID["<b>Interface Design</b><br/>Define interfaces between system components"]
-        DD["<b>Database Design</b><br/>Design system data structures and database representation"]
-        CD["<b>Component Selection & Design</b><br/>Search for reusable components or design new ones"]
+flowchart TD
+    subgraph Inputs ["Design Inputs"]
+        direction LR
+        IN1["Platform Information"]
+        IN2["Software Requirements"]
+        IN3["Data Descriptions"]
     end
-    Input["Requirements & Constraints"] --> Activities --> Output["Software Design Specification"]
-    Output -.->|"New information modifies previous decisions"| Activities
+
+    subgraph Activities ["Design Activities (Interleaved & Interdependent)"]
+        direction TB
+        AD["Architectural Design"]
+        ID["Interface Design"]
+        DD["Database Design"]
+        CD["Component Selection and Design"]
+
+        AD <--> ID
+        AD <--> DD
+        AD <--> CD
+        ID <--> DD
+        ID <--> CD
+        DD <--> CD
+    end
+
+    subgraph Outputs ["Design Outputs"]
+        direction LR
+        OUT1["System Architecture"]
+        OUT2["Database Design"]
+        OUT3["Interface Specification"]
+        OUT4["Component Descriptions"]
+    end
+
+    Inputs --> Activities
+    Activities --> Outputs
+    Activities -.->|"New Information Generated -> Modify Prior Design"| Activities
 ```
 
-1. **Architectural design**: Identify the overall structure of the system, the principal components (modules/subsystems), their relationships, and how they are distributed.
-2. **Interface design**: Define the interfaces between system components.
-3. **Database design**: Design the system data structures and how these are to be represented in a database.
-4. **Component selection & design**: Search for reusable components or design new software components (providing simple component descriptions while leaving low-level implementation details to programmers).
+Each of the four interleaved design activities fulfills a distinct technical responsibility:
 
-## 3.2 General Design Concepts and Case Study
+| Design Activity | Core Engineering Responsibility | Primary Output |
+| :--- | :--- | :--- |
+| **Architectural Design** | Identify the overall structure of the system, the principal components (modules/subsystems), their relationships, and how they are distributed. | System Architecture |
+| **Interface Design** | Define the precise interfaces, signatures, and contracts between system components. | Interface Specification |
+| **Database Design** | Design the system data structures and specify how these structures are represented and persisted in a database. | Database Design |
+| **Component Selection & Design** | Search for existing reusable components or design new software components; produce a concise component description while leaving fine-grained coding details to programmers. | Component Descriptions |
 
-### 3.2.1 Design as a Problem-Solving Process
-Design is a **problem-solving process** used across all engineering fields. When designing software, it is best to follow four steps:
-1. **Set the goals and constraints**.
-2. **Identify the main problems**.
-3. **Find alternatives**.
-4. **Evaluate potential solutions** to the problems.
+---
 
-### 3.2.2 Case Study: Personalized AI Learning Assistant System (i-learn)
-A university plans to build **i-learn** to integrate in-person classes, online classes, and AI into education—helping every student learn in their own way.
-- **Modules**:
-  - *E-learn* (already developed)
-  - *Student progress tracking* (already developed)
-  - *Personalized learning style recommendation* (to be developed)
-  - *Real-time tutoring via AI chatbot* (to be developed)
-- **Users**: Accessed by **lecturer**, **student**, and **system administrator**.
+## 3.2 General Design Concepts and Problem Solving
 
-Applying the 4-step problem-solving process to **i-learn**:
-1. **Set goals and constraints**:
-   - *Goals*: Provide a holistic personalized learning system to students.
-   - *Constraints*: Limited university budget; must handle $10,000+$ students concurrently; must protect student privacy and academic data.
-2. **Identify the main problems**:
-   - How to personalize content for each student?
-   - Integration with existing systems (i.e., *e-learn*).
-   - Data privacy and performance.
-3. **Find alternatives**:
-   - Rule-based or Machine Learning (ML) model.
-   - Access authorization and data encryption for privacy.
-4. **Evaluate the solutions**:
-   - Hybrid rule-based and ML model + chatbot for better engagement.
-   - Testing and release of the system in phases.
-
-## 3.3 Context of Software Design and the Design Process
-
-### 3.3.1 Software Design in the SDLC
-Design is a critical stage consisting of several activities within the **Software Development Life Cycle (SDLC)**. It is necessary to understand:
-- How design relates to the **analysis stage** and **requirements** of software.
-- How design complements the **implementation stage** and other SDLC stages.
-
-For **i-learn**, this contextual flow looks like:
-1. Input requirements that need to be computerized (conduct feasibility study, interview users to capture needs).
-2. Design the class diagram and other related diagrams.
-3. Build the database to capture records.
-4. Transform each class into corresponding source code.
-5. Test the system and maintain it until it is fully released.
-
-### 3.3.2 High-Level vs. Low-Level Design
-The software design process consists of two main steps:
-1. **Architectural design (high-level design)**: Provides decomposition of software components.
-2. **Detailed design (low-level design)**: Describes the internal behaviour of the components.
+Across all engineering disciplines—civil, mechanical, electrical, and software—**design is fundamentally a problem-solving process**. Rather than jumping directly to code, effective software designers follow a disciplined four-stage problem-solving cycle:
 
 ```mermaid
 flowchart LR
-    P["Planning"] --> A["Analysis"] --> D["Design"] --> I["Implementation"] --> M["Maintenance"]
-    SAD["System Architectural Design"] --> P
-    D -.->|"Consists of"| SWA["Software Architectural Design<br/>Software Detailed Design<br/>Verification of Design"]
+    S1["1: Set the Goals<br/>and Constraints"] --> S2["2: Identify the<br/>Main Problems"]
+    S2 --> S3["3: Find<br/>Alternatives"]
+    S3 --> S4["4: Evaluate Potential<br/>Solutions to the Problems"]
 ```
 
-### 3.3.3 Activities in the Software Design Process
-- **High-level design: System structure (System Architectural Design)**: Design and integrate the network, system interfaces, and system controls (Platform, Programming language, Database, COTS, Utility classes, Network interfaces).
-  - *Why do System Architectural Design before the analysis stage?* It ensures the architecture of the whole system fulfills the quality required in **non-functional requirements** such as:
-    - **Performance** (e.g., depends on network design).
-    - **Reliability** (e.g., control failures do not affect the whole system).
-    - **Security** (e.g., data exchange between different systems is well protected from intruders).
-- **High-level design: Software architecture (Software Architectural Design)**: Design the application architecture, design and integrate the database (System, Sub-systems, Packages/Modules).
-- **Low-level design (Software Detailed Design)**: Design the user interfaces, prototype for design details (Classes/Components, Attributes/Operations, Relationships).
-- **Verification of design**: Check the correctness of the design.
+1. **Set the goals and constraints:** Define what success looks like alongside non-negotiable technical, financial, security, and scalability boundaries.
+2. **Identify the main problems:** Isolate the core architectural, integration, algorithmic, or operational challenges that threaten the goals.
+3. **Find alternatives:** Brainstorm and compare viable candidate architectures, technologies, and mechanisms.
+4. **Evaluate potential solutions:** Assess each alternative against constraints and select/synthesize the optimal solution strategy.
 
-## 3.4 Software Design Principles and Techniques
+### 3.2.1 Case Study: Personalized AI Learning Assistant System (i-learn)
 
-### 3.4.1 The Designer's Principal Task
-The principal task for a designer is to specify the best solution to a problem and produce a description of **how it is to be organized**. This description forms a "plan" used by programmers (the eventual implementers), typically describing:
-- The static structure of the system.
-- Interactions between components.
-- Any data objects.
-- The algorithms to be used.
+Consider a university planning to build **i-learn**, a platform integrating in-person instruction, online classes, and AI tutoring so every student can learn in their own way.
 
-### 3.4.2 Six Fundamental Software Design Techniques (Moore, 2006)
-These techniques form the principles of a good software design methodology, particularly suitable when designing software using an **object-oriented approach**:
+- **System Actors:** Lecturer, Student, and System Administrator.
+- **Subsystem Modules:**
+  - *E-learn* (existing, already developed)
+  - *Student progress tracking* (existing, already developed)
+  - *Personalized learning style recommendation* (new, to be developed)
+  - *Real-time tutoring via AI chatbot* (new, to be developed)
+
+Applying the four-stage problem-solving design workflow to **i-learn** yields concrete design decisions:
+
+| Design Stage | Application to i-learn Case Study |
+| :--- | :--- |
+| **1. Set Goals & Constraints** | **Goal:** Provide a holistic personalized learning system to every student.<br/>**Constraints:** Limited university budget; must support **10,000+ concurrent students**; must protect student privacy and academic records. |
+| **2. Identify Main Problems** | • How to personalize content effectively for each individual student?<br/>• How to integrate seamlessly with the legacy `e-learn` system?<br/>• How to guarantee data privacy and high concurrent performance? |
+| **3. Find Alternatives** | • Personalization engine: **Rule-based system** vs. **Machine Learning (ML) model**.<br/>• Security architecture: **Access authorization** and **data encryption** for privacy. |
+| **4. Evaluate Solutions** | • Adopt a **hybrid rule-based + ML model** coupled with an **AI chatbot** to maximize both pedagogical control and student engagement.<br/>• Execute **phased testing and staged release** to manage budget and integration risk. |
+
+---
+
+## 3.3 Context of Software Design in the SDLC
+
+Software design does not exist in isolation; it forms a pivotal stage within the **Software Development Life Cycle (SDLC)**, directly translating requirements from the **Analysis** stage into blueprints that guide **Implementation** and **Maintenance**.
+
+```mermaid
+flowchart LR
+    P["Planning<br/>(Feasibility & Scope)"] --> A["Analysis<br/>(Requirements & User Interviews)"]
+    A --> D["Design<br/>(Architecture, Classes, DB)"]
+    D --> I["Implementation<br/>(Coding & DB Build)"]
+    I --> M["Maintenance<br/>(Testing & Evolution)"]
+    M -.->|"Feedback & Next Iteration"| P
+```
+
+### 3.3.1 SDLC Context Walkthrough: The i-learn Lifecycle
+
+In the context of **i-learn**, the end-to-end SDLC workflow connects preliminary analysis to design and construction:
+1. **Preliminary Discovery:** Conduct a feasibility study and interview users (lecturers, students, administrators) to capture real needs.
+2. **Input Requirements:** Gather and formalize the functional and non-functional requirements that need to be computerised.
+3. **Structural & Object Design:** Design the UML class diagrams and related behavioral/architectural diagrams.
+4. **Code Transformation:** Transform each designed class into corresponding source code modules.
+5. **Database Construction:** Build the relational/persistent database schema to capture student, course, and telemetry records.
+6. **Testing & Maintenance:** Test the integrated system thoroughly and maintain it through phased rollout until full release.
+
+---
+
+## 3.4 The Software Design Process: High-Level vs. Low-Level
+
+The software design process is divided into **two primary abstraction tiers**, which subsequently decompose into **four concrete engineering activities**.
+
+### 3.4.1 Two Main Tiers of Software Design
+
+1. **Architectural Design (High-Level Design):**
+   - Provides the macro-level **decomposition of software components**, subsystems, security zones, and external integrations.
+   - Establishes how major blocks communicate across network and process boundaries.
+2. **Detailed Design (Low-Level Design):**
+   - Describes the **internal behavior of the components**, specifying concrete classes, attributes, method calls, sequence interactions, and object collaborations.
+   - Example (Vehicle Navigation Collaboration): A `UI Display Screen` invokes `1: getGraphic()` and `2: getCarPos()` on `Mapping` (which calls `1.1: CurrentArea()` on `UK national map` and `2.1: getCarLocation()` on `GPS location`), followed by `3: getJourneyData()` on `JourneyCalculations` (which triggers `3.1: getCurrentLocation()` and `3.2: getDestinationLocation()` against `Destination details`).
+
+### 3.4.2 The Four Sequential Activities in the Design Process
+
+```mermaid
+flowchart LR
+    subgraph HLD ["High-Level Design"]
+        direction LR
+        A1["1: System Architectural Design<br/>(System Structure)<br/>• Network, system interfaces, controls<br/>• Platform, language, DB, COTS, utilities"]
+        A2["2: Software Architectural Design<br/>(Software Architecture)<br/>• Application architecture & DB integration<br/>• Sub-systems, packages, classes, relations"]
+        A1 --> A2
+    end
+
+    subgraph LLD ["Low-Level Design & Verification"]
+        direction LR
+        A3["3: Software Detailed Design<br/>• User interfaces & interaction prototypes<br/>• Algorithms and method internals"]
+        A4["4: Verification of Design<br/>• Correctness checks against specs<br/>• Design reviews and walkthroughs"]
+        A3 --> A4
+    end
+
+    A2 --> A3
+```
+
+1. **System Architectural Design (High-Level Design: System Structure):**
+   - Design and integrate the physical/logical network, design system-level interfaces, and design and integrate system controls.
+   - *Key Technical Decisions:* Platform selection, programming language(s), database engine, Commercial Off-The-Shelf (**COTS**) products, utility classes, and network interfaces.
+2. **Software Architectural Design (High-Level Design: Software Architecture):**
+   - Design the application architecture and integrate the database schema with application layers.
+   - *Key Technical Decisions:* System decomposition, sub-systems, packages/modules, classes/components, attributes/operations, and structural relationships.
+3. **Software Detailed Design (Low-Level Design):**
+   - Design user interfaces and build prototypes to validate detailed component interactions and algorithms.
+4. **Verification of Design:**
+   - Formally check the **correctness, completeness, and consistency** of the design against functional and non-functional requirements before full-scale coding begins.
+
+### 3.4.3 Positioning Design Activities Within the SDLC
+
+Crucially, **System Architectural Design** takes place **between Planning and Analysis** (prior to detailed requirements analysis), whereas **Software Architectural Design**, **Software Detailed Design**, and **Verification of Design** reside inside the **Design** phase of the SDLC:
+
+```mermaid
+flowchart LR
+    P["Planning"] --> SAD["System Architectural Design<br/>(Between Planning & Analysis)"]
+    SAD --> A["Analysis"]
+    A --> D["Design Phase<br/>• Software Architectural Design<br/>• Software Detailed Design<br/>• Verification of Design"]
+    D --> I["Implementation"]
+    I --> M["Maintenance"]
+```
+
+### 3.4.4 Rationale: Why Perform System Architectural Design Before Analysis?
+
+Executing **System Architectural Design** prior to the Analysis stage ensures that the foundational structure of the whole system satisfies critical **non-functional requirements (quality attributes)** from the outset:
+- **Performance:** End-to-end latency and throughput depend heavily on early network topology, hardware platform, and communication choices.
+- **Reliability:** System controls and fault-isolation boundaries must be architected early so that a single control failure does not crash the entire system.
+- **Security:** Cross-system data exchanges must be protected by well-designed network boundaries, encryption, and access controls against intruders.
+
+---
+
+## 3.5 Software Design Principles and Fundamental Techniques
+
+As a problem-solving discipline, the designer's principal task is to specify the best solution to a problem and produce a clear description ("plan") of **how** the system is to be organized for programmers—the eventual implementers. Typically, such design plans describe:
+- The **static structure** of the system
+- **Interactions** between components
+- All **data objects**
+- The **algorithms** to be used
+
+### 3.5.1 Moore's Six Fundamental Software Design Techniques (2006)
+
+To construct high-quality **object-oriented** software designs, Moore (2006) defines six fundamental design techniques:
+
+```mermaid
+mindmap
+  root(("6 Design Techniques<br/>(Moore, 2006)"))
+    1: Abstraction
+    2: Encapsulation and Information Hiding
+    3: Coupling and Cohesion
+    4: Decomposition and Modularisation
+    5: Separation of Interface and Implementation
+    6: Sufficiency, Completeness, and Primitiveness
+```
+
 1. **Abstraction**
 2. **Encapsulation & Information Hiding**
 3. **Coupling & Cohesion**
@@ -3126,21 +3238,149 @@ These techniques form the principles of a good software design methodology, part
 5. **Separation of Interface & Implementation**
 6. **Sufficiency, Completeness & Primitiveness**
 
-### 3.4.3 Technique 1: Abstraction
-**Abstraction** is concerned with the **removal of detail** from a description of an object while still retaining its essential properties:
-- **Focus on the essentials**; ignore the irrelevant and unimportant.
-- Hides complexity so developers can interact with a simplified model of the system.
-- **Real-world example**: *Furniture* can be abstracted into *Wardrobes*, *Kitchen cabinet*, *Living room set* (sofas, side table, coffee table, utility rack), *Dining set*, and *Bedroom set*.
-- **Case Study — Car Rental Service (CRS)**:
-  - Objects are nouns: **Concrete nouns** (exist physically, e.g., Car, Customer) and **Abstract nouns** (exist conceptually, e.g., Rental, Maintenance).
-  - *Abstracting Car*: 4 types of car — Normal car (sedan/compact), Multi-purpose vehicle (MPV), Sport utility vehicle (SUV), Electric car (EV).
-  - *Abstracting SUV Group*: Specific characteristics include seating capacity (5 or 7 passengers), engine type (gasoline or diesel), and drive system (AWD or FWD). These become attributes of subclass `SUV` (which may overlap with `Sedan` or `MPV`).
-- **Hierarchy of Abstraction**: Promotes **specialisation** (top-to-bottom) and **generalisation** (bottom-to-top). Subclasses have specialized attributes differentiating them from the `Car` superclass, while inheriting general attributes from `Car`.
+*(Techniques 1–3 are detailed below; Techniques 4–6 and additional design issues are covered in the subsequent chapter.)*
 
-### 3.4.4 Technique 2: Encapsulation and Information Hiding
-- **Encapsulation**: Parts of the software (data/attributes and operations/methods) are grouped together into a single unit (class).
-- **Information Hiding**: Only selected details are released to other parts of the system, minimizing the effects of changes in design and implementation.
-- In languages like Java/C++, `private` attributes enforce information hiding while `public` methods expose controlled access.
+---
+
+### 3.5.2 Technique 1: Abstraction
+
+**Abstraction** is the cognitive and structural removal of unnecessary detail from the description of an object while retaining its essential properties:
+- **Focus on the essentials** relevant to the problem domain.
+- **Ignore the irrelevant and unimportant** implementation noise.
+- **Hide complexity** so developers can reason about and interact with a simplified, coherent model of the system.
+
+> [!tip] Extra Notes: Mastering Abstraction
+> Effective abstraction is not merely a syntax feature—it is a core modeling skill that designers must practice continuously. Too little abstraction exposes messy implementation details; too much premature abstraction creates unnecessary indirection.
+
+#### Real-World Abstraction Example: Furniture Domain
+When organizing a house, the high-level abstraction **`Furniture`** groups distinct domain categories without worrying about screw sizes or wood grain: `Wardrobes`, `Kitchen Cabinet`, `Living Room Set`, `Bedroom Set`, and `Dining Set`. Zooming into `Living Room Set` reveals sub-objects (`sofas`, `side table`, `coffee table`, `utility rack`), and zooming further into `sofas` reveals design varieties—allowing designers to reason systematically by grouping objects at each level of abstraction.
+
+#### Case Study: Abstraction for Car Rental Service (CRS)
+In object-oriented analysis and design, candidate objects are identified as **nouns** in the problem domain:
+- **Concrete nouns** (exist physically in the real world): `Customer`, `Car`.
+- **Abstract nouns** (exist conceptually as events, contracts, or records): `Rental`, `Membership`, `Payment`, `Maintenance`.
+
+```mermaid
+classDiagram
+    class Customer {
+        +custID
+        +custName
+        +custAdd
+        +custTelNo
+    }
+    class Rental {
+        +custID
+        +carRegNo
+        +startDate
+        +endDate
+    }
+    class Car {
+        +carRegNo
+        +carType
+        +rentRate
+    }
+    class Membership {
+        +memberID
+        +custID
+        +dateJoin
+    }
+    class Payment {
+        +receiptNo
+        +receiptDate
+        +depositPay
+        +totalPay
+    }
+    class Maintenance {
+        +carRegNo
+        +serviceDate
+        +serviceType
+        +serviceCharge
+    }
+
+    Customer "1" -- "*" Rental
+    Rental "*" -- "1" Car
+    Customer "1" -- "1" Membership
+    Rental "1" -- "1" Payment
+    Car "1" -- "*" Maintenance
+```
+
+#### Specialisation, Generalisation, and the Inheritance Hierarchy
+When abstracting the **`Car`** object in CRS, vehicles categorize into four types:
+1. **Normal car** (sedan / compact)
+2. **Multi-purpose vehicle (MPV)**
+3. **Sport utility vehicle (SUV)**
+4. **Electric car (EV)**
+
+Inspecting the **SUV** group reveals specific domain characteristics:
+- Drive system: all-wheel drive (`AWD`) or front-wheel drive (`FWD`).
+- Engine type: `gasoline` engine or `diesel` engine.
+- Passenger capacity: some accommodate `7` passengers while others accommodate `5`.
+
+These characteristics become attributes of the subclass `SuvCar` (some of which may overlap with sibling subclasses like `MpvCar`), while common attributes (`carRegNo`, `carType`, `rentRate`) are abstracted upward into the superclass `Car`:
+
+```mermaid
+classDiagram
+    class Car {
+        +carRegNo
+        +carType
+        +rentRate
+    }
+    class NormalCar {
+        +numOfDoors
+    }
+    class SuvCar {
+        +numOfSeat
+        +engineType
+        +driveSystem
+    }
+    class MpvCar {
+        +numOfSeat
+        +typeOfDoors
+    }
+
+    Car <|-- NormalCar : inherits
+    Car <|-- SuvCar : inherits
+    Car <|-- MpvCar : inherits
+```
+
+- **Generalisation (Bottom $\to$ Top):** Moving upward in the hierarchy abstracts shared traits into a generalized superclass (`Car`).
+- **Specialisation (Top $\to$ Bottom):** Moving downward introduces specialized attributes and behaviors into subclasses (`NormalCar`, `SuvCar`, `MpvCar`), which automatically **inherit** the general attributes of the superclass.
+
+---
+
+### 3.5.3 Technique 2: Encapsulation and Information Hiding
+
+**Encapsulation** bundles related data (attributes/characteristics) and behavior (operations/methods) into a single cohesive unit (such as a class), while **Information Hiding** restricts external visibility so that **only selected details are released to other parts of the system**.
+
+- `Customer` and `Rental` classes each encapsulate their own attributes and operations.
+- Object-oriented languages such as **Java** and **C++** enforce information hiding directly via access modifiers (`private`, `protected`, `public`).
+- **Primary Engineering Benefit:** Hiding internal class details from external callers **minimizes the ripple effects of changes** in both design and implementation across the software system.
+
+#### Case Study: Encapsulation and Information Hiding in CRS
+
+In the CRS domain, `Customer` interacts with `Rental` strictly through public methods (`getRental(custID)`), never directly mutating `Rental`'s private `carRegNo` field:
+
+```mermaid
+classDiagram
+    class Customer {
+        -int custID
+        -String custName
+        -String custAdd
+        -String custTelNo
+        +setCust()
+        +getCust() int
+    }
+    class Rental {
+        -int custID
+        -int carRegNo
+        -Date startDate
+        -Date endDate
+        +setRental()
+        +getRental(int custNum) int
+    }
+
+    Customer "1" -- "*" Rental : queries via public API
+```
 
 ```java
 public class Customer {
@@ -3158,7 +3398,9 @@ public class Customer {
         return custID;
     }
 }
+```
 
+```java
 public class Rental {
     private int carRegNo = 0;
 
@@ -3169,503 +3411,1371 @@ public class Rental {
 }
 ```
 
-### 3.4.5 Technique 3: Coupling and Cohesion
-- **Cohesion**: The extent to which the modules of a component can be considered to be **"functionally related"**.
-- **Coupling**: The extent to which different components are **dependent on each other**.
-- **Design Goal**: A good design must follow the principle of **low coupling and high cohesion**:
-  - Group functions/classes within components so interdependencies are minimized (**low coupling**).
-  - Group classes of the same functionalities/operations together (**high cohesion**).
+Because `carRegNo` in `Rental` and `custID` in `Customer` are marked `private`, changing how `Rental` stores or computes registration numbers internally will not break `Customer`, provided the public signature `getRental(int custNum)` remains stable.
 
-#### CRS Subsystem Example
-We group the 6 CRS classes into 3 modules/packages:
-1. **Client**: `Customer`, `Membership`
-2. **Transaction**: `Rental`, `Payment`
-3. **Vehicle**: `Car`, `Maintenance`
+---
+
+### 3.5.4 Technique 3: Coupling and Cohesion
+
+**Coupling** and **Cohesion** are the two foundational structural metrics used to evaluate modular quality in software design:
+
+- **Cohesion:** The extent to which the elements/modules inside a single component are **"functionally related"**—working together to fulfill a single, well-defined purpose.
+- **Coupling:** The extent to which different components or modules are **dependent on each other** (degree of interdependence between modules).
 
 ```mermaid
 flowchart LR
-    subgraph Client["<<package>> Client"]
-        Customer["Customer<br/>custID, custName, custAdd, custTelNo<br/>setCust(), getCust()"]
-        Membership["Membership<br/>memberID, custID, dateJoin<br/>setMember(), getMember(), renewMember()"]
-        Customer --- Membership
+    subgraph M1 ["Module 1"]
+        A((A)) ---|"Cohesion"| B((B))
     end
-    subgraph Transaction["<<package>> Transaction"]
-        Rental["Rental<br/>custID, carRegNo, startDate, endDate<br/>setRental(), getRental()"]
-        Payment["Payment<br/>receiptNo, receiptDate, depositPay, totalPay<br/>setPay(), getPay(), checkBalance()"]
-        Rental --- Payment
+    subgraph M2 ["Module 2"]
+        C((C))
     end
-    subgraph Vehicle["<<package>> Vehicle"]
-        Car["Car<br/>carRegNo, carType, rentRate<br/>setCar(), getCar()"]
-        Maintenance["Maintenance<br/>carRegNo, serviceDate, serviceType, serviceCharge<br/>setMaintenance(), getMaintenance()"]
-        Car --- Maintenance
+    subgraph M3 ["Module 3"]
+        D((D))
     end
-    Customer -.->|"getRental() call (Coupling)"| Rental
-    Rental -.->|"Coupling"| Car
+    subgraph M4 ["Module 4"]
+        E((E)) ---|"Cohesion"| F((F))
+        E ---|"Cohesion"| G((G))
+    end
+
+    A -.->|"Coupling"| D
+    A -.->|"Coupling"| F
+    B -.->|"Coupling"| E
+    C -.->|"Coupling"| F
 ```
 
-- **Cohesion**: `Customer` and `Membership` are grouped inside `Client` because they are functionally related.
-- **Coupling**: `Customer.getCust()` calls `Rental.getRental()`, creating a dependency (coupling) between `Client` and `Transaction`.
+> [!important] The Golden Rule of Modular Design
+> A well-engineered software design must strive for **Low Coupling** and **High Cohesion**:
+> - **Low Coupling:** Group functions/classes into components so that cross-component interdependencies are minimized.
+> - **High Cohesion:** Group classes and methods sharing the same functional responsibility inside the same component.
 
-#### Example of Low Cohesion
+#### Operations Dependency and Detailed CRS Class Diagram
+Relationships between classes express **operations dependency** (function calls and data flow), which directly drives coupling and cohesion:
+
+```mermaid
+classDiagram
+    class Customer {
+        +custID
+        +custName
+        +custAdd
+        +custTelNo
+        +setCust()
+        +getCust()
+    }
+    class Rental {
+        +custID
+        +carRegNo
+        +startDate
+        +endDate
+        +setRental()
+        +getRental()
+    }
+    class Car {
+        +carRegNo
+        +carType
+        +rentRate
+        +setCar()
+        +getCar()
+    }
+    class Membership {
+        +memberID
+        +custID
+        +dateJoin
+        +setMember()
+        +getMember()
+        +renewMember()
+    }
+    class Payment {
+        +receiptNo
+        +receiptDate
+        +depositPay
+        +totalPay
+        +setPay()
+        +getPay()
+        +checkBalance()
+    }
+    class Maintenance {
+        +carRegNo
+        +serviceDate
+        +serviceType
+        +serviceCharge
+        +setMaintenance()
+        +getMaintenance()
+    }
+
+    Customer "1" -- "*" Rental
+    Rental "*" -- "1" Car
+    Customer "1" -- "1" Membership
+    Rental "1" -- "1" Payment
+    Car "1" -- "*" Maintenance
+```
+
+#### CRS Subsystem Packaging Example
+Grouping the six CRS classes into three domain-aligned packages (`Client`, `Transaction`, `Vehicle`) illustrates cohesion within packages and coupling across packages:
+
+```mermaid
+flowchart LR
+    subgraph ClientPkg ["<<package>> Client (High Cohesion)"]
+        Customer["Customer"] --- Membership["Membership"]
+    end
+    subgraph TransactionPkg ["<<package>> Transaction (High Cohesion)"]
+        Rental["Rental"] --- Payment["Payment"]
+    end
+    subgraph VehiclePkg ["<<package>> Vehicle (High Cohesion)"]
+        Car["Car"] --- Maintenance["Maintenance"]
+    end
+
+    Customer -.->|"Coupling: getCust() calls getRental()"| Rental
+    Rental -.->|"Coupling: queries Car"| Car
+```
+
+- **High Internal Cohesion:** `Customer` and `Membership` belong together in the `Client` package because both manage customer identity and loyalty state. Similarly, `Rental` + `Payment` cohere in `Transaction`, and `Car` + `Maintenance` cohere in `Vehicle`.
+- **Controlled External Coupling:** When a clerk searches for a customer who rented a car on a particular date, `getCust()` in `Customer` (`Client` package) invokes `getRental()` in `Rental` (`Transaction` package), creating a well-defined cross-package dependency (coupling).
+
+#### Anti-Pattern Example: Low Cohesion (DownloadAndStore)
+The following Java class demonstrates **very low cohesion** because it forces three completely unrelated responsibilities—network I/O, format parsing, and database persistence—into one class:
+
 ```java
 class DownloadAndStore {
     void downloadFromInternet() {
-        // ...
+        // Connects to a remote server and downloads a file
     }
+
     void parseData() {
-        // ...
+        // Parses the specific file data format to extract records
     }
-    void saveToDatabase() {
-        // ...
+
+    void savetoDatabase() {
+        // Communicates with a database server to persist the records
     }
+
     void doEverything() {
         downloadFromInternet();
         parseData();
-        saveToDatabase();
+        savetoDatabase();
     }
 }
 ```
-> [!warning] Low Cohesion Anti-Pattern
-> `DownloadAndStore` has very **low cohesion** because each of the three methods (`downloadFromInternet`, `parseData`, `saveToDatabase`) performs a completely unrelated responsibility.
 
+Why `DownloadAndStore` exhibits **very low cohesion**:
+1. `downloadFromInternet()` depends on HTTP/network protocols and server endpoints.
+2. `parseData()` depends on file encoding and data syntax (e.g., JSON/CSV/XML).
+3. `savetoDatabase()` depends on SQL/database drivers and connection pools.
 
-### 3.4.6 Technique 4: Decomposition and Modularisation
-A given problem must be divided into a set of smaller parts. **Decomposition** normally refers to complex systems: decompose and modularise the system when it is still small in size.
+> [!tip] Extra Notes: Refactoring Low Cohesion into High Cohesion
+> Notice that every time the network library, data format, or database vendor changes, `DownloadAndStore` must be modified—violating the **Single Responsibility Principle (SRP)**. Refactoring it into three dedicated classes (`FileDownloader`, `DataParser`, `DatabaseRepository`) coordinated by a thin orchestrator yields **high cohesion** within each unit and **low, interface-based coupling** between them.
 
-#### Example: Grabby MIS
-- **Whole System**: Grabby Management Information System (MIS) — New.
-- **Subsystems**:
-  1. **Human Resource System (HRS)** — New.
-  2. **Car Rental System (CRS)** — Existing (developed using Java).
-  3. **Account Management System (AMS)** — New.
-- **Further Decomposition**: Each subsystem (e.g., CRS) is decomposed into 3 modules/packages: `Client`, `Transaction`, and `Vehicle`.
+---
+
+### 3.5.5 Technique 4: Decomposition and Modularisation
+
+**Decomposition and modularisation** require dividing a complex problem into a structured hierarchy of smaller, manageable parts. Crucially, architects should **decompose and modularise a system while it is still small in size**, before complexity spirals out of control.
+
+#### Case Study: Grabby Management Information System (MIS)
+Consider building **Grabby MIS**, an enterprise platform uniting three major subsystems:
+- **Car Rental System (CRS):** An *existing* subsystem already developed in Java.
+- **Human Resource System (HRS):** A *new* subsystem to be developed.
+- **Account Management System (AMS):** A *new* subsystem to be developed.
+
+Decomposition proceeds hierarchically from whole system $\to$ subsystems $\to$ modules/packages:
 
 ```mermaid
 flowchart TD
-    MIS["<b>System (New)</b><br/>Grabby MIS"] --> HRS["<b>Subsystem (New)</b><br/>HRS"]
-    MIS --> CRS["<b>Subsystem (Existing)</b><br/>CRS"]
-    MIS --> AMS["<b>Subsystem (New)</b><br/>AMS"]
-    CRS --> Client["<b>Module</b><br/>Client"]
-    CRS --> Transaction["<b>Module</b><br/>Transaction"]
-    CRS --> Vehicle["<b>Module</b><br/>Vehicle"]
+    MIS["System (New): Grabby MIS"]
+    HRS["Subsystem (New): HRS"]
+    CRS["Subsystem (Existing): CRS"]
+    AMS["Subsystem (New): AMS"]
+
+    M1["Module: Client<br/>(Programmer A)"]
+    M2["Module: Transaction<br/>(Programmer B)"]
+    M3["Module: Vehicle<br/>(Programmer C)"]
+
+    MIS --> HRS
+    MIS --> CRS
+    MIS --> AMS
+    CRS --> M1
+    CRS --> M2
+    CRS --> M3
 ```
 
-#### Why Decompose and Modularise?
-- Modules are **easy to replace**.
-- Each module captures one feature of a problem, **aiding comprehension** (and hence maintenance).
-- A well-structured module can easily be **reused** for another problem.
-- Modules can be **assigned among team members** (e.g., Programmer A handles `Client`, Programmer B handles `Transaction`, Programmer C handles `Vehicle`). Upon completion, they integrate all packages into a complete subsystem, and all subsystems into the complete MIS.
+#### Engineering Benefits of Decomposition and Modularisation
+1. **Easy Replacement:** Isolated modules can be swapped or upgraded without rewriting the surrounding system.
+2. **Improved Comprehension and Maintenance:** Each module captures one focused feature of the problem, making code far easier to understand and maintain.
+3. **High Reusability:** A well-structured, self-contained module can be reused in future projects or other subsystems.
+4. **Parallel Team Allocation and Bottom-Up Integration:** Modules can be distributed across team members—for example, in CRS:
+   - *Programmer A* implements package `Client` (`Customer`, `Membership`).
+   - *Programmer B* implements package `Transaction` (`Rental`, `Payment`).
+   - *Programmer C* implements package `Vehicle` (`Car`, `Maintenance`).
+   - Upon completion, programmers integrate their packages into a complete subsystem (`CRS`), and once all subsystems (`HRS`, `CRS`, `AMS`) are completed, the team integrates them into the complete **Grabby MIS**.
 
-### 3.4.7 Technique 5: Separation of Interface and Implementation
-Based on **separation of concerns**, a good design should have **3 levels of separation** (represented as packages):
-1. **Interface**: Handles all user interaction events with the system (e.g., button).
-2. **Problem domain (or business logic)**: Caters to the problem domain or business logic (e.g., rental list).
-3. **Database (or physical)**: Stores all data.
+---
 
-This reduces dependency so changes in any level do not cause ripple effects in other levels.
+### 3.5.6 Technique 5: Separation of Interface and Implementation
 
-### 3.4.8 Technique 6: Sufficiency, Completeness, and Primitiveness (SCP)
-**SCP** serves as the criteria for a good specification of an abstraction:
-- **Sufficiency & Completeness**: A good design provides an abstraction of the real-world problem to be solved by a computerized system. It does not mean all possible data are included, but the data must be **sufficient** based on the scope of the business logic and rules.
-  - *CRS Example (Sufficiency)*: If attribute `carType` in class `Car` is sufficient to keep a detailed description such as `"SUV-Chevrolet Captiva AWD 2.0 Diesel"`, then a separate subclass `SuvCar` is probably not necessary.
-- **Primitiveness**: Ensures no attribute is created that occupies physical database space unnecessarily when its value can be **derived** from other attributes.
-  - *Example*: `age` is derived from `current date - date of birth`.
-  - *CRS Example (Complete and Primitive)*: Data captured must be **complete yet primitive**. The attribute `totalPay` in class `Payment` seems necessary, but it is **not primitive** because it can be derived from `rentRate` in class `Car` multiplied by the number of rental days (`endDate - startDate` in class `Rental`).
-
-### 3.4.9 Class Activity: USM Campus Online (Student)
-Identify the design principle for each description:
-1. *A class in `Registration` package links to a class in `Student` package.* $\rightarrow$ **Coupling** (inter-package dependency).
-2. *`Calendar` package can be integrated with the website, but the functions cannot be changed.* $\rightarrow$ **Encapsulation & Information Hiding** (or Decomposition & Modularisation).
-3. *The change in `Registration` interface does not affect the functions in the package.* $\rightarrow$ **Separation of Interface and Implementation**.
-4. *`User` class keeps general details of all registered users of the website that are inherited by the subclasses.* $\rightarrow$ **Abstraction** (generalisation/specialisation).
-5. *Class `Profile` links to class `Hostel` in `Student` package.* $\rightarrow$ **Cohesion** (intra-package functional grouping).
-6. *Age is derived from IC number of class `Profile`.* $\rightarrow$ **Sufficiency, Completeness & Primitiveness** (avoiding non-primitive derived attributes).
-
-## 3.5 Other Software Design Principles
-
-### 3.5.1 SOLID Principles
-SOLID principles build on Moore's single responsibility and modularity principles, providing a broader framework for object-oriented design:
-- **Single Responsibility Principle (SRP)**: A class has only **one job**, and only **one reason to change**. A class with more than one responsibility weakens the design and leads to damage when changes occur. SRP prevents coupling of responsibilities and improves overall cohesion.
-- **Open/Closed Principle (OCP)**: After a class of code has been created and tested, it should be **closed to modification**, but **open to extension**. Modifying existing code can introduce errors; OCP keeps class code intact while allowing it to be extended for new functionality.
-- **Liskov Substitution Principle (LSP)**: Objects of a superclass should be replaceable with objects of its subclasses without undermining the program's performance or correctness (if `B` is a subclass of `A`, objects of `B` can replace objects of `A` without impairing the system).
-- **Interface Segregation Principle (ISP)**: Each class should have its own isolated interface, and class dependencies should be based on the **smallest possible interface**. A large, cumbersome interface forces clients to depend on methods they don't need.
-- **Dependency Inversion Principle (DIP)**: High-level modules should not depend on low-level modules; **both should depend on abstractions** (e.g., a high-level module requiring logging should reference an abstract logging service rather than a concrete low-level logging library, making it easy to swap libraries later).
-
-### 3.5.2 KISS, YAGNI, and DRY
-- **KISS (Keep It Simple, Stupid!)**: Reminds developers to avoid unnecessary complexity and write code that is easy to implement and maintain.
-- **YAGNI (You Ain't Gonna Need It)**: Reminds developers not to implement functionality before it is actually needed.
-- **DRY (Don't Repeat Yourself)**: Small pieces of code should occur only once in the entire system, encouraging reusable, scalable, and maintainable code.
-
-
-## 3.6 Other Issues in Software Design
-
-### 3.6.1 Distributed Systems Introduction
-Most modern computer-based systems are **distributed systems**—involving several computers rather than a single application running on a single machine.
-> [!info] Definition: Distributed System
-> A collection of independent computers that appears to the user as a **single coherent system**.
-
-Specific issues arise because:
-- Parts of the system run on **independently managed computers**.
-- Network characteristics such as **latency** and **reliability** must be accounted for.
-
-#### Examples of Distributed Systems
-1. **Information Society**: Search engines (Google), Wikipedia, Websites, Cloud services, MySejahtera, MyDigitalID.
-2. **Education**: E-learning, MOOCs (Massive Open Online Courses), Virtual learning environments.
-3. **Environmental Management**: Sensor technology to monitor earthquakes, floods, tsunami (e.g., NASA's Earth Observing System).
-4. **Finance & Commerce**: Online banking, Amazon, eBay, PayPal.
-5. **Creative Industries & Entertainment**: Online gaming, YouTube, Spotify, Netflix.
-
-#### Benefits of Distributed Systems
-- **Resource Sharing**: Sharing hardware and software resources across a network (file service, printing service, databases/disks, processors & servers).
-- **Concurrency**: Multiple processes execute at the same time; multiple clients can access a single service simultaneously/concurrently.
-- **Fault Tolerance**: Tolerant of some hardware and software failures—informing users of failure, asking them to try later, and recovering/rolling back data after a server crash.
-
-### 3.6.2 Six Key Design Issues
-1. **Concurrency**: Synchronize the execution of systems with multiple processes to ensure they are executed correctly and efficiently.
-2. **Control and handling of events**: Organise software to react to temporal and external events.
-3. **Distribution of components**: Systems with multiple processors must be divided into software parts that can communicate effectively.
-4. **Error and exception handling**: Handle faults and exceptional conditions of software and hardware.
-5. **Interaction and presentation**: Organise software to respond to users effectively and efficiently.
-6. **Data persistence**: Handle permanent data archived in the database.
-
-### 3.6.3 Issue 1: Concurrency
-Key questions:
-1. *What UML notations represent concurrency among objects?* The **fork node** (thick bar) represents concurrent flows of actions.
-2. *Which structure designs concurrency or shows a runtime view?* Sequence/communication diagrams with active/passive objects and time constraints.
-
-#### CRS Case Study: Concurrent Reservation & Payment
-- A customer reserves, confirms, and pays for a car rental via the Internet, involving:
-  - **Active object**: `:Customer`
-  - **Passive objects**: `:Rental` and `:Payment`
-- **Execution flow**:
-  1. `:Customer` initiates the control thread when the customer clicks a button to rent the chosen car.
-  2. `:Customer` invokes `:Rental` by sending a signal to hold the chosen car until confirmed.
-  3. `:Rental` invokes `:Payment` once the customer clicks the payment button.
-  4. All processes execute until payment succeeds, ensuring the car is not available to other customers.
-- **Time constraints**:
-  - Total transaction time $t$ should be completed within **2 minutes**.
-  - Payment duration $d$ should be completed within **30 seconds**; if payment confirmation exceeds 30 seconds, `:Payment` is not invoked and `:Rental` terminates via a return message or **"callback"**.
+Grounded in **separation of concerns**, a sound software design enforces **three distinct architectural levels of separation** represented as layered packages:
 
 ```mermaid
-sequenceDiagram
-    participant C as Customer (Active)
-    participant R as Rental (Passive)
-    participant P as Payment (Passive)
-    C->>R: "holdCar() signal"
-    C->>P: "clickPay()"
-    alt "Payment <= 30s"
-        R->>P: "processPayment()"
-        P-->>R: "paymentConfirmed"
-        R-->>C: "rentalConfirmed"
-    else "Payment > 30s"
-        R-->>C: "callback: timeout / terminate"
-    end
+flowchart TB
+    L1["First Level: <<package>> Interface<br/>(Handles user interaction events, e.g., buttons, forms)"]
+    L2["Second Level: <<package>> ProblemDomain<br/>(Business logic & domain entities, e.g., rental list)"]
+    L3["Third Level: <<package>> Database<br/>(Physical persistence & all stored data)"]
+
+    L1 -.->|"depends on"| L2
+    L2 -.->|"depends on"| L3
 ```
 
-### 3.6.4 Issue 2: Control and Handling of Events
-Once an object is instantiated, it has a **state** resulting from events that assign values to its attributes:
-- **External event**: Triggered by user input (e.g., customer entering `startDate` and `endDate` for `Rental` online).
-- **Temporal event**: Triggered by time (e.g., system checks today's date; if `endDate < currentDate`, the car's state changes from `"rented"` to `"available"`).
-- Classes with significant state changes (like `Rental`) are modeled using a UML **state machine diagram** (also known as a **state chart diagram**), whereas classes without important state transitions (like `Customer`) do not need one.
+1. **First Level — Interface:** Handles all user interaction events with the system (e.g., UI screens, buttons, input validation).
+2. **Second Level — Problem Domain (Business Logic):** Implements domain rules, workflows, and entities (e.g., calculating rental duration, managing the rental list).
+3. **Third Level — Database (Physical Storage):** Manages persistent data storage and retrieval.
 
-### 3.6.5 Issue 3: Distribution of Components
-A **component** is a modular, easily replaceable implementation construct (e.g., Java libraries, JavaBeans) catalogued in libraries and communicating via **interfaces**.
-- **Develop own component**: Write a generic **utility class** (e.g., `comInterface` for standard website layouts) that other team members import and reuse.
-- **Buy or get free component**: Use third-party components, bundled applets, or OSS/freeware.
-- **Why components matter**: They provide reusable source code and "plug-and-play" executable files. Since components may be written in different languages and platforms, **distribution and communication** are critical.
-- **UML Component Diagram**: Represents components (e.g., CRS written in Java) and their interfaces.
-- **Collocated vs. Distributed**:
-  - A **distributed information system** can be supported by distributed management systems, **Object Request Brokers (ORB)**, or **Service-Oriented Architecture (SOA)**.
-  - *X-Rent Company Example*: Branches in Kuala Lumpur, Johor, and Langkawi communicate via an **ORB middleware** connecting client computers in Johor to database servers in Langkawi and Kuala Lumpur.
+> [!note] Eliminating Ripple Effects
+> Separating these three tiers minimizes inter-layer dependencies, ensuring that modifications at one level (such as redesigning the UI or migrating the database engine) **do not cause cascading ripple effects** across the remaining levels.
 
-#### Multiple Processes vs. Multiple Processors
-- **Passive objects/processes**: Can run on the **same logical processor** on the **same physical processor**.
-- **Concurrent processes**: Must run on **different logical processors**, which can share the **same physical processor** (e.g., multitasking OS like Windows) when there are no strict real-time constraints, or use a **scheduler program** to meet timing constraints.
-- **Multi-processor environment**: Executes each task on **different physical processors**—essential for **real-time systems** that cannot tolerate timing lapses (e.g., flight radar systems).
+---
 
-### 3.6.6 Issue 4: Error and Exception Handling
-Software and hardware failures can occur at any time. Users must be prompted with **concise, informative error messages** explaining the error type and suggesting possible next actions:
-- **Action/Event Failure**: Caused by user actions (e.g., copying a picture in MS Word without pasting before closing).
-- **Software Failure**: Caused by system faults (e.g., browser unable to open a website, displaying troubleshooting steps).
-- **Exception / Violation of Constraints**: Caused by invalid user input in form fields (e.g., entering characters into an `Integer` field like `custID` instead of `String` `custName`). Exception handling alerts users to constraint violations.
+### 3.5.7 Technique 6: Sufficiency, Completeness, and Primitiveness (SCP)
 
-### 3.6.7 Issue 5: Interaction and Presentation
-Focuses on **user interface (UI) design** (e.g., button placement, menus vs. buttons, text-based vs. icon buttons) to ensure effectiveness and efficiency.
-- **Dialogue Metaphor**: Human–computer interaction as a back-and-forth exchange of messages (user input/controls $\leftrightarrow$ system output/prompts/status/errors), including modern voice input, AI chatbots, smart home assistants, and online help wizards.
-- **Characteristics of Good Dialogues (Bennett et al., 2006)**:
-  1. **Consistency**: Uniform commands, formats, screen layouts, colour codes, and button placements across all forms.
-  2. **Appropriate user support**: Help messages, recovery suggestions, linked help levels, **tooltips** on mouse-over, and status bar messages.
-  3. **Adequate feedback from the system**: Immediate response to user actions (e.g., clicking `OK` advances to the next event).
-  4. **Minimal user input**: Use codes for key data, select from lists rather than retyping, allow editing of entered values on error, and use default values (e.g., X-Rent members only enter their membership number).
+**Sufficiency, Completeness, and Primitiveness (SCP)** serve as the quality criteria for specifying a sound domain abstraction:
 
-### 3.6.8 Issue 6: Data Persistence
-- **Persistent data**: Data retained permanently in secondary storage (database) until explicitly deleted (e.g., car rental transaction records).
-- **Volatile data**: Temporary data kept in computer memory during execution and erased when the system exits (e.g., calculated number of rental days from `startDate` and `endDate`).
-- **Space vs. Time Trade-off**:
-  - *Save space*: Extract the first 6 digits of an IC number and compute `age` dynamically each time.
-  - *Save execution time*: Compute `age` once and store it as persistent data.
-  - Persistent data retained in the database should be designed as attributes in a class diagram, linking back to **primitiveness**.
+1. **Sufficiency & Completeness:**
+   - A good design captures an accurate abstraction of the real-world problem to be solved by a computerised system.
+   - It does **not** mean including every conceivable real-world attribute; rather, the modeled data must be **sufficient** to satisfy the scope of the business logic and rules.
+   - **CRS Example (Sufficiency):** If the `carType` attribute in class `Car` sufficiently stores a descriptive string such as `"SUV-Chevrolet Captiva AWD 2.0 Diesel"`, then creating a dedicated subclass `SuvCar` (with `numOfSeat`, `engineType`, `driveSystem`) is **unnecessary** and over-engineers the hierarchy.
 
-### 3.6.9 Review Exercise (True / False)
-1. *One benefit of distributed systems is that multiple clients can access the same service concurrently.* $\rightarrow$ **True**
-2. *Concurrency requires synchronizing multiple processes to ensure correct and efficient execution.* $\rightarrow$ **True**
-3. *Control and handling of events focuses only on user-generated events and ignores temporal events.* $\rightarrow$ **False** (handles both external user events and temporal time-triggered events).
-4. *Error and exception handling should display cryptic technical messages so users do not get confused.* $\rightarrow$ **False** (messages must be clear, concise, and informative).
-5. *Interaction and presentation issues focus on designing effective user interfaces, such as placement of buttons or use of icons.* $\rightarrow$ **True**
-6. *The dialogue metaphor refers to a back-and-forth message exchange between users and the system.* $\rightarrow$ **True**
-7. *Data persistence refers to temporary memory that is deleted once the system is closed.* $\rightarrow$ **False** (persistent data is stored permanently in secondary storage).
+2. **Primitiveness:**
+   - Primitiveness ensures that **no redundant derived attribute** is persisted unnecessarily in the physical database when its value can be computed from existing primitive attributes.
+   - **General Example:** `age` is not primitive because it can be derived via $\text{age} = \text{currentDate} - \text{dateOfBirth}$.
+   - **CRS Example (Complete yet Primitive):** While `totalPay` in class `Payment` appears necessary in the conceptual design, it is **not a primitive attribute** because it can be derived dynamically from `rentRate` in class `Car` and the rental duration calculated from the difference between `startDate` and `endDate` in class `Rental`:
+     $$\text{totalPay} = \text{Car.rentRate} \times (\text{Rental.endDate} - \text{Rental.startDate})$$
 
+---
 
-# Topic 4: Software Quality Analysis and Evaluation
+### 3.5.8 Class Activity: USM Campus Online (Student Portal)
 
-## 4.1 Quality Attributes and Quality Models
+Identify which of Moore's six design principles (`Abstraction`, `Coupling and Cohesion`, `Decomposition and Modularisation`, `Encapsulation and Information Hiding`, `Separation of Interface and Implementation`, `Sufficiency, Completeness and Primitiveness`) corresponds to each scenario:
 
-### 4.1.1 Quality Attributes and Quality Requirements
-- **Quality Attribute**: A **measurable or testable property** of a system used to indicate how well the system satisfies the needs of its stakeholders (e.g., Maintainability, Portability, Reliability, Usability). Quality attributes should be **objective** and specified in **sufficient detail**.
-- **Quality Requirement**: A **specification of the acceptable values** of a quality attribute that must be present in the system. Leaving certain attributes out of the requirements specification implies they are unimportant—often due to a lack of understanding of the quality or how to specify it.
+1. A class in `Registration` package links to a class in `Student` package.
+2. `Calendar` package can be integrated with the website, but its internal functions cannot be changed.
+3. A change in the `Registration` interface does not affect the functions in the package.
+4. `User` class keeps general details of all registered users of the website that are inherited by subclasses.
+5. Class `Profile` links to class `Hostel` inside the `Student` package.
+6. `Age` is derived from the IC number of class `Profile`.
 
-### 4.1.2 Quality Models
-A **quality model** is a specification of the required characteristics that a software system must exhibit:
-- **McCall Quality Model**: Organizes quality around three uses of software: *product revision*, *product operations*, and *product transition*.
-- **Boehm Quality Model**: Shares a common subset with the McCall model and identifies additional quality attributes.
-- **ISO/IEC 9126-1:2001 Quality Standard**: Identifies six quality characteristics—*functionality*, *reliability*, *usability*, *efficiency*, *maintainability*, and *portability*.
-- **Moore's Quality Model**: Comprises **3 main categories** of quality attributes:
-  1. **Observable during execution**: Can be observed once running the software (Functionality, Performance, Reliability, Usability).
-  2. **Not observable during execution**: Cannot be viewed while running the system (Modifiability, Reusability, Testability, Portability).
-  3. **Intrinsic to the architecture or design**: Built-in to the architecture or design of the software (Traceability, Consistency, Completeness).
+> [!tip]- Principle Identification Analysis
+> 1. **Coupling (Coupling & Cohesion):** Cross-package linkage between `Registration` and `Student` exemplifies inter-module **coupling**.
+> 2. **Encapsulation & Information Hiding / Modularisation:** Integrating `Calendar` as a pluggable unit whose internal functions are locked from external modification reflects **encapsulation & information hiding** (enabling safe modular reuse).
+> 3. **Separation of Interface & Implementation:** Isolating UI/interface changes from underlying business functions demonstrates **separation of interface and implementation**.
+> 4. **Abstraction:** Factoring shared user properties into a `User` superclass inherited by specialized subclasses applies **abstraction** (generalisation/specialisation).
+> 5. **Cohesion / Decomposition & Modularisation:** Grouping `Profile` and `Hostel` within the same domain-focused `Student` package reflects intra-module **cohesion** within a modularized boundary.
+> 6. **Sufficiency, Completeness & Primitiveness:** Deriving `Age` from an IC number rather than storing redundant derived state enforces **primitiveness**.
 
-### 4.1.3 Case Study: X-Rent Sdn Bhd (CRS Quality Attributes)
-**X-Rent Sdn Bhd** (owner: Mr. Adam) operates a car rental business in Langkawi Island with a Management Information System (MIS) comprising **CRS**, **HRS**, and **AMS**:
+---
 
-| Category | Attribute | Description and CRS Example |
-|---|---|---|
-| **Observable during execution** | **Performance** | How fast it responds, its capacity, and response under heavy loads (e.g., how many users can access online CRS at one time?). |
-| **Observable during execution** | **Reliability** | Can perform specified function in specified time (e.g., online rental payment is charged immediately after confirmation). |
-| **Observable during execution** | **Usability** | Useful features, particularly user interfaces (e.g., after users make an online rental reservation, details are viewed again before confirming payment). |
-| **Not observable during execution** | **Portability** | Software can run on other platforms (e.g., CRS can be browsed on both Windows and Linux). |
-| **Not observable during execution** | **Reusability** | Object-oriented components can be reused (e.g., `Rental` class reused for other products/services). |
-| **Not observable during execution** | **Testability** | Software can be tested effectively (e.g., data can be input via forms and tested for an online reservation). |
-| **Intrinsic to architecture/design** | **Traceability** | Changes can be traced easily among affected components (e.g., a change in `Rental` class traced to affected classes). |
-| **Intrinsic to architecture/design** | **Consistency** | Standardised design (e.g., all menus must be on the left side for all pages in the CRS website). |
-| **Intrinsic to architecture/design** | **Completeness** | All requirements are captured in the design (e.g., all functional requirements in CRS are captured in related UML diagrams). |
+## 3.6 SOLID Object-Oriented Design Principles
 
-## 4.2 Quality Analysis and Evaluation Techniques
+Building upon Moore's single-responsibility and modularity foundations, the **SOLID principles** provide a broader, industry-standard framework for maintainable object-oriented design:
 
-Three categories of techniques help ensure design quality:
-1. **A. Software Design Reviews** (Static): Technical reviews (architecture & design), inspections.
-2. **B. Static Analysis** (Static, non-executable): Fault-tree analysis, automated cross-checking.
-3. **C. Simulation and Prototyping** (Dynamic): Simulation of critical systems, exploratory prototyping.
+```mermaid
+flowchart TD
+    SOLID["SOLID Principles"]
+    SRP["S: Single Responsibility (SRP)<br/>One job, one reason to change"]
+    OCP["O: Open/Closed (OCP)<br/>Closed to modification, open to extension"]
+    LSP["L: Liskov Substitution (LSP)<br/>Subclasses safely replace superclasses"]
+    ISP["I: Interface Segregation (ISP)<br/>Smallest possible isolated interfaces"]
+    DIP["D: Dependency Inversion (DIP)<br/>High & low levels depend on abstractions"]
 
-### 4.2.1 Software Design Reviews (SDR)
-A **review** is an evaluation of a software product to ascertain discrepancies from planned results and recommend improvements. Reviews are applicable at any SDLC stage to find errors early, are often group-based, and vary from informal to very formal:
-- **Management review**
-- **Inspection** *(Highest formality)*: Main purpose is **finding defects**; criteria defined in checklists; peer examination led by a **moderator**; limited scope per inspector; includes **metrics** (e.g., Inspection Log Form tracking Major/Minor defects, Preparation Time, Size in pages, Rate, and Unique Defects).
-  - *Document inspection/review*: Verifies quality instructions, project plans, correctness, and compliance of phase documents.
-  - *Code inspection/review*: Reviews entire/part of source code, readability, comments, models, and test scenarios.
-- **Technical Review**: Discussing, decision making, finding defects, checking conformity to specifications and regulations; peer examination led by a moderator.
-- **Walkthrough**: Main purpose is **learning, gaining understanding, and finding defects**; step-by-step presentation by the author.
-  - *Types*: **Requirements walkthrough** (completeness, clarity, feasibility), **Design walkthrough** (technical feasibility, architectural soundness), **Code walkthrough** (logic/syntax errors, security vulnerabilities), **Test plan walkthrough** (comprehensiveness of planned testing).
-  - *Case Study (E-commerce Checkout)*: A team conducts a **test plan walkthrough** for checkout, uncovering missing edge-case tests (invalid payment methods), unclear acceptance criteria, and potential payment gateway vulnerabilities before coding begins.
-- **Informal Review** *(Lowest formality)*: No formal process or guidelines (e.g., reviewing one's own design or peer-review in eXtreme Programming / XP).
+    SOLID --> SRP
+    SOLID --> OCP
+    SOLID --> LSP
+    SOLID --> ISP
+    SOLID --> DIP
+```
 
-### 4.2.2 Static Analysis
-An evaluation technique that **does not execute** the test object (e.g., **compilers** checking syntax violations, **spell-checkers** detecting document defects).
-- **Common Tools**:
-  - **ESLint**: JavaScript/TypeScript style and problem detection.
-  - **SonarQube**: Open-source multi-language code quality platform.
-  - **Pylint**: Python error checking and PEP8 style enforcement.
-  - **Checkmarx / Snyk Code**: Security-focused (SAST) tools for injection flaws and hardcoded secrets.
-- **How Static Code Analysis (SCA) Works**:
-  1. Developers write code.
-  2. SCA parses code into a **common, normalized syntax tree** (intermediary model) regardless of language.
-  3. SCA runs **analysers** (dataflow, structural, semantic, configuration) simulating attacks to find vulnerabilities.
-  4. SCA reports discovered vulnerabilities.
-- **Relationship to Design Reviews**: Conduct **Static Analysis first**, then **Review**—so automated tools catch defects/deviations beforehand and reduce the manual review workload.
+| Principle | Core Mandate | Architectural & Quality Impact |
+| :--- | :--- | :--- |
+| **Single Responsibility Principle (SRP)** | A class must have **only one job** and **only one reason to change**. | Prevents coupling of unrelated responsibilities inside a single class, protects against unintended breakage during edits, and maximizes **cohesion**. |
+| **Open/Closed Principle (OCP)** | Once created and tested, a class should be **closed to modification**, yet **open to extension**. | Prevents introducing regressions into tested code when requirements evolve; new behavior is added via extension (e.g., inheritance, polymorphism, or strategy interfaces). |
+| **Liskov Substitution Principle (LSP)** | Objects of a superclass must be replaceable with objects of its subclasses without impairing program behavior or performance. | If `B` is a subclass of `A`, instances of `B` must honor `A`'s behavioral contract so clients can substitute `B` for `A` seamlessly. |
+| **Interface Segregation Principle (ISP)** | Each class should expose an isolated interface, and dependencies should rely on the **smallest possible interface**. | Prevents bloated, cumbersome "fat" interfaces that force clients to depend on methods they never use, reducing unnecessary coupling. |
+| **Dependency Inversion Principle (DIP)** | High-level modules must **not** depend on low-level modules; **both should depend on abstractions**. | Example: A high-level business module needing logging references an abstract `Logger` interface rather than a concrete low-level logging library—allowing the logging implementation to be swapped freely in the future. |
 
-### 4.2.3 Simulation and Prototyping
-Dynamic techniques to evaluate design behavior and component interactions that are difficult to answer analytically (e.g., how many participants a web-conferencing server can host, or latency impact).
+---
 
-- **Simulation**: Representation of selected behavioral characteristics of one physical or abstract system by another system.
-  - Essential for **critical systems** (e.g., plane flight simulator, virtual disaster training) using visual mock-ups with timings, rules, resources, and constraints (e.g., modeling supermarket customer flow for staffing and layout decisions).
-- **Prototyping**: Producing an early, rapidly constructed working version (**prototype**) of the proposed system to test ideas, gather early user validation, reduce development risk, and improve communication.
-  - **Evolutionary prototyping**: Initial prototype is continuously improved until it becomes the final system (suitable when users **are sure** of what they want).
-  - **Throw-away prototyping**: Initial prototype is discarded once requirements are captured (suitable when users **are not sure** of what they want).
-  - **Evolution of Prototypes** (increasing Fidelity over Time): *Sketch* $\rightarrow$ *Paper prototype* $\rightarrow$ *Digital mockup* $\rightarrow$ *Working prototype*.
-  - **Tools & Techniques**: Figma, Adobe XD, InVision, Sketch, Proto.io; low-tech paper prototyping and whiteboard sketching; usability testing.
-  - **Stages in Prototyping Model (Pressman, 2005)**: *Communication* $\rightarrow$ *Quick Plan & Design Model* $\rightarrow$ *Build Prototype* $\rightarrow$ *Deploy, Deliver, Feedback* (from SQA manager or users).
+## 3.7 Pragmatic Software Engineering Principles: KISS, YAGNI, and DRY
 
-| Feature | Simulation | Prototyping |
-|---|---|---|
-| **Focus** | System behavior and performance | User interaction and functionality |
-| **Complexity** | Can be highly complex models | Ranges from simple mockups to functional prototypes |
-| **Fidelity** | Can be abstract or detailed representations | Should resemble the final product in look and feel |
-| **Cost** | Can be expensive to develop and maintain | Relatively cheaper and faster to create |
+Alongside SOLID, three pragmatic engineering maxims guide day-to-day design and implementation decisions:
 
+1. **KISS (Keep It Simple, Stupid!):**
+   - Avoid needless architectural or algorithmic complexity.
+   - Write clear, straightforward code and structures that are easy to implement, debug, and maintain.
+2. **YAGNI (You Ain't Gonna Need It):**
+   - Do not get ahead of actual requirements by engineering speculative features before they are genuinely needed.
+   - Implementing functionality only when required prevents wasted effort and accidental complexity.
+3. **DRY (Don't Repeat Yourself):**
+   - Aligned with SRP, every distinct piece of logic or knowledge should exist **only once** in the entire system.
+   - Eliminating duplication encourages reusable abstractions that scale cleanly and remain easy to maintain.
 
-## 4.3 Humanising Interfaces in Design
+---
 
-### 4.3.1 Why Humanising Interfaces Matters
-**Humanising** means designing interactions that use **social cues**, **cultural signals**, and **care practices**—moving from clicks to connection:
-- Matches how people naturally talk (subtle social cues).
-- Supports real relationships, not just "users" (low-friction, low-ego design).
+## 3.8 Other Software Design Issues and Distributed Systems
 
-Four core benefits:
-1. **Retention**: When an app makes people feel good and respected, they come back.
-2. **Clarity**: Human cues help our brain quickly understand what to do next.
-3. **Inclusion**: Humanised design respects different abilities, cultures, and contexts.
-4. **Trust & Safety**: When an interface feels "human", people feel safer using it.
+Beyond object-oriented design principles, architects must address six systemic engineering issues that arise because most modern computer-based systems operate as **distributed systems** rather than isolated single-machine applications.
+
+### 3.8.1 Distributed Systems Foundations and Examples
+
+> [!info] Definition: Distributed System
+> A **distributed system** is a collection of independent computers that appears to the user as a **single coherent system**, involving several networked computers rather than a single application executing on one machine.
+
+Because system components execute across independently managed nodes connected by a network, designers must explicitly account for:
+1. **Independent Node Management:** Parts of the system run on separate, autonomously managed computers.
+2. **Network Characteristics:** Network **latency** (transmission delay) and **reliability** (packet loss, partitions, node crashes).
+
+```mermaid
+flowchart TB
+    subgraph Nodes ["Distributed System Topology"]
+        WS["Workstations"]
+        PC["Personal Computers"]
+        LAN["Local Area Network (LAN)"]
+        WAN["Wide Area Network Gateway"]
+        FS["File Servers"]
+        SRV["Login, Print & Application Servers"]
+    end
+
+    WS <--> LAN
+    PC <--> LAN
+    LAN <--> WAN
+    LAN <--> FS
+    LAN <--> SRV
+```
+
+#### Real-World Distributed Systems Across Five Domains
+
+| Domain | Representative Distributed Systems |
+| :--- | :--- |
+| **1. Information Society** | Search engines (Google), Wikipedia, Web portals, Cloud services, MySejahtera, MyDigitalID |
+| **2. Education** | E-learning platforms, MOOCs (Massive Open Online Courses), Virtual learning environments |
+| **3. Environmental Management** | Sensor networks monitoring earthquakes, floods, and tsunamis (e.g., NASA's Earth Observing System) |
+| **4. Finance & Commerce** | Online banking, Amazon, eBay, PayPal |
+| **5. Creative Industries & Entertainment** | Online gaming, YouTube, Spotify, Netflix |
+
+#### Benefits of Developing Systems as Distributed Systems
+1. **Resource Sharing:** Enables sharing hardware and software resources across networked computers—including file services, printing services, databases/disks, processors, and servers.
+2. **Concurrency:** Allows multiple processes to execute simultaneously, permitting concurrent access to a single service by multiple clients.
+3. **Fault Tolerance:** Sustains partial hardware or software failures gracefully—informing users to retry later or recovering and rolling back state after a server crash.
+
+### 3.8.2 Taxonomy of the Six Software Design Issues
 
 ```mermaid
 flowchart LR
-    H["<b>Humanising Interfaces</b><br/>(Clicks to Connection)"] --> P1["<b>Pillar 1</b><br/>Social Cues"]
-    H --> P2["<b>Pillar 2</b><br/>Culture in Interaction"]
-    H --> P3["<b>Pillar 3</b><br/>Care in Design"]
+    Issues["Six Key Software Design Issues"]
+    I1["1: Concurrency<br/>Synchronize multi-process execution"]
+    I2["2: Control & Event Handling<br/>React to external & temporal events"]
+    I3["3: Distribution of Components<br/>Partition & communicate across processors"]
+    I4["4: Error & Exception Handling<br/>Handle SW/HW faults & constraint violations"]
+    I5["5: Interaction & Presentation<br/>Effective & efficient UI dialogue"]
+    I6["6: Data Persistence<br/>Manage permanent vs. volatile data"]
+
+    Issues --> I1
+    Issues --> I2
+    Issues --> I3
+    Issues --> I4
+    Issues --> I5
+    Issues --> I6
 ```
 
-### 4.3.2 Pillar 1: Social Cues in Interfaces
-- **From CASA to MASA**:
-  - **CASA (Computers as Social Actors)** *(Nass et al., 1994; Nass & Moon, 2000)*: People apply social rules to computers; social responses occur even with simple interfaces (desktop computers, websites, virtual assistants).
-  - **MASA (Media as Social Actors)** *(Lombard & Xu, 2021; Xu, 2018)*: Extends social actor research across media technologies, emphasizing social cues such as voice, facial expressions, and gestures (conversational AI, virtual agents, social robots).
-- **Four Dimensions of Social Cues**:
-  1. **Anthropomorphic Design**: Giving human identity/persona (e.g., *AirAsia Ask Bo* in 2023, named after executive Bo Lingam, replacing AVA).
-  2. **Conversational Language**: Simple, familiar, locally relevant vocabulary instead of jargon (e.g., *Maybank* banking features).
-  3. **Emotional Design**: Playful, engaging experiences (e.g., *ZUS Coffee's ZUS Catch* in-app mini-game for Hari Raya 2025).
-  4. **Empathy and Feedback**: Real-time updates, ETAs, and support options when problems occur (e.g., *GrabFood* delivery updates and rider/support contact).
-- **Micro-behaviours (Mapped to Nielsen's Principles)**:
-  - *Tone of voice in microcopy* $\leftrightarrow$ **Match between system and the real world**.
-  - *Timing, pacing & acknowledgement* $\leftrightarrow$ **Visibility of system status** (e.g., Grab: *"Pemandu anda akan tiba dalam 2 minit"*; Shopee/Lazada: *"Penjual sedang menyediakan pesanan anda"*).
-  - *Repair paths* $\leftrightarrow$ **User control and freedom** (e.g., *"Maaf, penghantaran anda lewat"* + recovery options).
+---
 
-### 4.3.3 Pillar 2: Culture in Interaction
-Culture shapes user expectations through four patterns:
-1. **Hall's Theory of Communication (High-Context vs. Low-Context)**:
-   - Malaysia leans towards **high-context communication** (meaning conveyed through tone, relationships, social cues, implicit messages): indirect communication (*"Kalau sempat, boleh tolong tengok ya"*), silence as a social cue (*"Read but no reply"*), implicit emotional expression (*"Penat, tapi tak apa."*), and respectful disagreement (*"Mungkin kita boleh pertimbangkan cara lain, Prof."*).
-   - **Low-context design** (e.g., *LinkedIn*): Explicit instructions, step-by-step onboarding, clear navigation, less reliance on assumed knowledge (direct and explicit).
-   - **High-context design** (e.g., *Shopee Malaysia*): Familiar symbols/visual cues, culturally relevant promotions, shared shopping conventions, contextual imagery (contextual and implicit).
-2. **Hofstede's Cultural Dimensions**:
-   - **Power Distance / Hierarchy**: In Malaysian academic and professional settings, respect for hierarchy may influence willingness to question authority or give critical feedback. Tools like *Mentimeter* (anonymous participation) and *Zoom* (private messaging, reactions, raise-hand) provide less intimidating channels.
-   - **Uncertainty Avoidance (UAI) — Minimalism vs. Maximalism**: High-UAI/maximalist designs feature information-rich layouts, multiple offers/choices, ratings, reviews, and social proof; minimalist designs feature clean, spacious layouts, clear visual hierarchy, fewer competing choices, and progressive disclosure.
-3. **Rituals & Seasonality**: Culture shows up as rituals and seasons across the year (e.g., festive campaigns).
-4. **Language & Honorifics**: How we address users matters in the region.
+## 3.9 Issue 1: Concurrency
 
-### 4.3.4 Pillar 3: Care in Design
-$$\text{Care} = \text{Accessibility} + \text{Privacy} + \text{Safety}$$
-- **Accessibility**: Can everyone use it?
-- **Privacy**: Can users control their information?
-- **Safety**: Are users protected from harm?
+**Concurrency** addresses how to **synchronize the execution of systems with multiple processes** so that operations execute both correctly (without race conditions) and efficiently.
 
-> [!summary] In a Nutshell: Humanising Interfaces
-> - **Humanise the experience**: Design for people, not just tasks; consider emotions, not only functions.
-> - **Connect through social cues**: Use thoughtful tone, timing, and feedback so people feel guided, understood, and reassured.
-> - **Respect cultural differences**: Design for context, not assumptions.
-> - **Design with care**: Make technology accessible, protect privacy, and prioritise safety to build trust.
+### 3.9.1 Representing Concurrency: UML Activity Diagrams and Runtime Views
 
+Architects answer two fundamental questions when designing concurrency:
 
-## 4.4 Software Design Measures
+1. **What UML notation represents concurrency among objects?**
+   - **UML Activity Diagrams** use a **fork node** (depicted as a thick synchronization bar) to split a single control flow into multiple **concurrent flows of actions**, and a join/merge structure to reconverge downstream results.
+   - *Adventure Builder Order Processing Example:* After `Receive order`, `Verify credit card` and `Check balance` run; if `[sufficient balance]`, `Fill order` enters a **fork node** that concurrently dispatches `Process activity order`, `Process lodging order`, and `Process airline order` across three external provider swimlanes (`Activity Supplier`, `Lodging Provider`, `Airline Provider`), whose invoices converge back into `Update order status` $\to$ `Notify customer of success`.
+2. **Which architectural structure designs concurrency or shows a runtime view?**
+   - The **Component-and-Connector (C&C) structure/view** models runtime concurrency—depicting concurrent client instances (`Client Teller 1..N`), asynchronous Publish-Subscribe buses, synchronous Request/Reply connectors to `Account Server-Main` and `Account Server-Backup`, and concurrent database access to `Account Database`.
 
-> [!quote] Tom DeMarco
+### 3.9.2 Concurrency Case Study: CRS Online Reservation and Time Constraints
+
+A customer reserves, confirms, and pays for a car rental online. This concurrent transaction involves three objects:
+- **Active object:** `:Customer` (initiates its own control thread)
+- **Passive objects:** `:Rental` and `:Payment`
+
+**Execution & Synchronization Protocol:**
+1. `:Customer` initiates the control thread at `t = now` when the customer clicks to rent the chosen car.
+2. `:Customer` sends `signal1` to `:Rental` instructing `:Rental` to **hold/lock the chosen car** until confirmed—preventing other concurrent customers from booking the same vehicle.
+3. Once the customer clicks the payment button, `:Rental` invokes `:Payment` via `signal2`.
+4. **Time Constraints:**
+   - **Transaction deadline:** The entire transaction must finish within **2 minutes** (`{t..t + 120}`).
+   - **Payment duration:** Payment confirmation must complete within **30 seconds** (`{d..d + 30}`).
+   - **Timeout behavior:** If the customer takes $> 30$ seconds to confirm payment, `:Payment` does not complete/is aborted (`signal3`) and `:Rental` terminates by returning a **"callback"** message (`signal4`) to `:Customer`.
+
+```mermaid
+sequenceDiagram
+    participant C as Customer
+    participant R as Rental
+    participant P as Payment
+
+    Note over C: t = now (Start rental, max 120s)
+    C->>R: signal1 - Hold chosen car until confirmed
+    activate R
+    R->>P: signal2 - Invoke payment on button click
+    activate P
+    Note over P: Duration constraint d..d+30 seconds
+    P-->>R: signal3 - Payment result or timeout over 30s
+    deactivate P
+    R-->>C: signal4 - Callback confirmation or termination
+    deactivate R
+```
+
+---
+
+## 3.10 Issue 2: Control and Handling of Events
+
+**Control and handling of events** organizes software to react accurately to both **external** and **temporal** events.
+
+- Once an object is instantiated, it enters a **state** resulting from events that assign values to its attributes.
+- **External Event:** Triggered by an external user or system input—for example, a customer submitting `startDate` and `endDate` online to create a `Rental` reservation, establishing whether the vehicle is currently reserved.
+- **Temporal Event:** Triggered automatically by the passage of time—for example, the system periodically compares `endDate` against `currentDate`. When $\text{endDate} < \text{currentDate}$, the system transitions the car's rental state from `"Rented"` to `"Available"`.
+
+### 3.10.1 UML State Machine (Statechart) Modeling for CRS
+
+Not every class requires a state machine diagram: `Customer` has no significant lifecycle state transitions, whereas `Rental` undergoes critical state changes. Therefore, UML **state machine diagrams** (also called **statechart diagrams**) are authored exclusively for state-driven classes like `Rental`:
+
+```mermaid
+stateDiagram-v2
+    [*] --> InProcess : Car is rented
+    InProcess --> Rented : "[startDate <= currentDate <= endDate]"
+    Rented --> Available : "[endDate < currentDate]"
+    Available --> [*] : Car is returned
+```
+
+---
+
+## 3.11 Issue 3: Distribution of Components
+
+**Distribution of components** determines how multi-processor or multi-node systems are partitioned into modular software parts that communicate reliably across platforms.
+
+### 3.11.1 Component Taxonomy and Strategic Value
+
+> [!info] Definition: Component
+> A **component** is a modular, catalogued, and easily replaceable implementation construct (e.g., Java libraries, JavaBeans) that exposes a formal **interface** to communicate with other applications or subsystems.
+
+| Component Acquisition Strategy | Description & Examples |
+| :--- | :--- |
+| **Develop Own Component** | Build generic, reusable **utility classes** (e.g., a standard website layout interface component `comInterface`) that teammates import across multiple projects. |
+| **Buy or Get Free Component** | Adopt third-party commercial components, SDK-bundled modules (e.g., Java applets), or free **Open-Source Software (OSS)** / freeware libraries. |
+
+**Why Components Are Important:**
+1. **Standardized Source Reuse:** Teams import proven components rather than rewriting boilerplate logic.
+2. **Plug-and-Play Replaceability:** Compiled executable artifacts (such as `CRS.jar` implementing `CRS Client` in a UML **component diagram**) can be swapped cleanly.
+3. **Cross-Language & Cross-Platform Communication:** Distributed components may be authored in different programming languages and run on heterogeneous operating systems.
+
+```mermaid
+flowchart BT
+    JAR["<<artifact>> CRS.jar"] -.->|"realizes / deploys"| CLIENT["<<component>> CRS Client"]
+```
+
+### 3.11.2 Distributed Information Systems: X-Rent Case Study
+
+Components may be **collocated** (same machine) or **distributed** across geographic networks supported by distributed management systems, **Object Request Brokers (ORBs)**, or **Service-Oriented Architecture (SOA)**.
+
+Consider **X-Rent Company**, which expanded with branches in **Kuala Lumpur** and **Johor** and database servers in **Langkawi** and **Kuala Lumpur**. An **Object Request Broker (Broker)** serves as **middleware** routing requests between the distributed client process and remote server processes:
+
+```mermaid
+flowchart LR
+    Client["Client Process<br/>(Johor Branch)"] <--> Broker["Object Request Broker<br/>(Middleware)"]
+    Broker <--> Srv1["Server Process<br/>(Langkawi)"]
+    Broker <--> Srv2["Server Process<br/>(Kuala Lumpur)"]
+```
+
+### 3.11.3 Multiple Processes vs. Multiple Processors
+
+Because components execute as OS **processes**, designers must distinguish logical concurrency from physical parallelism:
+
+| Execution Model | Logical & Physical Mapping | Timing Suitability & Real-World Examples |
+| :--- | :--- | :--- |
+| **Passive Objects / Sequential** | Run on the **same logical processor** on the **same physical processor**. | Strictly sequential, non-concurrent execution. |
+| **Multiple Concurrent Processes (Single CPU)** | Implemented on **different logical processors** sharing the **same physical processor** via multitasking time-slicing. | Suitable when **no strict time constraint** applies (e.g., Windows multitasking shown in Task Manager); strict deadlines require a **scheduler program**. |
+| **Multi-Processor Environment** | Each task executes on **different physical processors** concurrently. | Essential for **real-time systems** that cannot tolerate execution-time deadline lapses (e.g., **flight radar systems**). |
+
+---
+
+## 3.12 Issue 4: Error and Exception Handling
+
+Both hardware and software failures can occur unpredictably. Good design anticipates faults and communicates clearly with users:
+
+1. **Guidelines for Informative Error Messages:**
+   - Must be **concise yet understandable** (never cryptic).
+   - Must explain the **type of error** that occurred.
+   - Must offer **possible next actions** (e.g., prompting a `"Yes"` / `"No"` / `"Cancel"` choice or listing troubleshooting steps).
+2. **Three Categories of Failures & Exceptions:**
+   - **Action or Event Failure (User-Triggered):** E.g., copying an image in Microsoft Word and closing the app before pasting triggers an informative dialog asking whether to preserve the Clipboard image for other applications (`Yes` / `No` / `Cancel`).
+   - **Software Failure (System/Network-Triggered):** E.g., system hangs or a browser failing to load a webpage displays a clear notice (*"The page cannot be displayed"*) paired with actionable troubleshooting steps (*Refresh*, verify URL spelling, run *Diagnose Connection Problems*).
+   - **Exception or Violation of Constraints (Invalid Data Entry):** Form input fields map directly to class diagram attributes and database column types (e.g., `Customer.custID` is `Integer`, `custName` is `String`). Entering alphabetic characters into `custID` violates type constraints; exception handling intercepts the violation and alerts the user before corrupting database records.
+
+---
+
+## 3.13 Issue 5: Interaction and Presentation
+
+**Interaction and presentation** organizes how software communicates with and responds to users effectively and efficiently—covering form layout (button placement at top, bottom, left, or right), combining menus with buttons, and choosing text labels vs. icons (text buttons avoid ambiguity when icons are unfamiliar).
+
+### 3.13.1 The Dialogue Metaphor
+
+Human–computer interaction follows a **dialogue metaphor**:
+- **User $\to$ System:** Users send input data and set controls to direct actions (including accessible inputs such as **voice input** for blind users).
+- **System $\to$ User:** Systems respond with prompts, requested data, status indicators, error alerts, and guidance.
+- *Modern Applications:* AI customer-service chatbots, smart home assistants, and interactive online help wizards.
+
+### 3.13.2 Four Characteristics of Good Dialogues (Bennett et al., 2006)
+
+| Characteristic | Engineering Guideline | Concrete Example |
+| :--- | :--- | :--- |
+| **1. Consistency** | Standardize commands, formats, layouts, color codes, button labels, and button locations across the entire UI. | If one form places `Add`, `Edit`, `Delete`, `Find` buttons at the bottom, all other data-entry forms must mirror that exact layout and placement. |
+| **2. Appropriate User Support** | Provide contextual help messages, error-recovery advice, linked help levels, hover **tooltips**, and **status bar** messages. | Microsoft Word status bar indicators and toolbar icon tooltips. |
+| **3. Adequate Feedback from System** | Confirm every user dialogue action or direct manipulation promptly. | Clicking `OK` produces immediate confirmation and advances cleanly to the next workflow event. |
+| **4. Minimal User Input** | Minimize typing to prevent data-entry errors by using lookup codes, dropdown selections, editable pre-filled fields, and sensible defaults. | Returning X-Rent members enter only their **membership number** rather than retyping full personal details. |
+
+---
+
+## 3.14 Issue 6: Data Persistence
+
+**Data persistence** governs how long-lived data is archived in permanent storage versus temporary memory:
+
+- **Persistent Data:** Captured via system forms (e.g., `Customer`, `Rental`, `Payment` records) and retained permanently in secondary storage (database) until explicitly deleted by users. Persistent data **must be modeled as attributes in class diagrams**.
+- **Volatile Data:** Intermediate or computed data (e.g., calculating rental day count from `startDate` and `endDate`) held temporarily in RAM and erased when the program exits.
+
+### 3.14.1 The Space vs. Execution Time Trade-Off (Link to Primitiveness)
+
+Because database storage is finite and costly, designers must evaluate the trade-off between **physical disk space** and **runtime execution time**—a decision directly tied to **Primitiveness** (Section 3.5.7):
+
+- **Option A — Recompute on Demand (Prioritizes Space / Primitiveness):** Store only the customer's Identity Card (IC) number; extract the first 6 digits and compute $\text{age} = \text{currentDate} - \text{birthDate}$ dynamically whenever needed. Saves storage space, but incurs CPU computation on every query.
+- **Option B — Persist Derived Attribute (Prioritizes Execution Time):** Compute age once and store it persistently in the database. Faster reads, but consumes extra storage and risks staleness over time unless updated.
+
+---
+
+## 3.15 Review Exercises: Software Design Issues
+
+### 3.15.1 Issue-to-Description Matching
+
+| Design Issue | Core Responsibility Description |
+| :--- | :--- |
+| **Error and exception handling** | How to prevent and tolerate faults and deal with exceptional conditions. |
+| **Distribution of components** | How the software is distributed on the hardware and how components communicate. |
+| **Data persistence** | How long-lived data is to be handled. |
+| **Concurrency** | How to organize the flow of data and the flow of control across concurrent executions. |
+| **Control and handling of events** | How to handle external and temporal events through various mechanisms. |
+| **Interaction and presentation** | Which approach to use to interact effectively and efficiently with users. |
+
+### 3.15.2 True / False Diagnostic Assessment (With Solutions)
+
+| # | Statement | Answer & Explanation |
+| :--- | :--- | :--- |
+| **1** | One benefit of distributed systems is that multiple clients can access the same service concurrently. | **True.** Concurrent multi-client access to shared services is a core advantage of distributed systems. |
+| **2** | Concurrency requires synchronizing multiple processes to ensure correct and efficient execution. | **True.** Synchronization prevents race conditions and coordinates parallel threads safely. |
+| **3** | Control and handling of events focuses only on user-generated events and ignores temporal events. | **False.** It handles **both** external (user-generated) events and temporal (time-triggered) events such as state transitions. |
+| **4** | Error and exception handling should display cryptic technical messages so users do not get confused. | **False.** Error messages must be **clear, concise, and informative**, explaining what happened and suggesting next actions. |
+| **5** | Interaction and presentation issues focus on designing effective user interfaces, such as placement of buttons or use of icons. | **True.** Layout, navigation, button placement, and icon vs. text clarity are central to UI effectiveness and efficiency. |
+| **6** | The dialogue metaphor refers to a back-and-forth message exchange between users and the system. | **True.** Users send inputs/controls and the system replies with outputs, prompts, and status updates. |
+| **7** | Data persistence refers to temporary memory that is deleted once the system is closed. | **False.** Persistent data is stored **permanently in secondary storage (database)**, whereas temporary memory erased on exit is **volatile** data. |
+
+---
+
+# Topic 4: Software Quality Analysis and Evaluation
+
+## 4.1 Software Quality, Quality Attributes, and Quality Models
+
+Software quality cannot be evaluated vaguely; it must be specified quantitatively through explicit **quality attributes**, governed by **quality requirements**, and structured using standardized **quality models**.
+
+### 4.1.1 Quality Attributes (WHAT?) vs. Quality Requirements (HOW?)
+
+> [!info] Definitions: Quality Attribute vs. Quality Requirement
+> - **Quality Attribute (WHAT?):** A **measurable or testable property** of a system used to indicate how well the system satisfies the needs of its stakeholders (e.g., *Maintainability*, *Portability*, *Reliability*, *Usability*). Quality attributes must be **objective** and specified **in sufficient detail**.
+> - **Quality Requirement (HOW?):** A **specification of the acceptable values** of a quality attribute that must be satisfied by the system.
+
+> [!warning] Omission Hazard in Requirements Specifications
+> Leaving particular quality attributes out of a requirements specification implies to developers that those attributes are unimportant—even when they were actually omitted due to a lack of understanding of the quality or how to specify it measurably.
+
+### 4.1.2 Survey of Classical and Standard Quality Models
+
+A **quality model** is a formal specification of the required characteristics that a software system must exhibit:
+
+| Quality Model | Core Structural Organization |
+| :--- | :--- |
+| **McCall Quality Model** | Organizes software quality around three operational uses: **Product Revision**, **Product Operations**, and **Product Transition**. |
+| **Boehm Quality Model** | Shares a common subset of factors with McCall's model while introducing additional hierarchical quality attributes. |
+| **ISO/IEC 9126-1:2001 Standard** | Defines six canonical quality characteristics: **Functionality**, **Reliability**, **Usability**, **Efficiency**, **Maintainability**, and **Portability**. |
+| **Moore's Quality Model** | Classifies quality attributes into **three main categories** based on observability and structural locus (execution-observable, non-execution-observable, intrinsic). |
+
+### 4.1.3 Moore's Three Categories of Quality Attributes
+
+```mermaid
+flowchart TD
+    QM["Moore's Three Categories of Quality Attributes"]
+    C1["1: Observable During Execution<br/>(Viewed while running software)<br/>• Functionality, Performance<br/>• Reliability, Usability"]
+    C2["2: Not Observable During Execution<br/>(Cannot be viewed at runtime)<br/>• Modifiability, Portability<br/>• Reusability, Testability"]
+    C3["3: Intrinsic to Architecture or Design<br/>(Built-in to structural blueprints)<br/>• Traceability, Consistency<br/>• Completeness"]
+
+    QM --> C1
+    QM --> C2
+    QM --> C3
+```
+
+### 4.1.4 Case Study: Quality Attributes in X-Rent Sdn Bhd (MIS & CRS)
+
+**X-Rent Sdn Bhd** is a car rental company operating on Langkawi Island (owned by Mr. Adam), serving local and foreign tourists via a **Management Information System (MIS)** composed of three subsystems: **Car Rental System (CRS)**, **Human Resource System (HRS)**, and **Account Management System (AMS)**.
+
+| Category | Quality Attribute | Description and Concrete CRS Example |
+| :--- | :--- | :--- |
+| **Observable during execution** | **Performance** | How fast the system responds, its capacity, and behavior under heavy loads. *Example:* How many users can access the online CRS concurrently? |
+| **Observable during execution** | **Reliability** | Ability to perform a specified function within a specified time. *Example:* Online rental payment is charged immediately upon user confirmation. |
+| **Observable during execution** | **Usability** | Useful interface features supporting end users. *Example:* After making an online rental reservation, users review full booking details before confirming online payment. |
+| **Not observable during execution** | **Portability** | Ability of the software to execute across different platforms. *Example:* CRS can be browsed seamlessly on both Windows and Linux operating systems. |
+| **Not observable during execution** | **Reusability** | Degree to which object-oriented components can be reused. *Example:* The `Rental` class can be reused across other rental products and services. |
+| **Not observable during execution** | **Testability** | Ease with which software can be tested effectively. *Example:* Reservation data can be entered via forms and systematically tested for online booking. |
+| **Intrinsic to architecture or design** | **Traceability** | Ease of tracing software modifications across affected components. *Example:* A change in the `Rental` class can be traced immediately across all dependent classes. |
+| **Intrinsic to architecture or design** | **Consistency** | Adherence to standardized design conventions. *Example:* All navigation menus must appear on the left side across every webpage of the CRS website. |
+| **Intrinsic to architecture or design** | **Completeness** | Assurance that all requirements are captured in the design. *Example:* Every functional requirement of CRS is modeled in corresponding UML diagrams. |
+
+---
+
+## 4.2 Quality Analysis and Evaluation Techniques Overview
+
+Design quality cannot be verified by a single method. Engineers combine **three overarching categories of evaluation techniques**—two static and one dynamic:
+
+```mermaid
+flowchart LR
+    Tech["Design Quality Evaluation Techniques"]
+    A["A: Software Design Reviews (Static)<br/>Verify design artefacts manually/collaboratively<br/>• Technical reviews (architecture & design)<br/>• Inspections, walkthroughs, informal reviews"]
+    B["B: Static Analysis (Static, Non-Executable)<br/>Automated verification without execution<br/>• Fault-tree analysis<br/>• Automated cross checking & SCA tools"]
+    C["C: Simulation and Prototyping (Dynamic)<br/>Evaluate runtime behavior & UX dynamically<br/>• Simulation of critical systems<br/>• Exploratory prototyping"]
+
+    Tech --> A
+    Tech --> B
+    Tech --> C
+```
+
+---
+
+## 4.3 Technique A: Software Design Reviews (SDR)
+
+A **review** is an evaluation of a software product to ascertain discrepancies from planned results and recommend improvements. Reviews are applicable at **any stage of the SDLC** to uncover errors early—when they are cheapest to fix—and are typically group-based, varying from quite informal to rigorously formal.
+
+### 4.3.1 Taxonomy and Formality Spectrum of SDRs
+
+```mermaid
+flowchart BT
+    L4["Informal Review (Lowest Formality)<br/>No formal process or guidelines; e.g., XP pair review<br/>Goal: Inexpensive learning & understanding"]
+    L3["Walkthrough<br/>Author-led step-by-step presentation<br/>Goal: Learning, common understanding & finding defects"]
+    L2["Technical Review<br/>Peer examination led by moderator<br/>Goal: Discussion, decisions, spec conformity & defect finding"]
+    L1["Inspection (Highest Formality)<br/>Checklist-driven peer examination with metrics & logged results<br/>Goal: Finding defects rigorously"]
+
+    L4 --> L3 --> L2 --> L1
+```
+
+| SDR Type | Primary Purpose | Process Structure & Participants |
+| :--- | :--- | :--- |
+| **Inspection** | Finding defects | Criteria defined in formal **checklists**; peer examination led by a **moderator**; limited scope assigned per inspector; collects quantitative **metrics** and documented defect logs. |
+| **Technical Review** | Discussing, decision making, finding defects, checking spec conformity and regulatory adherence | Structured peer examination led by a **moderator** with documented outcomes. |
+| **Walkthrough** | Learning, gaining understanding, finding defects | Step-by-step presentation led by the **author** to gather feedback and establish a common understanding of the artifact. |
+| **Informal Review** | Inexpensive feedback, understanding, learning | Single review with **no formal process** or strict guidelines; may review own or peer's design (e.g., **peer-review in eXtreme Programming (XP)**). |
+| **Management Review** | Project governance & milestone tracking | Evaluates progress, schedules, and resource alignment against management plans. |
+
+### 4.3.2 Software Inspections: Verification Scope, Process, and Log Forms
+
+Software inspections verify two complementary artifact classes:
+- **Document Inspection / Review:** Audits phase documents (`project plans`, quality instructions in the company repository, correction of completed work, and compliance/relevance) for quality, correctness, and relevance.
+- **Code Inspection / Review:** Audits `"computer file"` artifacts (models, program source files, test scenarios) for readability, presence and pertinence of comments, and compliance with the design.
+
+#### End-to-End Software Inspection Process
+
+```mermaid
+flowchart LR
+    IN["Inputs:<br/>Work Product & Resources<br/>(Procedures, Tools, Schedule, Training)"] --> P["1: Planning<br/>(Select Inspection Team)"]
+    P --> O["2: Overview Meeting<br/>(Present Background Info)"]
+    O --> PR["3: Preparation<br/>(Identify Potential Defects)"]
+    PR --> IM["4: Inspection Meeting<br/>(Find & Record Defects)"]
+    IM --> TH["Third Hour<br/>(Open Issues / Solutions)"]
+    IM --> RW["5: Rework<br/>(Fix Defects)"]
+    TH --> RW
+    RW --> FU["6: Follow-Up<br/>(Verify Fixes)"]
+    FU -.->|"Unresolved defects -> repeat"| P
+    FU --> OUT["Outputs:<br/>Improved Work Product &<br/>By-Products (Defects, Metrics)"]
+```
+
+#### Example Inspection Log Form (Team DT1 — WCMS-HLD-1-03)
+During inspection, defects and reviewer preparation metrics are recorded systematically on an **Inspection Log Form** (e.g., Moderator: M. Python, Owner: M. Bean, Product Size: 15 pages, Meeting Time: 30 min):
+- **Engineer Preparation Data:** Tracks Major/Minor defects found, size reviewed (15 pages), preparation time (60–75 min), and inspection rate ($12$–$15\text{ pages/hr}$; average $13.5\text{ pages/hr}$).
+- **Defect Data Log:** Records numbered defect IDs and exact findings (e.g., `1.01: TBD indicates incomplete specification`, `UCD: Missing use case for adding resources to courses`, `SD 4.3: Message to list students incorrectly passed to instance of Student`, `SD 4.23/4.24: Sequence diagram describes interaction not defined in requirements`), tallying common defects ($6$) and unique defects per inspector.
+
+### 4.3.3 Software Walkthroughs and Case Study
+
+**Walkthroughs** are informal, collaborative reviews of requirements, design documents, and test plans that detect bugs early, reduce overall development costs, strengthen developer–tester–stakeholder communication, lower late-stage risk, and produce a more reliable product.
+
+| Walkthrough Type | Primary Focus |
+| :--- | :--- |
+| **Requirements Walkthrough** | Completeness, clarity, and feasibility of software requirements. |
+| **Design Walkthrough** | Technical feasibility and architectural soundness of the software design. |
+| **Code Walkthrough** | Logic errors, syntax mistakes, and potential security vulnerabilities in source code. |
+| **Test Plan Walkthrough** | Comprehensiveness and effectiveness of planned testing activities. |
+
+#### Case Study: E-Commerce Checkout Platform Walkthrough
+- **Scenario:** A development team conducts a walkthrough of the **test plan** for a new e-commerce checkout workflow (shipping form and order summary).
+- **Walkthrough Findings:**
+  1. Missing test cases for edge cases (such as invalid payment methods).
+  2. Unclear acceptance criteria for successful checkout.
+  3. Potential security vulnerabilities in the payment gateway integration.
+- **Outcomes:** The test plan is revised before coding begins, defects are resolved early, and confidence in the checkout flow increases.
+- **Walkthrough Classification:** **Test plan walkthrough**.
+
+---
+
+## 4.4 Technique B: Static Analysis
+
+**Static analysis** is an evaluation technique that inspects software artifacts **without executing the test object**:
+- **Compiler:** Analyzes source code (`hello_world.c` $\to$ `hello_world.o`) for syntax and type violations prior to execution.
+- **Spell-Checker:** Acts as a static analyzer over documentation to catch spelling defects and improve quality.
+
+> [!question]- What Cannot Be Identified in Static Analysis?
+> Because static analysis does **not** execute the software, it cannot reliably uncover **runtime and dynamic behaviors**—such as race conditions under real multi-threaded load, actual response-time latency/throughput bottlenecks, live network/hardware failures, environment-specific integration faults, or subjective UI usability issues.
+
+### 4.4.1 Representative Static Analysis Tools
+
+| Tool | Primary Target & Purpose |
+| :--- | :--- |
+| **ESLint** | JavaScript and TypeScript linter enforcing coding style and flagging code problems. |
+| **SonarQube** | Open-source continuous quality inspection platform spanning multiple programming languages. |
+| **Pylint** | Python static checker identifying errors and enforcing style guides such as PEP8. |
+| **Checkmarx / Snyk Code** | Security-focused **SAST** (Static Application Security Testing) tools detecting vulnerabilities such as injection flaws and hardcoded secrets. |
+
+### 4.4.2 How Static Code Analysis (SCA) Tools Work
+
+```mermaid
+flowchart LR
+    S1["1: Developers Write Code"] --> S2["2: Code Put Into Intermediary Model<br/>(Language-agnostic parsing;<br/>attack-simulation rules)"]
+    S2 --> S3["3: SCA Tools Run Analyzers on Model<br/>(Normalized syntax tree;<br/>dataflow, structural, semantic, config)"]
+    S3 --> S4["4: SCA Tool Reports<br/>Discovered Vulnerabilities"]
+```
+
+### 4.4.3 Combining Static Analysis with Design Reviews
+
+Static analysis and design reviews work best **in sequence**:
+1. **Run Static Analysis First:** Automatically catches mechanical syntax errors, style violations, cross-reference inconsistencies, and common vulnerability patterns.
+2. **Conduct Design Review Second:** With low-level deviations already eliminated, human reviewers face a smaller artifact volume and can concentrate on architectural intent, semantics, and business logic.
+
+---
+
+## 4.5 Technique C: Simulation and Prototyping
+
+Experiments, simulations, and prototypes provide **dynamic** ways to evaluate architectural behavior that cannot be answered purely on paper—such as determining how many concurrent participants a real-time web-conferencing server can host before user feedback latency degrades.
+
+### 4.5.1 Simulation
+
+> [!info] Definition: Simulation
+> **Simulation** is the representation of selected behavioral characteristics of one physical or abstract system by another system.
+
+- **When Required:** **Critical systems** (e.g., aircraft flight simulators, emergency disaster training environments) require running simulations to verify both user requirements and safety/timing constraints. Non-critical business applications (such as X-Rent MIS) can rely on standard prototyping.
+- **How Simulation Works:** Intuitive simulation software builds a **visual mock-up** incorporating timings, rules, resources, and constraints to mirror real-world dynamics—for example, simulating customer movement through a busy supermarket to optimize staffing levels, floor layout, and supply chain capacity.
+
+### 4.5.2 Prototyping ("Build It First, Build It Right")
+
+**Prototyping** rapidly constructs an early, simplified working version of a proposed system—incomplete in full functionality, yet containing basic UI forms and data-entry fields to demonstrate core concepts dynamically.
+
+- **Three Core Benefits:**
+  1. **Early User Validation:** Catch usability flaws and refine requirements before heavy engineering investment.
+  2. **Reduced Development Risk:** Detect structural problems early and avoid expensive late-stage rework.
+  3. **Improved Communication:** Align developers and stakeholders around a shared, tangible vision.
+- **Evolution of Prototypes (Increasing Fidelity over Time):**
+  $$\text{Sketch} \longrightarrow \text{Paper Prototype} \longrightarrow \text{Digital Mockup} \longrightarrow \text{Working Prototype}$$
+- **Tools & Techniques:** Modern interactive tools (**Figma**, **Adobe XD**, **InVision**, **Sketch**, **Proto.io**), low-tech methods (**paper prototyping**, **whiteboard sketching**), collaborative online sharing, and **usability testing** (observing users interact with the prototype to expose pain points).
+
+#### Simulation vs. Prototyping Comparison
+
+| Dimension | Simulation | Prototyping |
+| :--- | :--- | :--- |
+| **Focus** | System behavior and performance under rules/loads | User interaction and core functionality |
+| **Complexity** | Can be highly complex behavioral/mathematical models | Ranges from simple mockups to functional prototypes |
+| **Fidelity** | Can be abstract or detailed representations | Should resemble the final product in look and feel |
+| **Cost** | Can be expensive to develop and maintain | Relatively cheaper and faster to create |
+
+#### Two Approaches to Prototyping
+
+| Prototyping Approach | Lifecycle Mechanism | Ideal Use Case |
+| :--- | :--- | :--- |
+| **Evolutionary Prototyping** | The initial prototype is **iteratively improved** until it evolves into the complete production system delivered to users. | Suitable when users are **sure of what they want** from the software. |
+| **Throw-Away Prototyping** | The initial prototype is **discarded** once user requirements have been clarified and captured. | Suitable when users are **not sure of what they want** from the software. |
+
+#### Stages in the Prototyping Model (Pressman, 2005)
+
+```mermaid
+flowchart LR
+    C["1: Communication<br/>(Developers & users align on goals)"] --> Q["2: Quick Plan & Design Model<br/>(SQA team starts checking design)"]
+    Q --> B["3: Build Prototype<br/>(Develop prototype from design)"]
+    B --> D["4: Deploy, Deliver, Feedback<br/>(Evaluate via SQA manager & user feedback)"]
+    D -.->|"Refine & iterate"| C
+```
+
+---
+
+## 4.6 Humanising Interfaces in Design (Social Cues, Culture, and Care)
+
+Beyond functional correctness and technical metrics, software quality depends on **humanising interfaces**—moving *from clicks to connection* by designing interactions that align with how people naturally communicate, support real relationships rather than treating people merely as "users," use subtle social cues, and minimize friction and ego.
+
+### 4.6.1 Why Humanising Interfaces Matters and the Three Core Pillars
+
+```mermaid
+flowchart TD
+    Why["Why Humanise Interfaces?"]
+    W1["1: Trust and Safety<br/>Human interfaces help users feel safer"]
+    W2["2: Clarity<br/>Human cues help brains understand next steps quickly"]
+    W3["3: Inclusion<br/>Respects diverse abilities, cultures & contexts"]
+    W4["4: Retention<br/>Users return when respected and valued"]
+
+    Why --> W1
+    Why --> W2
+    Why --> W3
+    Why --> W4
+```
+
+**Humanising** is defined as **designing interactions that use social cues, cultural signals, and care practices**, structured around three pillars:
+
+```mermaid
+flowchart LR
+    H["Humanising Interfaces"]
+    P1["Pillar 1: Social Cues<br/>CASA to MASA, microcopy, feedback"]
+    P2["Pillar 2: Culture<br/>Hall, Hofstede, rituals & honorifics"]
+    P3["Pillar 3: Care<br/>Accessibility, Privacy, Safety via Nielsen"]
+
+    H --> P1
+    H --> P2
+    H --> P3
+```
+
+---
+
+### 4.6.2 Pillar 1: Social Cues in User Interfaces
+
+#### Theoretical Foundation: From CASA to MASA
+
+| Framework | Core Thesis | Key Cues & Representative Systems |
+| :--- | :--- | :--- |
+| **CASA — Computers as Social Actors** *(Nass et al., 1994; Nass & Moon, 2000)* | Humans subconsciously apply social rules to computers; social responses arise even from simple interfaces. | Desktop computers, standard websites, early virtual assistants. |
+| **MASA — Media as Social Actors** *(Lombard & Xu, 2021; Xu, 2018)* | Extends social-actor responses across modern interactive media technologies. | Emphasises **voice**, **facial expressions**, and **gestures** in conversational AI, virtual agents, and social robots. |
+
+#### Four Categories of Social Cues (Malaysian Industry Case Studies)
+
+| Social Cue Category | Design Mechanism | Real-World Example |
+| :--- | :--- | :--- |
+| **1. Anthropomorphic Design** | Assigning human names, personas, avatars, and conversational greetings to software agents. | **AirAsia "Ask Bo" (2023):** Replaced previous virtual assistant AVA; named after executive Bo Lingam and adopts his human identity (*"Hi, I'm Bo. How can I help?"*) with transparent expectation setting (*"AskBo can make mistakes, so double-check it"*). |
+| **2. Conversational Language** | Replacing intimidating domain jargon with simple, familiar, locally relevant vocabulary. | **Maybank (MAE):** Uses everyday terms such as *Tabung*, *Split Bill*, *Pay Bills*, *Secure2u*, and *Transfer* instead of complex financial terminology. |
+| **3. Emotional Design** | Evoking positive affect, playfulness, and emotional warmth inside utilitarian workflows. | **ZUS Coffee "ZUS Catch" (March 2025):** Introduced an in-app mini-game and playful *ZUS Buddy* characters during a Hari Raya campaign (*"IT'S OKAY to Feel Emotions"*), transforming routine coffee ordering into a playful experience. |
+| **4. Empathy and Feedback** | Reassuring users through transparent live status, clear ETAs, and accessible human escalation paths. | **GrabFood:** Provides real-time map tracking, live status (*"Heading to Restaurant"*), arrival windows (*16–22 min*), and direct options to contact riders or customer support when problems occur. |
+
+#### Micro-Behaviours, Microcopy, and Heuristic Alignment
+
+Subtle **micro-behaviours** connect humane interaction directly to Jakob Nielsen's usability heuristics:
+1. **Tone of voice in microcopy** $\longrightarrow$ *Match between system and the real world* (e.g., Grab's reassuring message *"Pemandu anda akan tiba dalam 2 minit"*; Shopee/Lazada updates *"Penjual sedang menyediakan pesanan anda"* and empathetic recovery *"Maaf, penghantaran anda lewat"* with recovery options, contrasted against intrusive promotional popups).
+2. **Timing & pacing** $\longrightarrow$ *Visibility of system status* (e.g., live driver location and step-by-step parcel tracking milestones).
+3. **Acknowledgement** $\longrightarrow$ *Visibility of system status* (confirming user actions immediately).
+4. **Repair paths** $\longrightarrow$ *User control and freedom* (letting users undo, edit, or recover gracefully—e.g., *"Microcopy that cares"* inline form validation such as *"Please enter a valid email"* and *"Please include at least one number"* rather than dead-end error pages).
+
+---
+
+### 4.6.3 Pillar 2: Culture in Interaction
+
+Culture shapes user expectations through four recurring patterns: **Hall's Theory of Communication**, **Hofstede's Cultural Dimensions**, **Rituals & Seasonality**, and **Language & Honorifics**.
+
+#### 4.6.3.1 Hall's Theory of Communication: High-Context vs. Low-Context Design
+Malaysia leans toward **high-context communication**, where meaning relies heavily on tone, relationships, social cues, and implicit context:
+- *Indirect communication (WhatsApp):* `"Kalau sempat, boleh tolong tengok ya"`
+- *Silence as a social cue (Telegram):* Read without an immediate reply
+- *Implicit emotional expression (Instagram):* `"Penat, tapi tak apa."`
+- *Respectful disagreement (Microsoft Teams):* `"Mungkin kita boleh pertimbangkan cara lain, Prof."`
+
+| Dimension | Low-Context Design (Example: LinkedIn) | High-Context Design (Example: Shopee Malaysia) |
+| :--- | :--- | :--- |
+| **Communication Style** | **Direct and explicit** | **Contextual and implicit** |
+| **Interface Patterns** | Explicit instructions and explanations; step-by-step onboarding; clear navigation and expectations; minimal reliance on assumed knowledge. | Familiar symbols and visual cues; culturally relevant promotions (e.g., *Jualan Persediaan Ramadan*); reliance on shared shopping conventions and contextual imagery. |
+
+#### 4.6.3.2 Hofstede's Cultural Dimensions in UX
+Hofstede's six cultural dimensions—**Power Distance**, **Individualism vs. Collectivism**, **Masculinity vs. Femininity**, **Uncertainty Avoidance (UAI)**, **Long vs. Short Term Orientation**, and **Indulgence vs. Restraint**—directly inform UI and collaboration design:
+- **Power Distance (Respect for Hierarchy):** In Malaysian academic and professional environments, high respect for hierarchy can inhibit open disagreement or critical feedback toward authority figures. Tools mitigate this via safer channels:
+  - **Mentimeter:** Anonymous participation lets students share honest opinions and ask questions without revealing identity.
+  - **Zoom:** Private messaging, emoji reactions, and raise-hand controls offer lower-intimidation ways to participate.
+- **Uncertainty Avoidance (UAI) — Minimalism vs. Maximalism:**
+
+| Layout Paradigm | Representative Example | Design Characteristics |
+| :--- | :--- | :--- |
+| **Minimalism** | Apple Store | Clean and spacious layout; clear visual hierarchy; fewer competing choices; progressive disclosure of information. |
+| **Maximalism** | Taobao | Information-rich layout; multiple offers and choices; prominent ratings, reviews, and social proof; visible promotional and shopping cues. |
+
+#### 4.6.3.3 Rituals & Seasonality and Language & Honorifics
+- **Rituals & Seasonality:** Interfaces adapt to cultural seasons and annual events (e.g., Shopee *12.12 Birthday Sale*, Grab *Penjimatan Perayaan / Ramadan* campaigns).
+- **Language & Honorifics:** Supporting local languages (e.g., `Bahasa` / `English` toggles) and culturally respectful modes of address (such as formal Malaysian honorifics `YM. Dato'/Dr./Tuan/Puan`) builds immediate regional respect and trust.
+
+---
+
+### 4.6.4 Pillar 3: Care in Design via Nielsen's 10 Usability Heuristics
+
+In humanised design, **Care** encompasses three ethical and operational commitments (**APS**):
+- **Accessibility:** *Can everyone use it?*
+- **Privacy:** *Can users control their information?*
+- **Safety:** *Are users protected from harm?*
+
+Jakob Nielsen's **10 Usability Heuristics** operationalize these three Care commitments across concrete interface patterns:
+
+| Care Focus | Associated Nielsen Usability Heuristics |
+| :--- | :--- |
+| **Accessibility** *(Can everyone use it?)* | • **Visibility of system status** *(Microcopy Fix-It)*<br/>• **Consistency and standards**<br/>• **Recognition rather than recall** *(Microcopy Fix-It)*<br/>• **Flexibility and efficiency of use**<br/>• **Aesthetic and minimalist design** |
+| **Privacy** *(Can users control their information?)* | • **Match between system and the real world**<br/>• **User control and freedom**<br/>• **Error prevention** |
+| **Safety** *(Are users protected from harm?)* | • **User control and freedom**<br/>• **Help users recognize, diagnose, and recover from errors**<br/>• **Help and documentation** |
+
+> [!abstract] Synthesis: Humanising Design in a Nutshell
+> 1. **Humanise the experience:** Design for people, not just tasks—consider emotions alongside functions.
+> 2. **Connect through social cues:** Use thoughtful tone, timing, and feedback so people feel guided, understood, and reassured.
+> 3. **Respect cultural differences:** Design for real-world context rather than unexamined assumptions.
+> 4. **Design with care:** Prioritize accessibility, privacy, and safety to earn lasting user trust.
+
+---
+
+## 4.7 Software Design Measures and Metrics Foundations
+
+> [!quote] Tom DeMarco (Software Engineer)
 > *"You can't control what you can't measure."*
 
-Measurement is fundamental to any engineering discipline—used by software engineers for decision-making and quality analysis:
-- **Why measure?**
-  1. Indicate the **quality** of the product.
-  2. Assess the **productivity** of the people producing the product.
-  3. Form a **baseline for estimation**.
-  4. Assess the **benefits** derived from new software engineering methods and tools.
-- **Types of Metrics**:
-  1. **Product metrics**: Measure the software product at any stage of development (e.g., design complexity, program size).
-  2. **Process metrics**: Measure the software development process (SDLC) for long-term process improvement (e.g., overall development time, testers' productivity).
-  3. **Project metrics**: Measure software projects to monitor and control the project (e.g., project completion time, man-hours).
+Measurement (also referred to as **metrics**) is fundamental to every engineering discipline. In software engineering, metrics empower project managers to monitor progress, guide engineers in technical decision making, and serve as the quantitative backbone of quality analysis.
 
-### 4.4.1 Categories of Metrics
-1. **Size-related** *(Focus of this course)*: Measure software size (design or implementation) using **Lines of Code (LOC)** and **Function Points (FP)**.
-2. **Complexity** *(Focus of this course)*: Measure logical complexity or information/data flow (**Cyclomatic Complexity**, **Extended Cyclomatic Complexity**).
-3. **Halstead**: Measure program vocabulary, length, and volume.
-4. **Quality**: Measure defects, reliability, and maintainability.
+### 4.7.1 Objectives of Software Measurement
 
-### 4.4.2 Size-Related Metrics: Lines of Code (LOC)
-- **Size in bytes**: Size of files in bytes (e.g., $14\text{ KB}$ / $150,565$ bytes).
-- **LOC (Lines of Code)**: All lines in source code files. Pezze & Young (2008) define LOC as lines of code **excluding comments and blank lines**.
-- **eLOC (Effective Lines of Code)**: Excludes comments, blank lines, and standalone braces or parentheses.
-- **LLOC (Logical Lines of Code)**: Identified by logical separators such as semicolons (`;`).
+Software measurement serves four primary purposes:
+1. **Indicate product quality:** Quantify defects, complexity, and structural soundness.
+2. **Assess producer productivity:** Evaluate team and individual engineering output objectively.
+3. **Form a baseline for estimation:** Establish historical data to forecast effort, duration, and cost.
+4. **Assess new methods and tools:** Measure whether adopting new engineering techniques or IDEs actually improves outcomes.
 
-#### LOC Examples
-```cpp
-// Import header file
-#include <iostream>
-int main() {
-    int num = 10;
-    // Logic of even number
-    if (num % 2 == 0)
-    {
-        cout << "It is an even number";
+### 4.7.2 Product, Process, and Project Metrics
+
+| Metric Type | Target Entity | Purpose & Scope | Concrete Examples |
+| :--- | :--- | :--- | :--- |
+| **1. Product Metrics** | Software product | Measures the software artifact at **any stage of its development**. | Complexity of software design, program size (LOC, FP). |
+| **2. Process Metrics** | Software processes (SDLC) | Measures the development process with the intent of **long-term process improvement**. | Overall development time, testers' productivity, defect removal efficiency. |
+| **3. Project Metrics** | Software projects (e.g., resources) | Measures an active project to **monitor and control** execution. | Project completion time, total man-hours, budget burn. |
+
+### 4.7.3 Four Categories of Software Metrics
+
+Metrics further divide into four technical categories (**Size-Related** and **Complexity** are the primary focus of CKS221):
+
+```mermaid
+flowchart LR
+    M["Categories of Software Metrics"]
+    C1["Size-Related (Course Focus)<br/>Measure software size in design or implementation<br/>• Lines of Code (LOC) & Function Points (FP)"]
+    C2["Complexity (Course Focus)<br/>Measure logical complexity or data/control flow<br/>• Cyclomatic Complexity (CC) & Extended CC (ECC)<br/>• OO Metrics (WMC, DIT, NOC, RFC, CBO, LCOM)"]
+    C3["Halstead Metrics<br/>Measure program vocabulary, length, and volume"]
+    C4["Quality Metrics<br/>Measure defects, reliability, and maintainability"]
+
+    M --> C1
+    M --> C2
+    M --> C3
+    M --> C4
+```
+
+---
+
+## 4.8 Size-Related Metrics: Lines of Code (LOC) and Function Points (FP)
+
+### 4.8.1 Lines of Code (LOC) and Code-Size Variants
+
+**Lines of Code (LOC)** is among the earliest and most widely used software size measures (Khan et al., 2006). Because teams can count lines differently, organizations must **standardise** what counts as a line of code:
+
+| Size Metric | Definition & Counting Rules | Key Characteristics |
+| :--- | :--- | :--- |
+| **Size (Bytes)** | Physical size of source files in bytes (e.g., `14 KB` / `150,565 bytes`). | Storage footprint only; sensitive to formatting and encoding. |
+| **Lines** | **All lines** in source code files. | Includes blank lines, comments, and standalone braces. |
+| **LOC (Physical Lines)** | According to **Pezzè & Young (2008)**, lines of code that **exclude comments** (`/* */`, `//`) and **blank lines**. | Derived from pseudo-code in detailed design; exact calculation requires completed implementation code. |
+| **eLOC (Effective LOC)** | Effective lines excluding comments, blank lines, and standalone braces (`{`, `}`) or parentheses. | Prevents formatting styles (e.g., Allman vs. K&R braces) from inflating size. |
+| **LLOC (Logical LOC)** | Logical statements identified by **logical separators** such as semicolons (`;`) or control statements. | Measures executable statement count regardless of multi-statement single-line packing. |
+
+#### Reference Java Program (MyApp) and LOC/LLOC Walkthroughs
+
+Standardized LOC counting excludes comments (`/* ... */`, `// ...`) and empty lines. Consider the sample Java Swing class `MyApp`:
+
+```java
+package javaWorld;
+
+/* An example of java program */
+import javax.swing.*;
+import java.awt.*;
+
+public class MyApp extends JFrame {
+    String strValue = "";
+    Container pane = getContentPane();
+    JLabel myLabel1 = new JLabel();
+    public MyApp() { // default constructor
+        setTitle("My First Application");
+        setSize(200, 100);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        pane.setLayout(new GridLayout(1, 1));
+        pane.add(myLabel1);
+        strValue = "Hello!";
+        myLabel1.setText(strValue);
+        setVisible(true);
     }
-    return 0;
+    public static void main(String[] args) {
+        MyApp myApp = new MyApp();
+    }
 }
 ```
-- **Physical LOC**: $9$ lines | **LLOC**: $2$ (`if` statement and `cout` statement) | **Comment lines**: $2$.
 
+**Worked Example 1 (C++ Even Number Check):**
+```cpp
+//Import header file
+#include <iostream>
+int main() {
+int num = 10;
+
+//Logic of even number
+
+    if(num % 2 ==0)
+    {
+        cout <<"It is an even number";
+    }
+return 0;
+}
+```
+- **Physical LOC:** `9` lines (`#include`, `int main() {`, `int num = 10;`, `if(num % 2 ==0)`, `{`, `cout ...;`, `}`, `return 0;`, `}`).
+- **Logical Lines of Code (LLOC):** `2` core logic statements counted (`if` statement and `cout` statement).
+- **Comment lines:** `2` (`//Import header file`, `//Logic of even number`).
+
+**Worked Example 2 (Single-Line Loop):**
 ```c
 for (i = 0; i < 100; i++) printf("hello"); /* How many lines of code is this? */
 ```
-- **Physical LOC**: $1$ line | **LLOC**: $2$ (`for` statement and `printf` statement) | **Comment lines**: $1$.
+- **Physical LOC:** `1` physical line of code.
+- **Logical Lines of Code (LLOC):** `2` logical lines of code (`for` statement and `printf` statement).
+- **Comment lines:** `1` inline comment (`/* How many lines of code is this? */`).
 
-### 4.4.3 Size-Related Metrics: Function Points (FP)
-Because exact LOC can only be measured *after* code is written, **Function Points (FP)** (Albrecht, 1981) estimate the **"amount of functionality"** at the **detailed design** stage (from pseudo-code, algorithms, or GUI prototypes):
-- *House analogy*: Square feet $\approx$ LOC (size only); Number of bedrooms & baths $\approx$ Function Points (size & function).
+> [!important] Fundamental Limitation of LOC
+> Exact LOC can **only** be calculated once the source program has been written. To estimate size, effort, and project cost quotations **early at the design stage** (from pseudo-code, algorithms, or GUI prototypes), managers rely on **Function Points (FP)**.
 
-#### The 4-Step Function Point Process
-1. **Count business functions** across **5 components** (derived from system documents or prototypes):
-   - **EI** (External Input), **EO** (External Output), **EQ** (External Inquiry), **ILF** (Internal Logical Files), **EIF** (External Interface Files).
-2. **Establish Complexity Factor** (`Low`, `Average`, `High`) using **RET** (Record Element Types), **DET** (Data Element Types), and **FUR** (Files Updated or Referenced):
-   - **EI, EO, EQ** are ranked using **FUR** and **DET**.
-   - **ILF, EIF** are ranked using **RET** and **DET**.
-   - Sum the weighted counts to obtain **Unadjusted Function Points (UFP)**.
-3. **Compute Value Adjustment Factor (VAF)** (influence multiplier ranging from $0.65$ to $1.35$) based on **14 general system characteristics** rated $0$ (no influence) to $5$ (strong influence): Data communications, Distributed process, Performance, Configuration, Transaction rate, Online data entry, End-user efficiency, Online update, Complex process, Reusability, Installation, Operational, Multiple installation, Maintainability.
-4. **Calculate Final FP**:
-   $$\text{FP} = \text{UFP} \times \text{VAF}$$
+---
 
-#### Worked Example: X-Rent Contact Details Form
-- Given $\text{DET} = 16$, $\text{FUR} = 1$, $\text{RET} = 1$:
-  - For **EI, EO, EQ** ($\text{FUR}=1, \text{DET}>15$) $\rightarrow$ **Average** ($\text{EI}=4, \text{EO}=5, \text{EQ}=4$).
-  - For **ILF, EIF** ($\text{RET}=1, \text{DET}=1\text{--}19$) $\rightarrow$ **Low** ($\text{ILF}=7, \text{EIF}=5$).
-  - $\text{UFP} = (1 \times 4) + (1 \times 5) + (1 \times 4) + (1 \times 7) + (1 \times 5) = 25$.
-  - With $\text{VAF} = 1.05$: $\text{FP} = 25 \times 1.05 = 26.25\text{ FPs}$.
-- **Effort & Cost Estimation**:
-  - Assuming $26.25\text{ FP} \equiv 26.25\%$ effort of an $8\text{-hour/day}$ engineer: $\text{Time} = \frac{8}{100} \times 26.25 = 2.1\text{ hours}$.
-  - At $\text{RM }100/\text{day}$ ($\text{RM }12.50/\text{hour}$): $\text{Cost} = 12.50 \times 2.1 = \text{RM }26.25$.
-- **Standards**: **ISO/IEC** defines fundamental FP concepts; **IFPUG** (International Function Point Users' Group) is the *de facto* standard.
+### 4.8.2 Function Points (FP): Concept and Architecture
 
-### 4.4.4 Complexity Metrics: Cyclomatic Complexity (CC)
-**Complexity** is the degree to which a component or system has a design or internal structure that is difficult to understand, maintain, and verify.
+Proposed by **Allan Albrecht (1981)** at IBM, **Function Points (FP)** measure software size by the **number and complexity of functions** the system performs—estimating the *"amount of functionality"* required before code is written.
 
-**McCabe's Cyclomatic Complexity (1976)** measures the number of **linearly independent paths** through a program unit (function, module, method, or class) using its **Control Flow Graph (CFG)** (nodes = computational statements; edges = transfer of control):
+- **House Analogy:**
+  - House's square footage $\approx$ **Software LOC** (measures raw physical size only).
+  - Number of bedrooms & bathrooms $\approx$ **Function Points** (measures size **and** functional capability).
+
+#### The Four-Step Function Point Process
+
+```mermaid
+flowchart LR
+    S1["1: Count Business Functions<br/>Across 5 FP Components<br/>(EI, EO, EQ, ILF, EIF)"] --> S2["2: Apply Complexity Factors<br/>Rate Low/Average/High via RET, DET, FUR<br/>-> Sum into Unadjusted FP (UFP)"]
+    S2 --> S3["3: Compute Influence Multiplier (VAF)<br/>Based on 14 General Characteristics<br/>(Range: 0.65 to 1.35)"]
+    S3 --> S4["4: Calculate Final FP<br/>FP = UFP x VAF<br/>-> Estimate effort, time & cost"]
+```
+
+#### The Five Function Point Components (Derived from System Documents & Prototypes)
+
+```mermaid
+flowchart LR
+    EI["External Input (EI)"] -->|"I/U (Input/Update)"| ILF["Internal Logical Files (ILF)<br/>inside System X"]
+    ILF <-->|"O/U (Output/Update)"| EO["External Output (EO)"]
+    ILF <-->|"I/O"| EQ["External Inquiry (EQ)"]
+    EIF["External Interface Files (EIF)<br/>inside System Y"] -->|"R (Read)"| EQ
+```
+
+1. **External Input (EI):** Inputs entering System X to create/update internal data.
+2. **External Output (EO):** Outputs/reports generated from System X.
+3. **External Inquiry (EQ):** Interactive input/output queries retrieving data from ILFs or EIFs.
+4. **Internal Logical Files (ILF):** Logical data groups/tables maintained *within* System X (e.g., `Contact` table).
+5. **External Interface Files (EIF):** Logical data groups referenced from an *external* system (System Y).
+
+#### Complexity Factors: RET, DET, and FUR
+
+Each of the five components is rated **Low**, **Average**, or **High** using three factors (Longstreet, 2008):
+- **RET (Record Element Types):** A user-recognisable subset of data within an ILF or EIF (e.g., master tables and query tables).
+- **DET (Data Element Types):** A unique, non-recursive user-recognisable field (e.g., text fields in a form).
+- **FUR (Files Updated or Referenced):** Combined number of ILFs and EIFs accessed by a transaction.
+
+> [!note] Factor Pairing Rule
+> - **EI, EO, and EQ** complexity rankings are determined by **FUR** and **DET**.
+> - **ILF and EIF** complexity rankings are determined by **RET** and **DET**.
+
+---
+
+### 4.8.3 Complete Function Point Calculation Walkthrough (X-Rent Contact Details Form)
+
+Consider the **Contact Details** prototype form for **X-Rent Company**, backed by a `Contact` database table (**1 ILF**, **0 EIF**).
+
+#### Step 1: Assign Factor Values
+- **DET = 16** (16 input fields on the Contact Details form: First Name, Last Name, Company, Job Title, E-mail, Web Page, Business Phone, Home Phone, Mobile Phone, Fax Number, Notes, Street, City, State/Province, Zip/Postal Code, Country/Region).
+- **FUR = 1** (1 ILF—the `Contact` table—and 0 EIFs).
+- **RET = 1** (data updated into 1 `Contact` table, 0 EIFs).
+
+#### Step 2: Determine Complexity Weights for EO, EQ, and EI (FUR vs. DET)
+
+| FUR \ DET | 1–4 | 5–15 | > 15 |
+| :--- | :--- | :--- | :--- |
+| **0–1** | Low | Low | **Average** *(FUR=1, DET=16)* |
+| **2** | Low | Average | High |
+| **3 or more** | Average | High | High |
+
+Mapping the **Average** rating to numerical weights:
+
+| Rating | EO | EQ | EI |
+| :--- | :--- | :--- | :--- |
+| **Low** | 4 | 3 | 3 |
+| **Average** | **5** | **4** | **4** |
+| **High** | 7 | 6 | 6 |
+
+Thus: **EI = 4**, **EO = 5**, **EQ = 4**.
+
+#### Step 3: Determine Complexity Weights for ILF and EIF (RET vs. DET)
+
+| RET \ DET | 1–19 | 20–50 | > 50 |
+| :--- | :--- | :--- | :--- |
+| **1** | **Low** *(RET=1, DET=16)* | Low | Average |
+| **2–5** | Low | Average | High |
+| **> 5** | Average | High | High |
+
+Mapping the **Low** rating to numerical weights:
+
+| Rating | ILF | EIF |
+| :--- | :--- | :--- |
+| **Low** | **7** | **5** |
+| **Average** | 10 | 7 |
+| **High** | 15 | 10 |
+
+Thus: **ILF = 7**, **EIF = 5**.
+
+#### Step 4: Compute Total Unadjusted Function Points (UFP)
+
+$$\text{UFP} = \text{EI} + \text{EO} + \text{EQ} + \text{ILF} + \text{EIF}$$
+$$\text{UFP} = (1 \times 4) + (1 \times 5) + (1 \times 4) + (1 \times 7) + (1 \times 5) = 25$$
+
+#### Step 5: Compute the Value Adjustment Factor (VAF) via 14 General Characteristics
+
+Longstreet (2008) defines **14 general system characteristics** rated on a scale from `0` (no influence) to `5` (strong influence):
+
+| No. | System Characteristic | Description |
+| :--- | :--- | :--- |
+| **1** | Data communications | Number of communication facilities |
+| **2** | Distributed process | Efficiency of distributed data processing |
+| **3** | Performance | Required response time or throughput |
+| **4** | Configuration | Extensive use of hardware platform to run |
+| **5** | Transaction rate | Frequency of transactions to be executed |
+| **6** | Online data entry | Percentage of data entered online |
+| **7** | End-user efficiency | System designed for end-user efficiency |
+| **8** | Online update | Number of ILFs updated online |
+| **9** | Complex process | Number of complex processes (e.g., mathematics) |
+| **10** | Reusability | Multiple users' needs |
+| **11** | Installation | Ease of conversion and installation |
+| **12** | Operational | Effectiveness of start-up, back-up, and recovery |
+| **13** | Multiple installation | Can be installed at different locations |
+| **14** | Maintainability | Ease of modification/change |
+
+The **Value Adjustment Factor (VAF)** and final **Function Points (FP)** formulas are:
+
+$$\text{VAF} = 0.65 + \left[ \frac{\sum_{i=1}^{14} C_i}{100} \right], \qquad \text{FP} = \text{UFP} \times \text{VAF}$$
+
+where $C_i \in \{0,1,2,3,4,5\}$ is the rating for characteristic $i$ (yielding $\text{VAF} \in [0.65, 1.35]$). Assuming the sum of all 14 rated characteristics is $\sum_{i=1}^{14} C_i = 40$:
+
+$$\text{VAF} = 0.65 + \frac{40}{100} = 1.05$$
+$$\text{FP} = 25 \times 1.05 = 26.25$$
+
+#### Step 6: Effort, Schedule, and Cost Estimation Example
+
+Given **26.25 FPs** for the Contact Details form and its supporting components:
+- Assume 26.25 FPs corresponds to $26.25\%$ of a software engineer's daily effort (where 1 workday = $8\text{ hours} = 100\%$ effort).
+- **Estimated Time:**
+  $$\text{Time} = \frac{8}{100} \times 26.25 = 2.1\text{ hours} \quad (\text{at least } 2\text{ hours})$$
+- **Estimated Cost** (assuming salary $\text{RM } 100 / \text{day} = \text{RM } 12.50 / \text{hour}$):
+  $$\text{Cost} = \text{RM } 12.50 \times 2.1\text{ hours} = \text{RM } 26.25$$
+
+#### Practical Uses, Pros, and Cons of Function Points
+- **IDE Impact:** Advanced drag-and-drop GUI IDEs reduce UI coding effort, shifting effort proportionally toward backend coding and testing.
+- **Schedule Diagnostic:** Because FP provides an objective delivery baseline, failing to deliver within the FP-estimated schedule indirectly signals underlying design or implementation flaws (which inflate debugging, testing, effort, and cost).
+- **Advantages over LOC:** Design-time availability (before code exists), technology/language independence, and suitability as a benchmark for quality and cost estimation.
+- **Standardization Nuances:** While Longstreet (2008) incorporates non-functional requirements via VAF, other variants count functional requirements only; ISO/IEC defines general FP concepts without endorsing a single proprietary variant (Moore, 2006), while **IFPUG** (International Function Point Users' Group) serves as the *de facto* industry standard.
+
+---
+
+## 4.9 Complexity Metrics: Cyclomatic Complexity (CC) and Extended CC (ECC)
+
+In general, **complexity** is the degree to which a component or system has a design and/or internal structure that is difficult to understand, maintain, and verify.
+
+### 4.9.1 Control Flow Graphs (CFGs) and Basic Control Constructs
+
+A **Control Flow Graph (CFG)** models the logical structure of a software unit (function, module, method, or class) as a directed graph $G = (V, E)$:
+- **Nodes ($n$):** Represent computational statements or expressions (with a designated **start node** and **terminal node**; multiple terminal nodes are possible but not ideal).
+- **Edges ($e$):** Represent transfer of control between nodes.
+
+```mermaid
+flowchart LR
+    subgraph Seq ["Sequence"]
+        S1(( )) --> S2(( ))
+    end
+    subgraph ITE ["If-Then-Else"]
+        I1(( )) --> I2(( ))
+        I1 --> I3(( ))
+        I2 --> I4(( ))
+        I3 --> I4
+    end
+    subgraph WD ["While-Do"]
+        W1(( )) --> W2(( ))
+        W2 --> W1
+        W1 --> W3(( ))
+    end
+    subgraph DU ["Do-Until"]
+        D1(( )) --> D2(( ))
+        D2 --> D1
+        D2 --> D3(( ))
+    end
+    subgraph CaseStmt ["Case"]
+        C1(( )) --> C2(( ))
+        C1 --> C3(( ))
+        C1 --> C4(( ))
+        C2 --> C5(( ))
+        C3 --> C5
+        C4 --> C5
+    end
+```
+
+### 4.9.2 McCabe's Cyclomatic Complexity (CC)
+
+Proposed by **Thomas McCabe (1976)**, **Cyclomatic Complexity (CC)** quantifies the number of **linearly independent paths** through a program unit's control flow graph $G$:
+
 $$V(G) = e - n + 2$$
-where $e$ = number of edges in $G$, and $n$ = number of nodes in $G$.
 
-- **Examples**:
-  - `setCust()` with $e = 7, n = 6$: $V(G) = 7 - 6 + 2 = 3$.
-  - Exercise 1 ($e = 9, n = 8$): $V(G) = 9 - 8 + 2 = 3$.
-  - Exercise 2 (`while (x != y)` with `if (x > y) ... else ...`, $e = 7, n = 6$): $V(G) = 7 - 6 + 2 = 3$.
+where:
+- $V(G)$ = Cyclomatic Complexity of flow graph $G$
+- $e$ = number of edges in $G$
+- $n$ = number of nodes in $G$
 
-#### Cyclomatic Complexity Ratings & Risk
-| CC Value | Complexity / Description | Risk Evaluation |
-|---|---|---|
-| $1\text{--}10$ | Structured, well-written, high testability, low cost/effort | Simple program without much risk |
-| $11\text{--}20$ | Complex code, medium testability, medium cost/effort | More complex program with moderate risk |
-| $21\text{--}50$ | Very complex code, low testability, high cost/effort | Complex program of high risk |
-| $> 50$ | Untestable, very high cost/effort | Untestable program of very high risk |
+#### Worked Example 1: setCust() Method
+Pseudocode for `setCust()`:
+```text
+Do While (Vector not Empty)
+    Do If (custID not Exist)
+        Then Add record
+        Else Prompt message "Record already exists"
+    End
+End
+```
+- **Edges ($e$):** `7`
+- **Nodes ($n$):** `6`
+- **Calculation:**
+  $$V(G) = 7 - 6 + 2 = 3$$
 
-- **What CC tells us**: Unit complexity (Low/High/Very High), **minimum number of test cases** required for path coverage, potential instability, and testing/maintenance effort.
+#### Worked Example 2: procedure XYZ (Nested Conditionals)
+```pascal
+procedure XYZ is
+    A, B, C: INTEGER;
+begin
+1.  GET(A); GET(B);
+2.  if A > 15 then
+3.      if B < 10 then
+4.          B := A + 5;
+5.      else
+6.          B := A - 5;
+7.      end if
+8.  else
+9.      A := B + 5;
+10. end if;
+    end XYZ;
+```
 
-### 4.4.5 Extended Cyclomatic Complexity (ECC) and OO Metrics
-- **Extended Cyclomatic Complexity (ECC)** *(Myers, 1977)*: Refines McCabe's CC by considering the number of conditions (`AND`/`OR`) in compound statements:
-  $$eV(G) = P_e + 1$$
-  where $P_e$ is the number of predicate nodes weighted by compound conditions (e.g., `setCust()` with `while` and `if`, each with 1 condition $\rightarrow P_e = 2 \implies eV(G) = 2 + 1 = 3$).
-- **Other OO Complexity Metrics (Pezze & Young, 2008)**:
-  - **WMC (Weighted Methods per Class)**: Total complexities of methods in all classes divided by number of classes.
-  - **DIT (Depth of Inheritance Tree)**: Depth of inheritance in a class.
-  - **NOC (Number of Children)**: Number of subclasses per class.
-  - **RFC (Response for a Class)**: Number of methods executed when a method calls an object of a class.
-  - **CBO (Coupling Between Object Classes)**: Number of classes a class has relationships with.
-  - **LCOM (Lack of Cohesion in Methods)**: Number of methods with pairwise disjoint sets of instance variables.
+```mermaid
+flowchart TD
+    N1((1)) --> N2((2))
+    N2 -->|"A > 15"| N3((3))
+    N2 -->|"else"| N9((9))
+    N3 -->|"B < 10"| N4((4))
+    N3 -->|"else"| N6((6))
+    N4 --> N7((7))
+    N6 --> N7
+    N7 --> N10((10))
+    N9 --> N10
+```
+- **Edges ($e$):** `9`
+- **Nodes ($n$):** `8` (`1, 2, 3, 4, 6, 7, 9, 10`)
+- **Calculation:**
+  $$V(G) = 9 - 8 + 2 = 3$$
+
+#### Worked Example 3: f1(int x, int y) (Euclid-style Loop and Conditional)
+```c
+int f1(int x, int y) {
+    while (x != y) {      // Node 1
+        if (x > y)        // Node 2
+            x = x - y;    // Node 3
+        else
+            y = y - x;    // Node 4
+    }                     // Node 5
+    return x;             // Node 6
+}
+```
+
+```mermaid
+flowchart TD
+    N1((1)) -->|"x != y"| N2((2))
+    N1 -->|"x == y"| N6((6))
+    N2 -->|"x > y"| N3((3))
+    N2 -->|"else"| N4((4))
+    N3 --> N5((5))
+    N4 --> N5
+    N5 --> N1
+```
+- **Edges ($e$):** `7`
+- **Nodes ($n$):** `6`
+- **Calculation:**
+  $$V(G) = 7 - 6 + 2 = 3$$
+
+### 4.9.3 Interpreting Cyclomatic Complexity: Ratings and Testing Implications
+
+**What CC Tells Engineers:**
+1. **Unit Complexity Tier:** Classifies risk as Low/Moderate, High, or Very High.
+2. **Minimum Test Case Bound:** Indicates the **minimum number of test cases** required to achieve full **path coverage** ($\text{min test cases} = V(G)$).
+3. **Diagnostic Value:** Pinpoints potentially unstable modules, indicates testability and understandability (maintainability), and forecasts testing effort.
+
+#### Complexity Rating Benchmarks (Pezzè & Young, 2008 & Risk Tables)
+
+| Scale 1: Pezzè & Young (2008) | Scale 2: Risk Evaluation | Scale 3: Testability & Effort |
+| :--- | :--- | :--- |
+| **$CC < 20$:** Low to moderate *(simple program)* | **$1$–$10$:** Simple program without much risk | **$1$–$10$:** Structured, well-written code; **High testability**; **Less cost & effort** |
+| **$20 \le CC \le 50$:** High *(complex program)* | **$11$–$20$:** More complex program with moderate risk | **$11$–$20$:** Complex code; **Medium testability**; **Medium cost & effort** |
+| **$CC > 50$:** Very high *(very complex program; difficult to test thoroughly)* | **$21$–$50$:** Complex program of high risk | **$21$–$40$:** Very complex code; **Low testability**; **High cost & effort** |
+| — | **$51+$:** Untestable program of very high risk | **$> 40$:** Not at all testable; **Very high cost & effort** |
+
+### 4.9.4 Extended Cyclomatic Complexity (ECC)
+
+Refined by **Glenford Myers (1977)**, **Extended Cyclomatic Complexity (ECC)** improves on McCabe's CC by accounting for **compound Boolean conditions** (`AND` / `OR` operators) inside decision predicates:
+
+$$eV(G) = P_e + 1$$
+
+where $P_e$ is the weighted count of **predicate nodes** in flow graph $G$, counting each atomic condition inside compound statements (e.g., `if X == true and Y == true or Z == false` carries weight $3$ rather than $1$).
+
+- **ECC Worked Example (`setCust()`):**
+  - `setCust()` contains one `while` loop (`Vector not Empty`, weight $1$) and one `if` statement (`custID not Exist`, weight $1$).
+  - Compound predicate weight $P_e = 1 + 1 = 2$.
+  - $$\text{ECC} = eV(G) = P_e + 1 = 2 + 1 = 3$$
+
+---
+
+## 4.10 Object-Oriented Complexity Metrics (Pezzè & Young, 2008)
+
+To evaluate structural complexity in object-oriented designs and programs, Pezzè and Young (2008) catalog six class-level metrics (originally from the Chidamber & Kemerer suite):
+
+| Acronym | Metric Name | Operational Definition |
+| :--- | :--- | :--- |
+| **WMC** | Weighted Methods per Class | Sum of complexities of methods across all classes divided by the number of classes. |
+| **DIT** | Depth of Inheritance Tree | Maximum inheritance path length from a class up to the root superclass. |
+| **NOC** | Number of Children | Number of direct subclasses inheriting from a class. |
+| **RFC** | Response for a Class | Number of methods that can potentially execute in response to a message sent to an object of the class. |
+| **CBO** | Coupling Between Object Classes | Number of external classes to which a given class has coupling relationships. |
+| **LCOM** | Lack of Cohesion in Methods | Number of method pairs with disjoint sets of accessed instance variables (measuring low internal cohesion). |

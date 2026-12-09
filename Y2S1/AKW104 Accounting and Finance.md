@@ -1593,3 +1593,1346 @@ flowchart LR
 - **Footnote Disclosures**: Provide critical granular detail regarding revenue recognition methods, inventory valuation methods (FIFO vs. LIFO), contractual lease liabilities, and debt covenants.
 - **Management's Discussion & Analysis (MD&A)**: Unaudited narrative commentary where corporate executives interpret operating results, discuss liquidity trends, address supply-chain bottlenecks, and outline anticipated capital expenditures.
 - **Macroeconomic & Competitive Context**: Accounting figures must be evaluated against industry averages, interest-rate cycles, inflation trends, and competitive market dynamics.
+
+
+---
+
+# Chapter 5: Financial Statements Analysis
+
+## 5.1 Why Do We Analyze Financial Statements?
+
+Financial statement analysis transforms raw accounting reports into actionable intelligence for both internal management and external capital providers.
+
+### 5.1.1 Internal vs. External Financial Analysis
+
+```mermaid
+flowchart LR
+    FSA["Financial Statement Analysis"]
+    FSA --> Internal["Internal Financial Analysis<br/>(Management & Operations)"]
+    FSA --> External["External Financial Analysis<br/>(Creditworthiness & Valuation)"]
+
+    Internal --> I1["Evaluate employee performance"]
+    Internal --> I2["Compare performance across divisions"]
+    Internal --> I3["Prepare financial projections & budgets"]
+    Internal --> I4["Benchmark performance against competitors"]
+
+    External --> E1["Banks and other lenders"]
+    External --> E2["Suppliers (trade credit decisions)"]
+    External --> E3["Credit-rating agencies"]
+    External --> E4["Professional financial analysts"]
+    External --> E5["Individual equity investors"]
+```
+
+- **Internal Financial Analysis** is conducted by management inside the organization to:
+  1. Evaluate the performance of employees.
+  2. Compare the performance of the firm's different divisions.
+  3. Prepare financial projections.
+  4. Evaluate the firm's financial performance in light of its competitors' performance.
+- **External Financial Analysis** is conducted by outside stakeholders to determine **creditworthiness** or **investment attractiveness**, including:
+  - Banks and other lenders
+  - Suppliers
+  - Credit-rating agencies
+  - Professional analysts
+  - Individual investors
+
+---
+
+## 5.2 Common-Size Statements: Standardizing Financial Information
+
+### 5.2.1 Definition and Preparation Methodology
+
+> [!info] Definition: Common-Size Financial Statement
+> A **common-size financial statement** is a standardized version of a financial statement in which every line item is expressed as a **percentage** of a common base figure. Standardization enables direct apples-to-apples comparison between firms of vastly different sizes (e.g., comparing a regional retailer against a multinational corporation) as well as across different fiscal years.
+
+- **Common-Size Income Statement**: Divide every entry on the income statement by **Sales (Revenue)**:
+  $$\text{Common-Size Income Statement Item} = \frac{\text{Income Statement Entry}}{\text{Sales}} \times 100\%$$
+- **Common-Size Balance Sheet**: Divide every entry on the balance sheet by **Total Assets**:
+  $$\text{Common-Size Balance Sheet Item} = \frac{\text{Balance Sheet Entry}}{\text{Total Assets}} \times 100\%$$
+
+### 5.2.2 Common-Size Income Statement Example (H. J. Boswell, Inc., 2016)
+
+| Income Statement Line Item | % of Sales (2016) |
+| :--- | :---: |
+| **Sales** | **100.0%** |
+| Cost of goods sold | $-75.0\%$ |
+| **Gross profits** | **25.0%** |
+| *Operating expenses:* | |
+| Selling expenses | $-3.3\%$ |
+| General and administrative expense | $-2.5\%$ |
+| Depreciation and amortization expense | $-5.0\%$ |
+| **Total operating expense** | **$-10.8\%$** |
+| **Net operating income (EBIT, or earnings before interest and taxes)** | **14.2%** |
+| Interest expense | $-2.5\%$ |
+| **Earnings before taxes (EBT)** | **11.7%** |
+| Income taxes | $-4.1\%$ |
+| **Net income** | **7.6%** |
+
+**Key Observations**:
+- Cost of goods sold consumes **75.0%** of sales, leaving a **25.0%** gross profit margin.
+- Selling expenses account for approximately **3.3%** of sales.
+- Income taxes account for **4.1%** of sales.
+- After deducting all operating, financing, and tax expenses, the firm generates a net income equal to **7.6%** of sales.
+
+### 5.2.3 Common-Size Balance Sheets Example (H. J. Boswell, Inc., 2015 vs. 2016)
+
+| Balance Sheet Line Item | 2015 | 2016 | Change |
+| :--- | :---: | :---: | :---: |
+| **Assets** | | | |
+| Cash | 5.4% | 4.6% | $-0.8\%$ |
+| Accounts receivable | 7.9% | 8.2% | $+0.3\%$ |
+| Inventory | 13.0% | 19.2% | $+6.2\%$ |
+| Other current assets | 0.8% | 0.7% | $-0.1\%$ |
+| **Total current assets** | **27.0%** | **32.6%** | **$+5.6\%$** |
+| Gross plant and equipment | 94.6% | 93.6% | $-1.0\%$ |
+| Less: accumulated depreciation | $-21.7\%$ | $-26.3\%$ | $-4.6\%$ |
+| **Net plant and equipment** | **73.0%** | **67.4%** | **$-5.6\%$** |
+| **Total assets** | **100.0%** | **100.0%** | **0.0%** |
+| **Liabilities & Stockholders' Equity** | | | |
+| Accounts payable | 10.5% | 9.6% | $-0.9\%$ |
+| Accrued expenses | 2.6% | 2.3% | $-0.3\%$ |
+| Short-term notes | 3.6% | 2.7% | $-0.8\%$ |
+| **Total current liabilities** | **16.6%** | **14.6%** | **$-2.0\%$** |
+| Long-term debt | 40.8% | 39.2% | $-1.7\%$ |
+| **Total liabilities** | **57.4%** | **53.8%** | **$-3.6\%$** |
+| *Common stockholders' equity:* | | | |
+| Common stock — par value | 2.6% | 2.3% | $-0.3\%$ |
+| Paid-in capital | 18.4% | 16.4% | $-1.9\%$ |
+| Retained earnings | 21.7% | 27.5% | $+5.8\%$ |
+| **Total common stockholders' equity** | **42.6%** | **46.2%** | **$+3.6\%$** |
+| **Total liabilities and stockholders' equity** | **100.0%** | **100.0%** | **0.0%** |
+
+**Key Observations**:
+- Total current assets rose by **5.6%** of total assets in 2016 (driven primarily by a **6.2%** surge in inventory), while total current liabilities declined by **2.0%**.
+- Long-term debt accounts for **39.2%** of the firm's assets in 2016, showing a modest deleveraging decline of **1.7%**.
+- Retained earnings grew by **5.8%** of total assets, strengthening the equity base to **46.2%**.
+
+---
+
+## 5.3 Using Financial Ratios: The Five Analytical Categories
+
+**Financial ratios** provide a second method for standardizing income statement and balance sheet information. A ratio in isolation rarely carries meaning; it must be compared against:
+1. **Historical ratios** from previous years (**Trend Analysis**), or
+2. **Peer ratios** of other firms operating in the same industry (**Peer Group Comparisons**).
+
+| Diagnostic Question | Ratio Category |
+| :--- | :--- |
+| 1. How liquid is the firm? Will it be able to pay its bills as they come due? | **Liquidity Ratios** |
+| 2. How has the firm financed the purchase of its assets? | **Capital Structure Ratios** |
+| 3. How efficient has management been in utilizing assets to generate sales? | **Asset Management Efficiency Ratios** |
+| 4. Has the firm earned adequate returns on its investments? | **Profitability Ratios** |
+| 5. Are the firm's managers creating value for shareholders? | **Market Value Ratios** |
+
+---
+
+## 5.4 Liquidity Ratios
+
+Liquidity ratios evaluate whether a firm can pay its short-term bills on time. Liquidity is assessed from two complementary perspectives:
+1. **Overall liquidity** of the firm (comparing current assets to current liabilities).
+2. **Liquidity of individual asset categories** (measuring how rapidly accounts receivable and inventory convert into cash).
+
+### 5.4.1 Overall Liquidity Ratios
+
+1. **Current Ratio**: Compares a firm's current (liquid) assets to its current (short-term) liabilities:
+   $$\text{Current Ratio} = \frac{\text{Current Assets}}{\text{Current Liabilities}}$$
+   - **H. J. Boswell, Inc. (2016)**:
+     $$\text{Current Ratio} = \frac{\$643.5\text{m}}{\$288.0\text{m}} = 2.23\text{ times}$$
+   - **Interpretation**: Boswell holds $\$2.23$ in current assets for every $\$1.00$ of current liabilities, outperforming the peer group average of $1.80$.
+
+2. **Acid-Test (Quick) Ratio**: Excludes **inventory** from current assets because inventory is often the least liquid current asset and may require discounting to liquidate quickly:
+   $$\text{Acid-Test (Quick) Ratio} = \frac{\text{Current Assets} - \text{Inventory}}{\text{Current Liabilities}}$$
+   - **H. J. Boswell, Inc. (2016)**:
+     $$\text{Quick Ratio} = \frac{\$643.5\text{m} - \$378.0\text{m}}{\$288.0\text{m}} = 0.92\text{ times}$$
+   - **Interpretation**: Excluding inventory, Boswell has only $\$0.92$ in liquid current assets per $\$1.00$ of current liabilities—slightly **worse** than the peer average of $0.94$. This contrast with the high current ratio reveals heavy capital tied up in inventory.
+
+### 5.4.2 Liquidity of Individual Asset Categories
+
+1. **Average Collection Period (ACP)**: Measures the average number of days required to collect credit sales from customers:
+   $$\text{Average Collection Period} = \frac{\text{Accounts Receivable}}{\text{Annual Credit Sales} / 365\text{ days}} = \frac{\text{Accounts Receivable}}{\text{Daily Credit Sales}}$$
+   - **H. J. Boswell, Inc. (2016)**:
+     $$\text{Daily Credit Sales} = \frac{\$2,700\text{m}}{365\text{ days}} = \$7.40\text{m/day}$$
+     $$\text{Average Collection Period} = \frac{\$162\text{m}}{\$7.40\text{m/day}} = 21.9\text{ days}$$
+
+2. **Accounts Receivable Turnover Ratio**: Measures how many times receivables are "rolled over" (collected and replaced) during a year:
+   $$\text{Accounts Receivable Turnover} = \frac{\text{Annual Credit Sales}}{\text{Accounts Receivable}}$$
+   - **H. J. Boswell, Inc. (2016)**:
+     $$\text{Accounts Receivable Turnover} = \frac{\$2,700\text{m}}{\$162\text{m}} = 16.67\text{ times}$$
+   - **Interpretation**: Higher (faster collection) than the peer group average of $14.60\text{ times}$.
+
+3. **Inventory Turnover Ratio**: Measures how many times the company sells and replaces its inventory during the year. Shorter inventory cycles improve liquidity because inventory converts to cash faster:
+   $$\text{Inventory Turnover} = \frac{\text{Cost of Goods Sold}}{\text{Inventories}}$$
+   - **H. J. Boswell, Inc. (2016)**:
+     $$\text{Inventory Turnover} = \frac{\$2,025\text{m}}{\$378\text{m}} = 5.36\text{ times}$$
+   - **Interpretation**: Slower than the peer group average of $7.0\text{ times}$, confirming sluggish inventory management.
+
+4. **Days' Sales in Inventory (DSI)**: Measures the average number of days inventory sits on hand before being sold:
+   $$\text{Days' Sales in Inventory} = \frac{365}{\text{Inventory Turnover Ratio}}$$
+   - **H. J. Boswell, Inc. (2016)**:
+     $$\text{DSI} = \frac{365}{5.36} \approx 68\text{ days}$$
+
+> [!warning] Can a Firm Have Too Much Liquidity?
+> While high liquid assets ensure timely repayment of short-term obligations, **excessive liquidity is costly**: cash and near-cash assets generate minimal or zero return compared to productive operating investments. Liquidity management therefore balances **solvency safety** against **opportunity cost**.
+
+---
+
+## 5.5 Capital Structure Ratios
+
+**Capital structure** refers to the mix of **debt** and **equity** a firm uses to finance its assets.
+
+1. **Debt Ratio**: Measures the proportion of total assets financed with current plus long-term liabilities:
+   $$\text{Debt Ratio} = \frac{\text{Total Liabilities}}{\text{Total Assets}}$$
+   - **H. J. Boswell, Inc. (2016)**:
+     $$\text{Debt Ratio} = \frac{\$1,059.75\text{m}}{\$1,971\text{m}} = 53.80\%$$
+   - **Interpretation**: Boswell finances $53.80\%$ of its assets with debt, significantly higher than the peer group average of $35\%$, indicating greater financial leverage and risk.
+
+2. **Times Interest Earned (TIE) Ratio**: Measures the firm's ability to service its debt interest obligations from operating income:
+   $$\text{Times Interest Earned} = \frac{\text{Net Operating Income (EBIT)}}{\text{Interest Expense}}$$
+   - **H. J. Boswell, Inc. (2016)**:
+     $$\text{TIE} = \frac{\$382.5\text{m}}{\$67.5\text{m}} = 5.67\text{ times}$$
+   - **Interpretation**: Interest consumes $1/5.67 = 17.7\%$ of operating income, meaning operating earnings could shrink by **$82.3\%$** before the firm would be unable to cover its interest payments.
+
+3. **Debt-to-Equity Ratio**: Measures dollars of debt financing for every dollar of equity financing:
+   $$\text{Debt-to-Equity Ratio} = \frac{\text{Total Debt}}{\text{Total Equity}}$$
+
+4. **Equity Multiplier Ratio**: Measures dollars of total assets on the balance sheet for every dollar of equity financing:
+   $$\text{Equity Multiplier} = \frac{\text{Total Assets}}{\text{Total Equity}} = \frac{\text{Total Assets}}{\text{Common Stockholders' Equity}}$$
+
+> [!tip] Extra Notes: Algebraic Identity Linking Capital Structure Ratios
+> All three leverage measures are mathematically equivalent transformations of one another:
+> $$\text{Equity Multiplier} = \frac{1}{1 - \text{Debt Ratio}} = \text{Debt-to-Equity Ratio} + 1$$
+> For Boswell: $\text{Equity Multiplier} = \frac{1}{1 - 0.538} \approx 2.16$. As a firm increases its debt ratio, its equity multiplier rises, amplifying both returns and losses to equity holders.
+
+---
+
+## 5.6 Asset Management Efficiency Ratios
+
+Also called **turnover ratios**, asset management efficiency ratios measure how effectively management uses its assets to generate sales.
+
+1. **Total Asset Turnover Ratio (TATO)**: Sales generated per dollar invested in total assets:
+   $$\text{Total Asset Turnover} = \frac{\text{Sales}}{\text{Total Assets}}$$
+   - **H. J. Boswell, Inc. (2016)**:
+     $$\text{TATO} = \frac{\$2,700\text{m}}{\$1,971\text{m}} = 1.37\text{ times} \quad (\text{Peer Group} = 1.15\text{ times})$$
+
+2. **Fixed Asset Turnover Ratio**: Efficiency in utilizing fixed assets (property, plant, and equipment):
+   $$\text{Fixed Asset Turnover} = \frac{\text{Sales}}{\text{Net Plant and Equipment}}$$
+   - **H. J. Boswell, Inc. (2016)**:
+     $$\text{Fixed Asset Turnover} = \frac{\$2,700\text{m}}{\$1,327\text{m}} = 2.03\text{ times} \quad (\text{Peer Group} = 1.75\text{ times})$$
+
+### 5.6.1 Asset Utilization Efficiency Summary (H. J. Boswell, Inc.)
+
+| Asset Utilization Efficiency Metric | H. J. Boswell | Peer Group | Assessment |
+| :--- | :---: | :---: | :---: |
+| Total asset turnover | $1.37$ | $1.15$ | **Good** |
+| Fixed asset turnover | $2.03$ | $1.75$ | **Good** |
+| Receivables turnover | $16.67$ | $14.60$ | **Good** |
+| Inventory turnover | $5.36$ | $7.00$ | **Poor** |
+
+Overall, Boswell's management utilizes total assets efficiently, with inventory turnover standing out as the primary operational weakness.
+
+---
+
+## 5.7 Profitability Ratios & The DuPont Analysis
+
+Profitability is governed by two fundamental determinants:
+1. **Cost Control**: How well the firm controls costs relative to each dollar of sales (profit margins).
+2. **Efficiency of Asset Utilization**: How effectively the firm uses its assets to generate sales (asset turnover).
+
+### 5.7.1 Cost Control Ratios (Profit Margins)
+
+1. **Gross Profit Margin**:
+   $$\text{Gross Profit Margin} = \frac{\text{Gross Profits}}{\text{Sales}}$$
+   - **Boswell (2016)**: $\frac{\$675\text{m}}{\$2,700\text{m}} = 25.0\%$ ($\$0.75$ spent on COGS, $\$0.25$ retained as gross profit per sales dollar).
+
+2. **Operating Profit Margin (OPM)**: Measures profit per dollar of sales after both COGS and operating expenses:
+   $$\text{Operating Profit Margin (OPM)} = \frac{\text{Net Operating Income (EBIT)}}{\text{Sales}}$$
+   - **Boswell (2016)**: $\frac{\$382.5\text{m}}{\$2,700\text{m}} = 14.2\%$ (lower than Peer Group average of $15.5\%$).
+
+3. **Net Profit Margin (NPM)**: Measures income per dollar of sales after **all** expenses including interest and income taxes:
+   $$\text{Net Profit Margin} = \frac{\text{Net Income}}{\text{Sales}}$$
+   - **Boswell (2016)**: $\frac{\$204.75\text{m}}{\$2,700\text{m}} = 7.6\%$ (lower than Peer Group average of $10.2\%$).
+
+### 5.7.2 Return on Invested Capital: OROA and ROA
+
+1. **Operating Return on Assets (OROA)**: Summary measure of operating profitability combining cost control and asset efficiency:
+   $$\text{Operating Return on Assets (OROA)} = \frac{\text{Net Operating Income (EBIT)}}{\text{Total Assets}}$$
+   - **Boswell (2016)**: $\frac{\$382.5\text{m}}{\$1,971\text{m}} = 19.4\%$ (higher than Peer Group average of $17.8\%$).
+
+   **Decomposing OROA**:
+   $$\text{OROA} = \underbrace{\text{Operating Profit Margin (OPM)}}_{\text{Cost Control}} \times \underbrace{\text{Total Asset Turnover (TATO)}}_{\text{Asset Utilization}} = \left(\frac{\text{EBIT}}{\text{Sales}}\right) \times \left(\frac{\text{Sales}}{\text{Total Assets}}\right)$$
+
+   | Firm | OROA | = | OPM | $\times$ | TATO |
+   | :--- | :---: | :---: | :---: | :---: | :---: |
+   | **H. J. Boswell** | $19.4\%$ | = | $14.2\%$ | $\times$ | $1.37$ |
+   | **Peer Group** | $17.8\%$ | = | $15.5\%$ | $\times$ | $1.15$ |
+
+   - **Diagnostic Observations**: Boswell's OROA beats peers ($19.4\%$ vs. $17.8\%$) because its superior **Total Asset Turnover** ($1.37$ vs. $1.15$) more than offsets its weaker **Operating Profit Margin** ($14.2\%$ vs. $15.5\%$).
+   - **Actionable Recommendations**:
+     1. **Reduce costs**: Investigate COGS and operating expenses for cost-reduction opportunities to improve OPM.
+     2. **Reduce inventories**: Investigate ways to slim down inventory balances to improve inventory turnover and liquidity.
+
+2. **Return on Assets (ROA)**: Measures overall return on the firm's assets **inclusive of financial leverage (interest) and taxes**:
+   $$\text{Return on Assets (ROA)} = \frac{\text{Net Income Available to Common Stockholders}}{\text{Total Assets}}$$
+
+### 5.7.3 Return on Equity (ROE) & The DuPont Decomposition
+
+**Return on Equity (ROE)** measures the accounting return earned on common stockholders' investment. High ROE is generally positive, **unless** it is driven artificially by excessive financial leverage.
+
+$$\text{Return on Equity (ROE)} = \frac{\text{Net Income}}{\text{Common Equity}}$$
+
+- **H. J. Boswell, Inc. (2016)**:
+  $$\text{ROE} = \frac{\$204.75\text{m}}{\$911.25\text{m}} = 22.5\% \quad (\text{Peer Group Average} = 18.0\%)$$
+
+#### The 3-Factor DuPont Identity
+
+The **DuPont Method** decomposes ROE into three distinct operational and financial levers:
+
+$$\text{ROE} = \text{Profitability} \times \text{Efficiency} \times \text{Equity Multiplier}$$
+$$\text{ROE} = \text{Net Profit Margin} \times \text{Total Asset Turnover} \times \text{Equity Multiplier}$$
+$$\text{ROE} = \left(\frac{\text{Net Income}}{\text{Sales}}\right) \times \left(\frac{\text{Sales}}{\text{Total Assets}}\right) \times \left(\frac{1}{1 - \text{Debt Ratio}}\right)$$
+
+| Firm | ROE | = | Net Profit Margin | $\times$ | Total Asset Turnover | $\times$ | Equity Multiplier |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **H. J. Boswell, Inc.** | $22.5\%$ | = | $7.6\%$ | $\times$ | $1.37$ | $\times$ | $2.16$ |
+| **Peer-Group Averages** | $18.0\%$ | = | $10.2\%$ | $\times$ | $1.15$ | $\times$ | $1.54$ |
+
+> [!note] Diagnostic Insight from Boswell's DuPont Analysis
+> Boswell's ROE ($22.5\%$) exceeds the peer group ($18.0\%$) **despite** having a significantly lower Net Profit Margin ($7.6\%$ vs. $10.2\%$). The outperformance is driven by two factors: higher asset efficiency ($1.37$ vs. $1.15$) and substantially higher financial leverage (Equity Multiplier of $2.16$ vs. $1.54$).
+
+#### Expanded DuPont Tree for H. J. Boswell, Inc. (2016)
+
+```mermaid
+flowchart TD
+    ROE["Return on Equity<br/>22.5%"]
+    ROE --> NPM["Net Profit Margin<br/>7.6%"]
+    ROE --> TATO["Total Asset Turnover<br/>1.37"]
+    ROE --> EM["Equity Multiplier<br/>2.16"]
+
+    NPM -->|"divided by"| NI["Net Income<br/>USD 204.75m"]
+    NPM -->|"denominator"| Sales1["Sales<br/>USD 2,700m"]
+
+    NI -->|"Sales minus Total Costs"| Sales2["Sales<br/>USD 2,700m"]
+    NI -->|"subtracted from Sales"| TC["Total Costs<br/>USD 2,495.25m"]
+
+    TC --> COGS["Cost of Goods Sold: USD 2,025m"]
+    TC --> OpEx["Operating Expenses: USD 292.50m"]
+    TC --> Int["Interest Expense: USD 67.50m"]
+    TC --> Tax["Income Taxes: USD 110.25m"]
+
+    TATO -->|"numerator"| Sales3["Sales<br/>USD 2,700m"]
+    TATO -->|"divided by"| TA["Total Assets<br/>USD 1,971m"]
+
+    TA -->|"plus"| FA["Fixed Assets<br/>USD 1,327.50m"]
+    TA -->|"plus"| CA["Current Assets<br/>USD 643.50m"]
+
+    CA --> Cash["Cash: USD 90m"]
+    CA --> AR["Accounts Receivable: USD 162m"]
+    CA --> Inv["Inventory: USD 378m"]
+    CA --> Oth["Other Current Assets: USD 13.50m"]
+```
+
+---
+
+## 5.8 Market Value Ratios
+
+Market value ratios evaluate how investors in the stock market price the firm's shares relative to its accounting earnings and book equity.
+
+1. **Price-Earnings (P/E) Ratio**: Indicates how much investors are willing to pay for $\$1.00$ of reported earnings:
+   $$\text{EPS} = \frac{\text{Net Income}}{\text{Number of Common Shares Outstanding}}$$
+   $$\text{Price-Earnings (P/E) Ratio} = \frac{\text{Market Price per Share}}{\text{Earnings per Share (EPS)}}$$
+   - **H. J. Boswell, Inc. (2016)**:
+     $$\text{P/E Ratio} = \frac{\$32.00}{\$2.28} = 14.07\text{ times}$$
+
+2. **Market-to-Book Ratio**: Measures the relationship between the stock's market value and the accumulated historical equity investment (book value per share):
+   $$\text{Market-to-Book Ratio} = \frac{\text{Market Price per Share}}{\text{Book Value per Share}} = \frac{\text{Market Price per Share}}{\text{Common Shareholders' Equity} / \text{Common Shares Outstanding}}$$
+   - **H. J. Boswell, Inc. (2016)**:
+     $$\text{Market-to-Book Ratio} = \frac{\$32.00}{\$911.25\text{m} / 90\text{m}} = \frac{\$32.00}{\$10.13} = 3.16\times \quad (\text{Peer Firm} = 2.7\times)$$
+
+3. **Dividend Payout Ratio**: Measures the fraction of earnings distributed to common stockholders as cash dividends:
+   $$\text{Dividend Payout Ratio} = \frac{\text{Common Stock Dividends}}{\text{Net Income Available to Common Stockholders}}$$
+
+---
+
+## 5.9 Selecting a Performance Benchmark
+
+Two primary benchmarking approaches contextualize financial ratios:
+
+1. **Trend Analysis (Time-Series Comparisons)**: Compares a firm's recent ratios with its own historical ratios across multiple years to detect whether performance is improving or deteriorating.
+   - *Example (Home Depot vs. Lowe's Inventory Turnover, 2001–2015)*: Plotting both home-improvement retailers over 15 years reveals that **Home Depot (HD)** consistently sustained higher inventory turnover (~$5.45$ in 2001, dipping to ~$4.20$ in 2010, rebounding to ~$4.93$ by 2015) than **Lowe's (LOW)** (~$4.36$ in 2001, dipping to ~$3.73$ in 2009, ending near ~$4.07$ in 2015).
+
+2. **Peer-Firm Comparisons (Cross-Sectional Comparisons)**: Compares the subject firm against a group of comparable companies in the same industry. Industry averages can be sourced from financial databases (e.g., **Compustat**) and public portals (e.g., **Yahoo Finance**, **Google Finance**).
+
+### 5.9.1 Peer Comparison Case Study: The Gap, Inc. (2016)
+
+| Financial Ratio | The Gap, Inc. | Industry Average |
+| :--- | :---: | :---: |
+| Price-earnings ratio | $10.52$ | $21.69$ |
+| Market-to-book ratio | $3.21$ | $13.40$ |
+| Gross margin | $39.63\%$ | $36.98\%$ |
+| Net profit margin | $5.82\%$ | $6.61\%$ |
+| Operating profit margin | $9.65\%$ | $11.88\%$ |
+| Return on equity | $36.15\%$ | $46.22\%$ |
+| Debt ratio | $65.94\%$ | $39.39\%$ |
+| Current ratio | $1.57$ | $1.62$ |
+| Total assets turnover ratio | $2.11$ | $1.87$ |
+| Inventory turnover ratio | $5.38$ | $4.69$ |
+
+---
+
+## 5.10 Limitations of Ratio Analysis
+
+Financial ratios are powerful diagnostic tools, but analysts must recognize **seven key limitations**:
+1. **Benchmark Selection Difficulty**: Picking a truly comparable industry benchmark can be difficult (especially for diversified conglomerates).
+2. **Unrepresentative Averages**: Published peer-group or industry averages are not always representative of the specific firm being analyzed.
+3. **Average Does Not Equal Ideal**: An industry average is not necessarily a desirable performance target or norm.
+4. **Divergent Accounting Practices**: Accounting policies (e.g., depreciation methods, inventory valuation such as FIFO vs. LIFO) differ widely across firms, distorting ratio comparisons.
+5. **Seasonality**: Many firms experience strong seasonal fluctuations in sales, receivables, and inventory; year-end snapshots may not reflect average annual conditions.
+6. **Clues, Not Conclusions**: Financial ratios merely offer diagnostic clues that highlight areas requiring deeper managerial or forensic investigation.
+7. **Garbage In, Garbage Out**: The results of financial analysis are no better than the underlying quality and integrity of the financial statements.
+
+
+---
+
+# Chapter 6: Time Value of Money & Capital Budgeting
+
+## 6.1 The Role of Time Value in Finance
+
+> [!info] Definition: Time Value of Money (TVM)
+> The **Time Value of Money** refers to the fundamental financial principle that a dollar received **sooner** is worth more than a dollar received **later**, because money received today can be invested immediately to earn a positive rate of return.
+
+### 6.1.1 Future Value vs. Present Value & Timelines
+
+Suppose a firm can spend $\$15,000$ today ($t = 0$) on an investment that produces $\$17,000$ in nominal cash inflows spread over the next five years:
+
+| Year | 0 | 1 | 2 | 3 | 4 | 5 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Cash Flow** | $-\$15,000$ | $\$3,000$ | $\$5,000$ | $\$4,000$ | $\$3,000$ | $\$2,000$ |
+
+Simply summing nominal inflows ($\$17,000 > \$15,000$) is **insufficient** to judge whether the investment is wise because cash flows occurring at different points in time cannot be directly compared without adjusting for the time value of money.
+
+- **Timeline**: A horizontal line with time zero ($t = 0$) at the leftmost end and future periods marked from left to right, used to visualize the magnitude and timing of cash flows.
+- **Compounding**: Moving cash flows **forward** in time ($t = 0 \to t = n$) to find their **Future Value (FV)** at the end of an investment's life.
+- **Discounting**: Moving cash flows **backward** in time ($t = n \to t = 0$) to find their **Present Value (PV)** at time zero.
+
+```mermaid
+flowchart LR
+    T0["Time 0<br/>Present Value (PV)"]
+    T1["Year 1"]
+    T2["Year 2"]
+    Tn["Year n<br/>Future Value (FV)"]
+
+    T0 -->|"Compounding: multiply by (1 + r)^n"| Tn
+    Tn -.->|"Discounting: divide by (1 + r)^n"| T0
+    T0 --- T1 --- T2 --- Tn
+```
+
+### 6.1.2 Basic Patterns of Cash Flow
+
+1. **Single Amount**: A single lump-sum amount either currently held or expected at some future date.
+2. **Annuity**: A level (equal) periodic stream of cash flows over a specified time period.
+3. **Mixed Stream**: A stream of unequal periodic cash flows that reflects no particular pattern (not an annuity).
+
+---
+
+## 6.2 Single Amounts
+
+### 6.2.1 Future Value of a Single Amount
+
+- **Future Value ($FV_n$)**: The value on some future date of money invested today.
+- **Principal ($PV_0$)**: The initial amount of money on which interest is paid.
+- **Compound Interest**: Interest earned on a given deposit that becomes part of the principal at the end of a specified period, thereby earning "interest on interest" in subsequent periods.
+
+$$FV_n = PV_0 \times (1 + r)^n$$
+
+where:
+- $FV_n$ = future value after $n$ periods
+- $PV_0$ = initial principal (present value at $t = 0$)
+- $r$ = interest rate per period
+- $n$ = number of compounding periods (typically years)
+
+> [!example] Worked Example: Future Value of a Single Amount (Jane Farber)
+> Jane Farber deposits $\$800$ in a savings account paying $3\%$ interest compounded annually for $5$ years ($PV_0 = \$800$, $r = 0.03$, $n = 5$):
+> $$FV_5 = \$800 \times (1 + 0.03)^5 = \$800 \times 1.15927 = \$927.42$$
+> **Financial Calculator Inputs**: `P/Y = 1`, `N = 5`, `I/Y = 3`, `PV = -800`, `PMT = 0` $\implies$ `CPT FV = 927.42`.
+> *(Note: Outflows are entered as negative values so the calculator returns inflows as positive values.)*
+
+**Graphical Behavior of Future Value**:
+1. The **higher** the interest rate per period ($r$), the **higher** the future value (exponential growth diverges sharply at higher rates).
+2. The **longer** the money remains invested ($n$), the **higher** the future value.
+
+### 6.2.2 Present Value of a Single Amount
+
+- **Present Value ($PV_0$)**: The value in today's dollars of a future cash flow.
+- **Discounting Cash Flows**: The inverse process of compounding interest.
+
+$$PV_0 = \frac{FV_n}{(1 + r)^n}$$
+
+> [!example] Worked Example: Present Value of a Single Amount (Pam Valenti)
+> Pam Valenti can receive $\$1,700$ in $8$ years, with an opportunity cost (required return) of $4\%$ ($FV_8 = \$1,700$, $r = 0.04$, $n = 8$):
+> $$PV_0 = \frac{\$1,700}{(1 + 0.04)^8} = \frac{\$1,700}{1.36857} = \$1,242.17$$
+> **Financial Calculator Inputs**: `N = 8`, `I/Y = 4`, `FV = 1700`, `PMT = 0` $\implies$ `CPT PV = -1,242.17` (negative sign indicates the maximum cash outflow Pam should pay today).
+
+**Graphical Behavior of Present Value**:
+1. The **higher** the discount rate ($r$), the **lower** the present value.
+2. The **longer** the waiting period ($n$), the **lower** the present value.
+
+---
+
+## 6.3 Annuities and Perpetuities
+
+### 6.3.1 Ordinary Annuity vs. Annuity Due
+
+- **Ordinary Annuity**: Cash flows occur at the **end** of each period ($t = 1, 2, \dots, n$).
+- **Annuity Due**: Cash flows occur at the **beginning** of each period ($t = 0, 1, \dots, n - 1$).
+
+| End of Year | Annuity A (Ordinary Annuity) | Annuity B (Annuity Due) |
+| :---: | :---: | :---: |
+| 0 | $\$0$ | $\$1,000$ |
+| 1 | $\$1,000$ | $\$1,000$ |
+| 2 | $\$1,000$ | $\$1,000$ |
+| 3 | $\$1,000$ | $\$1,000$ |
+| 4 | $\$1,000$ | $\$1,000$ |
+| 5 | $\$1,000$ | $\$0$ |
+| **Total Nominal Cash Flows** | **$\$5,000$** | **$\$5,000$** |
+
+> [!important] Fundamental Annuity Dominance Rule
+> Because every cash flow in an **annuity due** arrives **one period earlier** than in an otherwise identical ordinary annuity, each cash flow compounds for one extra period (or is discounted for one fewer period). Therefore, **both the present value and the future value of an annuity due are always strictly greater** than those of an identical ordinary annuity (by a factor of $(1 + r)$).
+
+### 6.3.2 Future Value of an Ordinary Annuity
+
+$$FV_n = CF_1 \times \left[ \frac{(1 + r)^n - 1}{r} \right]$$
+
+> [!example] Worked Example: FV of an Ordinary Annuity (Fran Abrams — Annuity A)
+> Fran deposits $\$1,000$ at the **end** of each year for $5$ years at $7\%$ annual interest. The first deposit earns interest for $4$ years, the second for $3$ years, and the fifth for $0$ years:
+> $$FV_5 = \$1,000 \times \left[ \frac{(1 + 0.07)^5 - 1}{0.07} \right] = \$5,750.74$$
+> **Financial Calculator Inputs (END mode)**: `N = 5`, `I/Y = 7`, `PMT = -1000`, `PV = 0` $\implies$ `CPT FV = 5,750.74`.
+
+### 6.3.3 Present Value of an Ordinary Annuity
+
+$$PV_0 = \left(\frac{CF_1}{r}\right) \times \left[ 1 - \frac{1}{(1 + r)^n} \right]$$
+
+> [!example] Worked Example: PV of an Ordinary Annuity (Braden Company)
+> Braden Company receives $\$700$ at the **end** of each year for $5$ years, discounted at $4\%$:
+> $$PV_0 = \left(\frac{\$700}{0.04}\right) \times \left[ 1 - \frac{1}{(1.04)^5} \right] = \$3,116.28$$
+>
+> **Long Method Verification (Discounting Each Individual Cash Flow)**:
+>
+> | Year ($t$) | Cash Flow | Discounting Calculation | Present Value |
+> | :---: | :---: | :--- | :---: |
+> | 1 | $\$700$ | $\$700 / (1.04)^1$ | $\$673.08$ |
+> | 2 | $\$700$ | $\$700 / (1.04)^2$ | $\$647.19$ |
+> | 3 | $\$700$ | $\$700 / (1.04)^3$ | $\$622.30$ |
+> | 4 | $\$700$ | $\$700 / (1.04)^4$ | $\$598.36$ |
+> | 5 | $\$700$ | $\$700 / (1.04)^5$ | $\$575.35$ |
+> | **Total** | **$\$3,500$** | | **$\$3,116.28$** |
+>
+> **Financial Calculator Inputs (END mode)**: `N = 5`, `I/Y = 4`, `PMT = 700`, `FV = 0` $\implies$ `CPT PV = -3,116.28`.
+
+### 6.3.4 Future Value of an Annuity Due
+
+$$FV_n = CF_0 \times \left[ \frac{(1 + r)^n - 1}{r} \right] \times (1 + r)$$
+
+> [!example] Worked Example: FV of an Annuity Due (Fran Abrams — Annuity B)
+> Fran deposits $\$1,000$ at the **beginning** of each year for $5$ years at $7\%$:
+> $$FV_5 = \$1,000 \times \left[ \frac{(1.07)^5 - 1}{0.07} \right] \times (1.07) = \$5,750.74 \times 1.07 = \$6,153.29$$
+> **Financial Calculator**: Switch to **BGN** mode (`2ND [BGN] 2ND [SET]`), enter `N = 5`, `I/Y = 7`, `PMT = -1000`, `PV = 0` $\implies$ `CPT FV = 6,153.29`. Always switch back to **END** mode afterward.
+
+### 6.3.5 Present Value of an Annuity Due
+
+$$PV_0 = \left(\frac{CF_0}{r}\right) \times \left[ 1 - \frac{1}{(1 + r)^n} \right] \times (1 + r)$$
+
+> [!example] Worked Example: PV of an Annuity Due (Braden Company)
+> If Braden's $\$700$ annual cash inflows occur at the **start** of each year for $5$ years at $4\%$:
+> $$PV_0 = \$3,116.28 \times (1 + 0.04) = \$3,240.93$$
+> **Financial Calculator (BGN mode)**: `N = 5`, `I/Y = 4`, `PMT = 700`, `FV = 0` $\implies$ `CPT PV = -3,240.93`.
+
+### 6.3.6 Present Value of a Perpetuity
+
+> [!info] Definition: Perpetuity
+> A **perpetuity** is an annuity with an **infinite life**, providing a constant periodic cash flow forever.
+
+$$PV_0 = \frac{CF_1}{r}$$
+
+> [!example] Worked Example: Endowed Chair Perpetuity (Ross Clark)
+> Ross Clark wishes to endow a university chair requiring $\$400,000$ per year forever starting in one year, invested at $5\%$:
+> $$PV_0 = \frac{\$400,000}{0.05} = \$8,000,000$$
+> Earning $5\%$ annually on $\$8,000,000$ generates exactly $\$400,000$ each year in perpetuity without ever depleting the original $\$8,000,000$ principal.
+
+---
+
+## 6.4 Mixed Streams of Cash Flows
+
+### 6.4.1 Future Value of a Mixed Stream
+
+Compute the future value of **each individual cash flow** to the target future date and sum them:
+
+$$FV_n = \sum_{t=1}^{n} CF_t \times (1 + r)^{n - t}$$
+
+> [!example] Worked Example: FV of a Mixed Stream (Shrell Industries)
+> Shrell Industries expects the following end-of-year cash flows invested immediately at $8\%$ over $5$ years:
+>
+> | Year ($t$) | Cash Flow ($CF_t$) | Compounding Periods ($5 - t$) | Future Value at Year 5 |
+> | :---: | :---: | :---: | :---: |
+> | 0 | $\$0$ | — | $\$0.00$ |
+> | 1 | $\$11,500$ | 4 | $\$11,500 \times (1.08)^4 = \$15,645.62$ |
+> | 2 | $\$14,000$ | 3 | $\$14,000 \times (1.08)^3 = \$17,635.97$ |
+> | 3 | $\$12,900$ | 2 | $\$12,900 \times (1.08)^2 = \$15,046.56$ |
+> | 4 | $\$16,000$ | 1 | $\$16,000 \times (1.08)^1 = \$17,280.00$ |
+> | 5 | $\$18,000$ | 0 | $\$18,000 \times (1.08)^0 = \$18,000.00$ |
+> | **Total** | | | **$\$83,608.15$** |
+>
+> **Calculator Two-Step Shortcut**: Enter `CF0 = 0`, `C01 = 11500`, `C02 = 14000`, `C03 = 12900`, `C04 = 16000`, `C05 = 18000` in the `CF` register; compute `NPV` at `I = 8` $\implies PV = \$56,902.30$; then compound forward 5 years: $\$56,902.30 \times (1.08)^5 = \$83,608.15$.
+
+### 6.4.2 Present Value of a Mixed Stream
+
+Discount each individual cash flow back to time zero and sum them:
+
+$$PV_0 = \sum_{t=1}^{n} \frac{CF_t}{(1 + r)^t}$$
+
+> [!example] Worked Example: PV of a Mixed Stream (Frey Company)
+> Frey Company expects the following end-of-year cash flows discounted at $9\%$:
+>
+> | Year ($t$) | Cash Flow ($CF_t$) | Present Value at $t = 0$ |
+> | :---: | :---: | :---: |
+> | 0 | $\$0$ | $\$0.00$ |
+> | 1 | $\$400$ | $\$400 / (1.09)^1 = \$366.97$ |
+> | 2 | $\$800$ | $\$800 / (1.09)^2 = \$673.34$ |
+> | 3 | $\$500$ | $\$500 / (1.09)^3 = \$386.09$ |
+> | 4 | $\$400$ | $\$400 / (1.09)^4 = \$283.37$ |
+> | 5 | $\$300$ | $\$300 / (1.09)^5 = \$194.98$ |
+> | **Total** | | **$\$1,904.76$** |
+>
+> **Calculator**: Enter `CF0 = 0`, `C01 = 400`, `C02 = 800`, `C03 = 500`, `C04 = 400`, `C05 = 300`; in `NPV` register enter `I = 9` $\implies$ `CPT NPV = 1,904.76`.
+
+---
+
+## 6.5 Compounding Interest More Frequently Than Annually
+
+### 6.5.1 Intra-Year Compounding & General Equation
+
+When interest compounds $m$ times per year (e.g., semiannually $m = 2$, quarterly $m = 4$, monthly $m = 12$, weekly $m = 52$, daily $m = 365$), the periodic interest rate is $r/m$ and the total number of compounding periods is $m \times n$:
+
+$$FV_n = PV_0 \times \left(1 + \frac{r}{m}\right)^{m \times n}$$
+
+> [!example] Worked Example: Intra-Year Compounding Comparison (Fred Moreno)
+> Fred Moreno invests $\$100$ at an $8\%$ nominal annual interest rate for $2$ years ($24$ months):
+> - **Annual ($m = 1$)**: $FV_2 = \$100 \times (1 + 0.08)^2 = \$116.64$
+> - **Semiannual ($m = 2$, $4\%$ per 6 months over 4 periods)**:
+>   $$FV_2 = \$100 \times \left(1 + \frac{0.08}{2}\right)^{2 \times 2} = \$100 \times (1.04)^4 = \$116.99$$
+>   *(6 mos: $\$104.00$ $\to$ 12 mos: $\$108.16$ $\to$ 18 mos: $\$112.49$ $\to$ 24 mos: $\$116.99$)*
+> - **Quarterly ($m = 4$, $2\%$ per 3 months over 8 periods)**:
+>   $$FV_2 = \$100 \times \left(1 + \frac{0.08}{4}\right)^{4 \times 2} = \$100 \times (1.02)^8 = \$117.17$$
+>   *(3 mos: $\$102.00$ $\to$ 6 mos: $\$104.04$ $\to$ 9 mos: $\$106.12$ $\to$ 12 mos: $\$108.24$ $\to$ 15 mos: $\$110.41$ $\to$ 18 mos: $\$112.62$ $\to$ 21 mos: $\$114.87$ $\to$ 24 mos: $\$117.17$)*
+>
+> | End of Year | Annual ($m = 1$) | Semiannual ($m = 2$) | Quarterly ($m = 4$) |
+> | :---: | :---: | :---: | :---: |
+> | Year 1 | $\$108.00$ | $\$108.16$ | $\$108.24$ |
+> | Year 2 | $\$116.64$ | $\$116.99$ | $\$117.17$ |
+>
+> **Core Principle**: For any positive interest rate ($r > 0$) and any time horizon, **the more frequently interest compounds, the greater the accumulated future value**.
+
+### 6.5.2 Nominal vs. Effective Annual Rates (EAR, APR, and APY)
+
+- **Nominal (Stated) Annual Rate ($r$)**: The contractual annual rate of interest charged by a lender or promised by a borrower.
+- **Effective (True) Annual Rate (EAR)**: The annual rate of interest **actually** paid or earned once intra-year compounding is accounted for:
+
+$$\text{EAR} = \left(1 + \frac{r}{m}\right)^m - 1$$
+
+> [!example] Worked Example: EAR for an 8% Nominal Rate
+> - **Annual ($m = 1$)**: $\text{EAR} = (1 + 0.08/1)^1 - 1 = 8.00\%$
+> - **Semiannual ($m = 2$)**: $\text{EAR} = (1 + 0.08/2)^2 - 1 = (1.04)^2 - 1 = 8.16\%$
+> - **Quarterly ($m = 4$)**: $\text{EAR} = (1 + 0.08/4)^4 - 1 = (1.02)^4 - 1 = 8.24\%$
+
+- **Annual Percentage Rate (APR)**: The **nominal** annual rate (periodic rate $\times$ periods per year) that lenders must disclose to consumers on credit cards and loans under *"truth-in-lending laws"*.
+- **Annual Percentage Yield (APY)**: The **effective** annual rate (EAR) that banks must disclose to consumers on savings products under *"truth-in-savings laws"*.
+
+
+---
+
+## 6.6 Overview of Capital Budgeting
+
+> [!info] Definition: Capital Budgeting & Capital Expenditure
+> - **Capital Budgeting**: The process of evaluating and selecting long-term investments that are worth more than they cost and create wealth for investors.
+> - **Capital Expenditure**: An outlay of funds that is expected to produce benefits over several years.
+
+### 6.6.1 The Five-Step Capital Budgeting Process
+
+```mermaid
+flowchart LR
+    S1["1: Proposal Generation<br/>(Ideas from all management levels)"]
+    S2["2: Review & Analysis<br/>(Formal financial merit assessment)"]
+    S3["3: Decision Making<br/>(Approval by dollar authority limits)"]
+    S4["4: Implementation<br/>(Phased capital expenditures)"]
+    S5["5: Follow-Up<br/>(Monitor actual vs. projected results)"]
+
+    S1 --> S2 --> S3 --> S4 --> S5
+    S5 -.->|"Expand, contract, or shut down"| S1
+```
+
+1. **Proposal Generation**: Managers at all organizational levels propose new investment projects.
+2. **Review and Analysis**: Financial managers formally evaluate the financial merits of proposals; larger outlays receive stricter scrutiny.
+3. **Decision Making**: Authority is delegated by dollar limits—senior executives or the Board of Directors authorize major expenditures, while mid-level managers approve routine, smaller outlays.
+4. **Implementation**: Following approval, funds are spent and projects are executed (often in phased stages for large projects).
+5. **Follow-Up**: Managers monitor post-implementation performance, comparing actual costs and benefits against original projections, and decide whether to expand, contract, or shut down underperforming projects.
+
+### 6.6.2 Key Capital Budgeting Terminology
+
+- **Independent Projects**: Projects whose cash flows are unrelated to one another; accepting or rejecting one does not affect the desirability of others.
+- **Mutually Exclusive Projects**: Competing projects serving a similar function, where accepting one eliminates all others from consideration.
+- **Unlimited Funds**: Financial situation in which the firm has sufficient internal or external capital to fund **all** attractive projects.
+- **Capital Rationing**: Financial situation in which the firm has a **fixed** investment budget and multiple projects compete for limited funds.
+- **Accept–Reject Decision**: Evaluating proposals against the firm's minimum acceptance criterion.
+
+### 6.6.3 Master Case Study: Bennett Company's Projects A and B
+
+Bennett Company, a medium-sized metal fabricator with a **10% cost of capital**, is evaluating two mutually exclusive projects:
+
+| Period | Project A (Annuity) | Project B (Mixed Stream) |
+| :---: | :---: | :---: |
+| **Initial Investment ($t = 0$)** | $-\$420,000$ | $-\$450,000$ |
+| Year 1 Cash Inflow | $\$140,000$ | $\$280,000$ |
+| Year 2 Cash Inflow | $\$140,000$ | $\$120,000$ |
+| Year 3 Cash Inflow | $\$140,000$ | $\$100,000$ |
+| Year 4 Cash Inflow | $\$140,000$ | $\$100,000$ |
+| Year 5 Cash Inflow | $\$140,000$ | $\$100,000$ |
+
+---
+
+## 6.7 Payback Period
+
+> [!info] Definition: Payback Period
+> The **Payback Period** is the exact length of time required for an investment to generate sufficient cumulative cash inflows to recoup its initial cash outlay.
+
+**Decision Criteria**:
+- **Accept** if $\text{Payback Period} < \text{Maximum Acceptable Payback Period}$.
+- **Reject** if $\text{Payback Period} > \text{Maximum Acceptable Payback Period}$.
+
+> [!example] Worked Example: Bennett Company Payback Periods
+> - **Project A (Annuity)**:
+>   $$\text{Payback}_A = \frac{\$420,000}{\$140,000/\text{yr}} = 3.0\text{ years}$$
+> - **Project B (Mixed Stream)**:
+>   - End of Year 1: $\$280,000$ recovered ($\$170,000$ remaining).
+>   - End of Year 2: $\$280,000 + \$120,000 = \$400,000$ recovered ($\$50,000$ remaining).
+>   - Year 3 inflow is $\$100,000$, so only $\$50,000 / \$100,000 = 0.5\text{ years}$ is needed:
+>   $$\text{Payback}_B = 2 + \frac{\$50,000}{\$100,000} = 2.5\text{ years}$$
+> - **Decision Sensitivity**: At a $2.75$-year cutoff, Bennett accepts B and rejects A. At a $2.25$-year cutoff, Bennett rejects both. Ranking favors B ($2.5 < 3.0$).
+
+### 6.7.1 Critical Flaw of the Payback Method (DeYarman Enterprises)
+
+The payback period **ignores both the time value of money and all cash flows occurring after the payback date**.
+
+| Period | Project Gold | Project Silver |
+| :---: | :---: | :---: |
+| Initial Investment | $-\$50,000$ | $-\$50,000$ |
+| Year 1 | $\$5,000$ | $\$40,000$ |
+| Year 2 | $\$5,000$ | $\$2,000$ |
+| Year 3 | $\$40,000$ | $\$8,000$ |
+| Year 4 | $\$10,000$ | $\$10,000$ |
+| Year 5 | $\$10,000$ | $\$10,000$ |
+| **Payback Period** | **3 years** | **3 years** |
+
+Both Gold and Silver have identical **3-year** payback periods, making them appear equally attractive under payback analysis. However, **Project Silver** returns $\$40,000$ in Year 1 (versus only $\$5,000$ for Gold). Because of the time value of money, any discounted cash flow tool rightly prefers **Silver** over **Gold**.
+
+---
+
+## 6.8 Net Present Value (NPV) and Profitability Index (PI)
+
+### 6.8.1 Net Present Value (NPV)
+
+**Net Present Value (NPV)** measures an investment's net wealth creation by subtracting the initial outlay from the present value of all future cash inflows discounted at the firm's cost of capital ($r$):
+
+$$\text{NPV} = \sum_{t=1}^{n} \frac{CF_t}{(1 + r)^t} - CF_0$$
+
+**Decision Criteria**:
+- **Accept** if $\text{NPV} > \$0$ (project earns more than the cost of capital and increases the firm's market value by exactly the NPV amount).
+- **Reject** if $\text{NPV} < \$0$ (project destroys shareholder wealth).
+
+> [!example] Worked Example: Bennett Company NPVs ($r = 10\%$)
+> - **Project A**:
+>   $$\text{NPV}_A = -\$420,000 + \frac{\$140,000}{(1.10)^1} + \frac{\$140,000}{(1.10)^2} + \frac{\$140,000}{(1.10)^3} + \frac{\$140,000}{(1.10)^4} + \frac{\$140,000}{(1.10)^5}$$
+>   $$\text{NPV}_A = \$530,710 - \$420,000 = \$110,710$$
+>   *Calculator*: `CF0 = -420000`, `C01 = 140000`, `F01 = 5`, `I = 10` $\implies$ `CPT NPV = 110,710`.
+> - **Project B**:
+>   $$\text{NPV}_B = -\$450,000 + \frac{\$280,000}{(1.10)^1} + \frac{\$120,000}{(1.10)^2} + \frac{\$100,000}{(1.10)^3} + \frac{\$100,000}{(1.10)^4} + \frac{\$100,000}{(1.10)^5}$$
+>   $$\text{NPV}_B = \$559,244 - \$450,000 = \$109,244$$
+>   *Calculator*: `CF0 = -450000`, `C01 = 280000`, `C02 = 120000`, `C03 = 100000`, `F03 = 3`, `I = 10` $\implies$ `CPT NPV = 109,244`.
+> - **Conclusion**: Both projects have positive NPVs and are acceptable independently, but if mutually exclusive, **Project A** is preferred ($\$110,710 > \$109,244$).
+
+### 6.8.2 Profitability Index (PI)
+
+A variation of NPV measuring present value of inflows per dollar of initial investment:
+
+$$\text{PI} = \frac{\sum_{t=1}^{n} \frac{CF_t}{(1 + r)^t}}{|CF_0|}$$
+
+- **Accept** if $\text{PI} > 1.0$ (mathematically equivalent to $\text{NPV} > \$0$).
+- **Bennett Company**:
+  $$\text{PI}_A = \frac{\$530,710}{\$420,000} = 1.26, \qquad \text{PI}_B = \frac{\$559,244}{\$450,000} = 1.24$$
+- Both projects pass ($\text{PI} > 1.0$), and here both NPV and PI rank A over B. However, **NPV and PI can conflict in ranking** when mutually exclusive projects have very different initial investment scales.
+
+---
+
+## 6.9 Internal Rate of Return (IRR) and Modified IRR (MIRR)
+
+### 6.9.1 Internal Rate of Return (IRR)
+
+> [!info] Definition: Internal Rate of Return (IRR)
+> The **IRR** is the exact discount rate that makes an investment's $\text{NPV} = \$0$ (equating the present value of inflows to the initial investment). It represents the compound annual rate of return the project earns.
+
+$$\$0 = \sum_{t=1}^{n} \frac{CF_t}{(1 + \text{IRR})^t} - CF_0 \qquad \text{or generally:} \qquad \$0 = \sum_{t=0}^{n} \frac{CF_t}{(1 + \text{IRR})^t}$$
+
+**Decision Criteria**:
+- **Accept** if $\text{IRR} > \text{Cost of Capital } (r)$.
+- **Reject** if $\text{IRR} < \text{Cost of Capital } (r)$.
+
+> [!example] Worked Example 1: Bennett Company IRRs ($r = 10\%$)
+> - **Project A**: Solving $0 = -\$420,000 + \sum_{t=1}^{5} \frac{\$140,000}{(1 + \text{IRR}_A)^t}$ by trial-and-error (at $15\%$, $\text{NPV} = \$49,302 > 0$, so IRR is higher) or calculator `CPT IRR` yields **$\text{IRR}_A = 19.9\% > 10.0\%$**.
+> - **Project B**: Solving $0 = -\$450,000 + \frac{\$280,000}{(1+\text{IRR}_B)^1} + \frac{\$120,000}{(1+\text{IRR}_B)^2} + \sum_{t=3}^{5} \frac{\$100,000}{(1+\text{IRR}_B)^t}$ yields **$\text{IRR}_B = 21.7\% > 10.0\%$**.
+> - Notice the **ranking conflict**: NPV prefers **Project A** ($\$110,710 > \$109,244$), whereas IRR prefers **Project B** ($21.7\% > 19.9\%$).
+
+> [!example] Worked Example 2: Multi-Phase Cash Flows with Terminal Sale (Lorenzo Flores)
+> Lorenzo considers an investment costing $\$7,500$ today ($CF_0 = -\$7,500$), yielding $\$500$/yr in Years 1–4, $\$700$/yr in Years 5–7, and $\$700 + \$9,000 = \$9,700$ in Year 8 (including liquidation proceeds). His required return is $9\%$:
+> - Computing `CPT IRR` across $CF_0 \dots CF_8$ yields **$\text{IRR} = 9.54\% > 9.0\%$** $\implies$ **Accept**.
+
+### 6.9.2 Modified Internal Rate of Return (MIRR)
+
+When a project has non-conventional cash flows (e.g., negative cash flows occurring in later years), standard IRR can yield multiple solutions. **MIRR** resolves this by discounting all negative outflows to $t = 0$ and compounding all positive inflows to the terminal period $t = n$ at the cost of capital $r$:
+
+$$\text{MIRR} = \left(\frac{\text{Terminal Value of Positive Inflows}}{\text{Present Value of Negative Outflows}}\right)^{1/n} - 1$$
+
+> [!example] Worked Example: MIRR Calculation ($r = 15\%$, $n = 2$)
+> Given outflows of $-\$93$ at $t = 0$ and $-\$160$ at $t = 2$, and an inflow of $+\$248$ at $t = 1$:
+> $$\text{MIRR} = \left[\frac{\$248 \times (1 + 0.15)^1}{\$93 + \frac{\$160}{(1 + 0.15)^2}}\right]^{1/2} - 1 = \left(\frac{\$285.20}{\$213.98}\right)^{1/2} - 1 = 0.1545 = 15.45\%$$
+> Because $\text{MIRR} = 15.45\% > 15.0\%$ cost of capital, the project is worth undertaking.
+
+---
+
+## 6.10 Comparing NPV and IRR Techniques
+
+| Perspective | Assessment of NPV vs. IRR |
+| :--- | :--- |
+| **Theoretical View ("Gold Standard": NPV)** | 1. **Direct Wealth Measurement**: NPV measures the exact dollar wealth created (or destroyed) for shareholders.<br/>2. **Uniqueness**: NPV always produces a single, unambiguous answer, whereas non-conventional cash flows can produce **multiple IRRs**, making accept/reject decisions problematic. |
+| **Practical View (Why Managers Love IRR)** | Financial managers use IRR as frequently as (or more than) NPV because executives naturally think in terms of **percentage rates of return** rather than abstract dollar figures. In practice, firms typically compute **both** NPV and IRR together to avoid suboptimal rankings. |
+
+
+---
+
+# Chapter 7: Cost-Volume-Profit (CVP) Analysis
+
+## 7.1 Cost Behavior & Cost-Volume-Profit Relationships
+
+**Cost-Volume-Profit (CVP) Analysis** examines how changes in costs, sales volume, and selling prices impact operating income. It answers strategic managerial questions such as:
+- How much must we sell to earn a desired target operating income?
+- How will income be affected if we reduce selling prices to boost sales volume?
+- What happens to profitability if we expand production capacity?
+
+### 7.1.1 Cost Behavior Classifications
+
+1. **Fixed Costs (and Fixed Expenses)**:
+   - **Total fixed costs** remain **constant** across wide ranges of activity (e.g., monthly basic telephone fee, factory rent).
+   - **Fixed cost per unit** **decreases** as activity increases (fixed overhead is spread across more units).
+2. **Variable Costs (and Variable Expenses)**:
+   - **Total variable costs** increase **proportionally** as activity increases (e.g., long-distance call charges per minute, direct materials).
+   - **Variable cost per unit** remains **constant** regardless of activity level.
+3. **Semivariable (Mixed) Costs**:
+   - Contain both a **fixed component** (incurred even at zero usage) and a **variable component** that increases linearly with usage (slope = unit variable cost).
+   - *Example*: Monthly electric utility bill = fixed monthly service fee + variable charge per kilowatt-hour used.
+   - *Step-Wise Semivariable Costs*: Total cost remains constant within a narrow activity band and jumps to a new higher tier at the next activity range.
+4. **Curvilinear Costs & The Relevant Range**:
+   - True economic cost functions are often curved (curvilinear). Within a limited operational band known as the **relevant range**, a straight-line approximation (constant unit variable cost and constant total fixed cost) closely approximates the curvilinear cost curve.
+
+| Cost Dimension | Variable Costs | Fixed Costs |
+| :--- | :--- | :--- |
+| **Per Unit** | Remains the **same** even when activity level changes. | **Decreases** as activity level increases. |
+| **In Total** | **Changes** proportionally as activity level changes. | Remains the **same** over wide ranges of activity. |
+
+### 7.1.2 Economies of Scale
+
+**Economies of scale** are most pronounced in capital-intensive industries with high fixed costs—such as **utility companies**, **oil refineries**, **steel mills**, **automobile plants**, and **airlines**—because higher output drastically lowers fixed cost per unit:
+
+| Automobile Plant Monthly Fixed Costs | Cars Produced per Month | Fixed Cost per Unit |
+| :---: | :---: | :---: |
+| $\$8,400,000$ | $4,000$ | $\$2,100$ |
+| $\$8,400,000$ | $6,000$ | $\$1,400$ |
+| $\$8,400,000$ | $7,000$ | $\$1,200$ |
+
+### 7.1.3 Graphical CVP Analysis
+
+On a CVP graph (horizontal axis = Volume in Units; vertical axis = Costs and Revenue in Dollars):
+1. **Total Revenue Line**: Starts at the origin $(0, 0)$ with slope equal to the **unit selling price ($P$)**.
+2. **Total Fixed Cost Line**: Extends horizontally from the vertical axis at $y = \text{Fixed Costs}$.
+3. **Total Cost Line**: Starts at the fixed-cost intercept on the vertical axis and rises with slope equal to the **unit variable cost ($V$)**.
+4. **Break-Even Point**: The intersection of the Total Revenue and Total Cost lines. Volume below this intersection yields a **Loss**; volume above yields a **Profit**.
+
+---
+
+## 7.2 Break-Even Point, Target Income, and Margin of Safety
+
+### 7.2.1 Contribution Margin & Break-Even Formulas
+
+> [!info] Definition: Break-Even Point & Contribution Margin
+> - **Break-Even Point**: The unique sales level (in units or dollars) at which total revenue equals total costs—the firm earns exactly **$\$0$ operating income** (neither profit nor loss).
+> - **Contribution Margin (CM)**: The amount by which sales revenue exceeds variable costs ($\text{Sales} - \text{Variable Costs}$), available to first cover fixed costs and then generate operating income.
+
+$$\text{Unit Contribution Margin (UCM)} = \text{Unit Sales Price} - \text{Variable Cost per Unit}$$
+$$\text{Contribution Margin Ratio (CMR)} = \frac{\text{Unit Contribution Margin}}{\text{Unit Sales Price}} = \frac{\text{Sales} - \text{Total Variable Costs}}{\text{Sales}}$$
+$$\text{Break-Even Point (Units)} = \frac{\text{Fixed Costs}}{\text{Contribution Margin per Unit}}$$
+$$\text{Break-Even Point (Dollars)} = \frac{\text{Fixed Costs}}{\text{Contribution Margin Ratio}}$$
+
+> [!example] Worked Example 1: SnowGlide Snowboards (Master Case)
+> | Contribution Format Income Statement | Total (900 units) | Per Unit | % of Sales |
+> | :--- | :---: | :---: | :---: |
+> | Sales Revenue | $\$81,000$ | $\$90$ | $100\%$ |
+> | Less: Variable costs | $\$32,400$ | $\$36$ | $40\%$ |
+> | **Contribution margin** | **$\$48,600$** | **$\$54$** | **$60\%$** |
+> | Less: Fixed costs | $\$37,800$ | | |
+> | **Operating income** | **$\$10,800$** | | |
+>
+> - **Break-Even Units**: $\frac{\$37,800}{\$54/\text{unit}} = \mathbf{700\text{ units}}$
+> - **Break-Even Sales Dollars**: $\frac{\$37,800}{60\%} = \mathbf{\$63,000}$
+
+> [!example] Worked Example 2: ABC Co. (Product XYZ)
+> Selling price $= \$5.00$, unit variable cost $= \$3.00$, fixed costs $= \$200,000$:
+> - $\text{UCM} = \$5.00 - \$3.00 = \$2.00$; $\text{CMR} = \$2.00 / \$5.00 = 40\%$
+> - **Break-Even Units**: $\$200,000 / \$2.00 = \mathbf{100,000\text{ units}}$
+> - **Break-Even Dollars**: $\$200,000 / 0.40 = \mathbf{\$500,000}$
+
+### 7.2.2 Target Operating Income
+
+$$\text{Unit Sales for Target Income} = \frac{\text{Fixed Costs} + \text{Target Operating Income}}{\text{Contribution Margin per Unit}}$$
+$$\text{Dollar Sales for Target Income} = \frac{\text{Fixed Costs} + \text{Target Operating Income}}{\text{Contribution Margin Ratio}}$$
+
+- **SnowGlide** (Target monthly operating income $= \$5,400$):
+  - Unit sales $= \frac{\$37,800 + \$5,400}{\$54} = \mathbf{800\text{ units/month}}$
+  - Dollar sales $= \frac{\$37,800 + \$5,400}{60\%} = \mathbf{\$72,000/\text{month}}$
+- **ABC Co.** (Target operating income $= \$40,000$):
+  - Unit sales $= \frac{\$200,000 + \$40,000}{\$2.00} = \mathbf{120,000\text{ units}}$
+
+### 7.2.3 Margin of Safety & Incremental Profit Analysis
+
+- **Margin of Safety**: The cushion by which actual (or budgeted) sales can decline before reaching break-even:
+  $$\text{Margin of Safety} = \text{Actual Sales} - \text{Break-Even Sales}$$
+  *SnowGlide (at $\$72,000$ sales)*: $\$72,000 - \$63,000 = \mathbf{\$9,000}$.
+- **Quick Operating Income Shortcut**:
+  $$\text{Operating Income} = \text{Margin of Safety} \times \text{Contribution Margin Ratio}$$
+  *SnowGlide*: $\$9,000 \times 60\% = \mathbf{\$5,400}$.
+- **Change in Operating Income** (once break-even is exceeded, every additional dollar of contribution margin flows directly to operating income):
+  $$\Delta \text{Operating Income} = \Delta \text{Sales Volume (Dollars)} \times \text{Contribution Margin Ratio}$$
+  *SnowGlide (if sales rise by $\$5,000$)*: $\$5,000 \times 0.60 = \mathbf{+\$3,000}$.
+
+---
+
+## 7.3 Business Applications of CVP (SnowGlide Sensitivity Scenarios)
+
+Starting from SnowGlide's baseline ($900$ boards, price $\$90$, variable cost $\$36$, fixed cost $\$37,800$, operating income $\$10,800$):
+
+1. **Scenario 1 — Advertising Campaign**: Should SnowGlide spend $\$1,500$ more on advertising (fixed costs rise to $\$39,300$) to boost sales by $500$ boards (to $1,400$ boards)?
+   - Sales $= 1,400 \times \$90 = \$126,000$; Variable costs $= 1,400 \times \$36 = \$50,400$; Contribution margin $= \$75,600$.
+   - Less Fixed costs $(\$39,300)$ $\implies$ **Operating income $= \$36,300$** (a $+\$25,500$ gain $\implies$ **Yes**).
+
+2. **Scenario 2 — Overtime Labor Impact**: If higher volume forces overtime that adds $\$1.80$/unit to direct labor (new variable cost $= \$37.80$, new $\text{UCM} = \$90.00 - \$37.80 = \$52.20$), how many units are needed to still hit $\$36,300$ operating income?
+   $$\text{Projected Unit Sales} = \frac{\$39,300 + \$36,300}{\$52.20} = \mathbf{1,448\text{ units/month}}$$
+
+3. **Scenario 3 — Conservative Volume + Price Adjustment**: If the VP of Sales projects only $+350$ units ($1,250$ total units) with the $\$1.80$ overtime cost, what selling price is required to earn $\$36,300$?
+   $$1,250 = \frac{\$39,300 + \$36,300}{\text{Required UCM}} \implies \text{Required UCM} = \$60.48$$
+   $$\text{Required Unit Selling Price} = \$60.48 + \$37.80 = \mathbf{\$98.28}$$
+
+---
+
+## 7.4 Multi-Product CVP (Sales Mix) & The High-Low Method
+
+### 7.4.1 Sales Mix Analysis
+
+**Sales Mix** is the relative proportion in which a company sells its different products. When multiple products have different contribution margin ratios, break-even analysis uses the **weighted-average contribution margin ratio**:
+
+| Product | CM Ratio | $\times$ | % of Sales | Weighted CM Ratio |
+| :--- | :---: | :---: | :---: | :---: |
+| Snowboards | $60\%$ | $\times$ | $90\%$ | $54\%$ |
+| Goggles | $80\%$ | $\times$ | $10\%$ | $8\%$ |
+| **Average Contribution Margin Ratio** | | | **$100\%$** | **$62\%$** |
+
+> [!tip] Improving Sales Mix Quality
+> Because goggles carry a higher CM ratio ($80\%$) than snowboards ($60\%$), SnowGlide can raise its overall average CM ratio and profitability—even without increasing total sales dollars—by **shifting its sales mix toward higher-CM products**.
+
+### 7.4.2 Separating Semivariable Costs: The High-Low Method
+
+The **High-Low Method** estimates the variable and fixed components of a mixed cost using only the **highest** and **lowest** activity observations:
+
+1. **Variable Cost per Unit**:
+   $$v = \frac{\text{Cost at High Activity} - \text{Cost at Low Activity}}{\text{High Activity Units} - \text{Low Activity Units}} = \frac{\Delta \text{Cost}}{\Delta \text{Units}}$$
+2. **Total Fixed Cost**:
+   $$F = \text{Total Cost}_{\text{high}} - (v \times \text{Units}_{\text{high}})$$
+3. **Total Cost Formula**:
+   $$\text{Total Cost} = F + v \cdot x$$
+
+> [!example] Worked Example 1: SnowGlide Maintenance Costs
+> - High activity: $950$ units $\to \$25,280$; Low activity: $850$ units $\to \$25,040$ ($\Delta = 100$ units, $\Delta = \$240$).
+> 1. $v = \$240 \div 100 = \mathbf{\$2.40\text{ per unit}}$
+> 2. $F = \$25,280 - (\$2.40 \times 950) = \$25,280 - \$2,280 = \mathbf{\$23,000}$
+> 3. **Cost Formula**: $\text{Total Cost} = \$23,000 + \$2.40x$
+
+> [!example] Worked Example 2: Sales Commissions
+> - High activity: $120,000$ units $\to \$14,000$; Low activity: $80,000$ units $\to \$10,000$ ($\Delta = 40,000$ units, $\Delta = \$4,000$).
+> 1. Variable commission per unit: $\$4,000 \div 40,000 = \mathbf{\$0.10\text{ per unit}}$
+> 2. Fixed commission: $\$14,000 - (\$0.10 \times 120,000) = \$14,000 - \$12,000 = \mathbf{\$2,000}$
+
+---
+
+## 7.5 CVP Assumptions, Formula Summary, and Governance
+
+### 7.5.1 Core Assumptions Underlying CVP Analysis
+
+1. **Linearity within the Relevant Range**:
+   - Unit selling price remains constant.
+   - Unit variable costs remain constant.
+   - Total fixed costs remain constant.
+2. **Constant Sales Mix**: In multi-product firms, the relative sales mix remains unchanged.
+3. **Zero Inventory Change**: Production volume equals sales volume ($\text{Production} = \text{Sales}$).
+
+### 7.5.2 Master Summary of CVP Relationships
+
+| Measurement | Method of Computation |
+| :--- | :--- |
+| **Contribution Margin** | $\text{Sales Revenue} - \text{Total Variable Costs}$ |
+| **Unit Contribution Margin** | $\text{Unit Sales Price} - \text{Variable Costs per Unit}$ |
+| **Contribution Margin Ratio** | $\dfrac{\text{Unit Sales Price} - \text{Variable Costs per Unit}}{\text{Unit Sales Price}} \;\text{ or }\; \dfrac{\text{Sales} - \text{Total Variable Costs}}{\text{Sales}}$ |
+| **Sales Volume (in units)** | $\dfrac{\text{Fixed Costs} + \text{Target Operating Income}}{\text{Unit Contribution Margin}}$ |
+| **Sales Volume (in dollars)** | $\dfrac{\text{Fixed Costs} + \text{Target Operating Income}}{\text{Contribution Margin Ratio}}$ |
+| **Margin of Safety** | $\text{Actual Sales Volume} - \text{Break-Even Sales Volume}$ |
+| **Operating Income** | $\text{Margin of Safety} \times \text{Contribution Margin Ratio}$ |
+| **Change in Operating Income** | $\text{Change in Sales Volume} \times \text{Contribution Margin Ratio}$ |
+
+> [!note] Ethics, Fraud, and Corporate Governance (Sarbanes-Oxley Act)
+> In industries characterized by massive fixed-cost equipment commitments (such as **airlines**), the **Sarbanes-Oxley Act (SOX)** requires public companies to disclose material changes in these fixed costs within **four business days** after they occur.
+
+
+---
+
+# Chapter 8: Job Costing
+
+## 8.1 Cost Accounting Systems & Job Order Costing Overview
+
+### 8.1.1 Role of Cost Accounting Systems
+
+**Cost accounting systems** are the procedures and techniques used by management to accumulate, track, and allocate product and service costs to support strategic decisions:
+- **Decision Support Functions**: Determining unit manufacturing costs, supporting planning and control functions, assessing operational efficiency and effectiveness, and delivering products/services to customers.
+- **Management Control Functions**: Evaluating and rewarding employee performance, disclosing inventories and cost of goods sold (COGS) on financial statements, tracking resources consumed by products/services, and managing activities that consume resources.
+
+### 8.1.2 Characteristics of Job Order Costing
+
+**Job Order Costing** is used when an organization produces **large, unique, high-cost items** that are **built to order** rather than mass-produced, allowing many costs to be traced directly to each individual job.
+
+- **Manufacturing Applications**: Special-order printing, building construction, custom furniture manufacturing.
+- **Service Industry Applications**: Hospitals (patient treatment cases), law firms (client engagements).
+
+```mermaid
+flowchart LR
+    Step1["1: Receive Orders<br/>from Customers"] --> Step2["2: Schedule Jobs"]
+    Step2 --> Step3["3: Order Materials"]
+    Step3 --> Step4["4: Begin Production"]
+```
+
+---
+
+## 8.2 Predetermined Overhead Rates (POHR) & Cost Application
+
+Every job accumulates three manufacturing cost elements:
+1. **Direct Materials** — traced directly to each job via **Materials Requisition Forms**.
+2. **Direct Labor** — traced directly to each job via **Employee Time Tickets**.
+3. **Manufacturing Overhead (OH)** — applied to each job using a **Predetermined Overhead Rate (POHR)**.
+
+### 8.2.1 Predetermined Overhead Rate (POHR) Formula
+
+Because actual manufacturing overhead for a period is **not known until the end of the period**, managers compute a **predetermined overhead rate** *before* the period begins so total job costs can be estimated and billed promptly:
+
+$$\text{POHR} = \frac{\text{Estimated Total Manufacturing Overhead Cost for the Coming Period}}{\text{Estimated Total Units in the Activity (Allocation) Base for the Coming Period}}$$
+
+$$\text{Overhead Applied to Job} = \text{POHR} \times \text{Actual Activity}$$
+
+- Ideally, the **activity base** is a **cost driver** that causes overhead (e.g., direct labor hours, direct labor cost, machine hours, or units produced).
+
+> [!example] Worked Example: Compuline, Inc. POHR Calculation
+> Compuline, Inc. applies overhead based on direct labor hours (DLH). Estimated annual overhead $= \$360,000$; estimated annual DLH $= 30,000$:
+> $$\text{POHR} = \frac{\$360,000}{30,000\text{ DLH}} = \mathbf{\$12.00\text{ per DLH}}$$
+> For every actual direct labor hour worked on a job, $\$12.00$ of manufacturing overhead is applied to that job.
+
+---
+
+## 8.3 The Job Cost Sheet
+
+The **Job Cost Sheet** is the primary subsidiary ledger document used to track all direct materials, direct labor, and applied manufacturing overhead for a specific job.
+
+### 8.3.1 Worked Example: Oak and Glass Furniture Co. — Job Cost Sheet 831
+
+- **Product**: French Court Dining Tables | **Units**: 100 | **Date Started**: 1/03/11 | **Date Completed**: 1/21/11
+- **POHR Basis**: $150\%$ of Direct Labor Cost
+
+| Manufacturing Department | Direct Materials | Direct Labor Hours | Direct Labor Cost | Overhead Rate (POHR) | Overhead Applied |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Milling** | $\$10,000$ | $70$ | $\$14,000$ | $150\%$ | $\$21,000$ |
+| **Finishing** | $\$15,000$ | $300$ | $\$6,000$ | $150\%$ | $\$9,000$ |
+| **Total** | **$\$25,000$** | **$370$** | **$\$20,000$** | | **$\$30,000$** |
+
+| Cost Summary (Job 831) | Total Cost | Unit Cost (100 Tables) |
+| :--- | :---: | :---: |
+| Direct materials used *(authorized via Materials Requisition Form)* | $\$25,000$ | $\$250$ |
+| Direct labor *(accumulated via Employee Time Tickets)* | $\$20,000$ | $\$200$ |
+| Manufacturing overhead applied *($150\% \times \$20,000$ DL cost)* | $\$30,000$ | $\$300$ |
+| **Cost of Finished Goods Manufactured (100 tables)** | **$\$75,000$** | **$\$750$** |
+
+---
+
+## 8.4 Flow of Costs in Job Order Costing
+
+```mermaid
+flowchart LR
+    MatInv["Materials Inventory<br/>(Purchases)"]
+    Labor["Factory Labor<br/>(Time Tickets)"]
+    OtherOH["Other Actual OH<br/>(Rent, Utilities, Depr.)"]
+
+    WIP["Work in Process<br/>(Job Cost Sheets)"]
+    MOH["Manufacturing Overhead<br/>(Actual Dr. vs. Applied Cr.)"]
+    FG["Finished Goods<br/>Inventory"]
+    COGS["Cost of Goods Sold<br/>(Income Statement)"]
+
+    MatInv -->|"Direct Materials (Requisition)"| WIP
+    MatInv -->|"Indirect Materials"| MOH
+    Labor -->|"Direct Labor"| WIP
+    Labor -->|"Indirect Labor"| MOH
+    OtherOH -->|"Actual OH Charges"| MOH
+
+    MOH -->|"Overhead Applied (POHR x Actual Activity)"| WIP
+    WIP -->|"Cost of Goods Manufactured"| FG
+    FG -->|"Cost of Goods Sold"| COGS
+    MOH -.->|"Close Over/Underapplied OH"| COGS
+```
+
+### 8.4.1 Ledger Account Mechanics
+
+1. **Materials Inventory**: Debited for material purchases; credited when materials are requisitioned—**Direct Materials** flow to **Work in Process (WIP)**, while **Indirect Materials** flow to **Manufacturing Overhead**.
+2. **Labor**: **Direct Labor** flows directly to **Work in Process (Job Cost Sheets)**; **Indirect Labor** flows to **Manufacturing Overhead**.
+3. **Manufacturing Overhead Account**:
+   - **Debit side**: Accumulates **Actual** overhead costs (indirect materials, indirect labor, factory utilities, factory depreciation, etc.).
+   - **Credit side**: Records **Applied** overhead ($\text{POHR} \times \text{Actual Activity}$) transferred into **Work in Process**.
+4. **Work in Process $\to$ Finished Goods $\to$ COGS**:
+   - Completed jobs transfer their **Cost of Goods Manufactured (COGM)** out of WIP and into **Finished Goods**.
+   - Sold units transfer their **Cost of Goods Sold (COGS)** out of Finished Goods to the **COGS** expense account.
+
+---
+
+## 8.5 Overapplied vs. Underapplied Overhead
+
+Because overhead is applied using an estimated rate (POHR), at period-end **Actual Factory Overhead** rarely equals **Applied Factory Overhead**. The difference is closed to **Cost of Goods Sold**:
+
+| Overhead Variance | Condition | Effect of Closing to Cost of Goods Sold |
+| :--- | :--- | :--- |
+| **Underapplied Overhead** | $\text{Applied OH} < \text{Actual OH}$ (debit balance remaining in MOH) | **INCREASE** Cost of Goods Sold (Debit COGS, Credit MOH) |
+| **Overapplied Overhead** | $\text{Applied OH} > \text{Actual OH}$ (credit balance remaining in MOH) | **DECREASE** Cost of Goods Sold (Debit MOH, Credit COGS) |
+
+
+---
+
+# Chapter 9: Process Costing
+
+## 9.1 Process Costing vs. Job Order Costing
+
+### 9.1.1 Characteristics of Process Costing
+
+**Process Costing** is used when an organization manufactures **small, identical, low-cost items** that are **mass-produced** in an automated, continuous production process where costs cannot be economically traced to individual units.
+
+- **Typical Applications**: Petrochemical refineries, paint manufacturers, paper mills, beverage bottlers.
+
+### 9.1.2 Comparison: Job Costing vs. Process Costing
+
+| Feature | Job Order Costing | Process Costing |
+| :--- | :--- | :--- |
+| **Product Nature** | Large, unique, high-cost, built-to-order items | Small, identical, low-cost, mass-produced items |
+| **WIP Account Structure** | Consists of individual **Jobs** (Job Cost Sheets) | Consists of specific **Processes / Departments** |
+| **Cost Accumulation** | Direct Materials, Direct Labor, and Overhead traced/applied per **job** | Direct Materials and **Conversion Costs** (Direct Labor + Factory Overhead) accumulated per **process/department** |
+| **Unit Cost Metric** | Cost per unit for each **job** | Cost per **equivalent unit** processed |
+| **Shared Fundamentals** | Same objective (determine product cost); same inventory accounts (Raw Materials, WIP, Finished Goods); same overhead assignment method ($\text{POHR} \times \text{Actual Activity}$). | Same objective, same inventory accounts, and same predetermined overhead rate method. |
+
+---
+
+## 9.2 Physical Flows and Cost Flows Across Departments
+
+In multi-stage continuous manufacturing (e.g., **Metal Products Inc.**), physical units and their accumulated costs flow sequentially from one processing department to the next until entering Finished Goods Inventory:
+
+```mermaid
+flowchart LR
+    Cut["Cutting Department<br/>Cuts large sheet metal into small forms<br/>(Beg WIP + Started - End WIP)"]
+    Asm["Assembly Department<br/>Machines/polishes forms, adds trim,<br/>dips forms in chemical bath"]
+    Pkg["Packaging Department<br/>Dries forms, adds individual packaging,<br/>boxes forms for shipment"]
+    FG["Finished Goods<br/>Inventory"]
+
+    Inputs["Direct Materials Used,<br/>Direct Labor Used,<br/>Applied Overhead"]
+
+    Inputs --> Cut
+    Inputs --> Asm
+    Inputs --> Pkg
+
+    Cut -->|"Transferred Out<br/>(e.g., 10,000 units = USD 200,000)"| Asm
+    Asm -->|"Transferred Out<br/>(8,000 units = USD 394,000)"| Pkg
+    Pkg -->|"Transferred to Finished Goods"| FG
+```
+
+Each processing department maintains its own **Work in Process (WIP)** T-account:
+- **Debits**: Beginning WIP + Costs Transferred In from the prior department + Current period Direct Materials, Direct Labor, and Applied Overhead.
+- **Credits**: Costs Transferred Out to the next department (or to Finished Goods Inventory).
+- **Ending Balance**: Ending WIP Inventory remaining in that department at period-end.
+
+---
+
+## 9.3 Equivalent Units of Production & Conversion Costs
+
+> [!info] Definition: Equivalent Units & Conversion Costs
+> - **Equivalent Units of Production (EUP)**: Expresses a quantity of partially completed physical units as a smaller number of fully completed units (e.g., two half-full pitchers equal one full pitcher: $0.5 + 0.5 = 1.0$).
+> - **Conversion Costs**: The combined costs required to convert direct materials into finished products:
+>   $$\text{Conversion Costs} = \text{Direct Labor} + \text{Manufacturing Overhead}$$
+
+$$\text{Cost per Equivalent Unit} = \frac{\text{Product Costs for the Period}}{\text{Equivalent Units for the Period}}$$
+
+> [!example] Worked Example: PencilCo Equivalent Units & Unit Cost
+> PencilCo started $15,000$ units, completed $10,000$ units, and left $5,000$ units in ending WIP at $30\%$ completion. Total production costs were $\$27,600$:
+> 1. **Equivalent Units**: $10,000 + (5,000 \times 0.30) = \mathbf{11,500\text{ equivalent units}}$
+> 2. **Cost per Equivalent Unit**: $\$27,600 \div 11,500 = \mathbf{\$2.40\text{ per equivalent unit}}$
+
+### 9.3.1 Staged Completion: Materials vs. Conversion
+
+Because direct materials and conversion costs are often added at different stages of production, **equivalent units must be computed separately for Materials and Conversion**:
+- **Stage 1**: $40\%$ of Material added, $25\%$ of Conversion completed.
+- **Stage 2**: Remaining $60\%$ of Material added ($100\%$ complete for Material), $+25\%$ of Conversion completed ($50\%$ complete for Conversion).
+- **Stage 3**: Remaining $50\%$ of Conversion completed ($100\%$ complete for both Material and Conversion).
+
+---
+
+## 9.4 FIFO Process Costing Worked Example: Metal Products Inc. (Assembly Department, March)
+
+**Given Data (March — Assembly Department)**:
+- **Beginning WIP (March 1)**: $1,000$ units ($30\%$ complete for conversion; had already received Cut Materials from Cutting Dept., had not yet received Trim Materials or Step 2/3 conversion; carried-in cost $= \$29,500$).
+- **Transferred In from Cutting Dept.**: $10,000$ units of cut materials (cost $= \$200,000$).
+- **Additional March Costs**: Trim materials $= \$44,000$; Direct labor $= \$105,000$; Overhead $= \$147,500$ (Total Conversion $= \$252,500$).
+- **Ending WIP (March 31)**: $3,000$ units ($100\%$ complete for Cut & Trim materials; $80\%$ complete for conversion).
+
+### 9.4.1 Step 1: Units Started and Completed
+
+| Physical Flow Reconciliation | Units |
+| :--- | :---: |
+| Beginning inventory, March 1 | $1,000$ |
+| Add: Units started in March (transferred in from Cutting Dept.) | $10,000$ |
+| **Total units in process** | **$11,000$** |
+| Less: Ending inventory, March 31 | $(3,000)$ |
+| **Units transferred to Packaging Department in March** | **$8,000$** |
+| Less: Beginning inventory | $(1,000)$ |
+| **Units started and completed in March** | **$7,000$** |
+
+### 9.4.2 Step 2: Equivalent Units of Resource Inputs (FIFO)
+
+| Resources Used To: | Cut Materials (Transferred In) | Trim Materials | Conversion |
+| :--- | :---: | :---: | :---: |
+| Finish beginning WIP ($1,000$ units: $0\%$ Cut, $100\%$ Trim, $70\%$ Conv.) | $0$ | $1,000$ | $700$ |
+| Start and complete $7,000$ new units | $7,000$ | $7,000$ | $7,000$ |
+| Start (but not complete) $3,000$ ending WIP ($100\%$ Cut/Trim, $80\%$ Conv.) | $3,000$ | $3,000$ | $2,400$ |
+| **Total Equivalent Units of Input in March** | **$10,000$** | **$11,000$** | **$10,100$** |
+
+### 9.4.3 Step 3: Cost per Equivalent Unit
+
+- **Cut Materials**: $\$200,000 \div 10,000 = \mathbf{\$20.00}$
+- **Trim Materials**: $\$44,000 \div 11,000 = \mathbf{\$4.00}$
+- **Conversion**: $(\$105,000 + \$147,500) \div 10,100 = \$252,500 \div 10,100 = \mathbf{\$25.00}$
+- **Total Cost per Fully Completed Unit**: $\$20 + \$4 + \$25 = \mathbf{\$49.00}$
+
+### 9.4.4 Step 4: Cost Assignment & Transfer Journal Entry
+
+| Costs to Account For | Amount | Costs Accounted For | Amount |
+| :--- | :---: | :--- | :---: |
+| Beginning WIP balance ($1,000$ units) | $\$29,500$ | **Transferred to Packaging ($8,000$ units):** | |
+| Direct materials — Cut (from Cutting) | $\$200,000$ | (1) From Beg. WIP: Beg. balance | $\$29,500$ |
+| Direct materials — Trim | $\$44,000$ | $\quad$ Trim ($1,000 \times \$4$) | $\$4,000$ |
+| Direct labor | $\$105,000$ | $\quad$ Conversion ($700 \times \$25$) | $\$17,500$ |
+| Manufacturing overhead | $\$147,500$ | (2) Started & completed ($7,000 \times \$49$) | $\$343,000$ |
+| | | **Total Transferred Out ($8,000$ units)** | **$\$394,000$** |
+| | | **Ending WIP ($3,000$ units):** | |
+| | | $\quad$ Cut ($3,000 \times \$20$) | $\$60,000$ |
+| | | $\quad$ Trim ($3,000 \times \$4$) | $\$12,000$ |
+| | | $\quad$ Conversion ($2,400 \times \$25$) | $\$60,000$ |
+| | | **Total Ending WIP ($3,000$ units)** | **$\$132,000$** |
+| **Total Costs to Account For** | **$\$526,000$** | **Total Costs Accounted For** | **$\$526,000$** |
+
+**Journal Entry to Transfer Completed Units from Assembly to Packaging**:
+```text
+Dr. Work in Process: Packaging          394,000
+    Cr. Work in Process: Assembly               394,000
+    (To transfer cost of completely processed units from Assembly to Packaging)
+```
+
+---
+
+## 9.5 The Process Costing Production Report: RainTree Cola (Syrup Department, June)
+
+A **Production Cost Report** summarizes a department's physical work completed, equivalent units, unit costs, and total cost assignment for a period (typically monthly).
+
+**Given Data (June — Syrup Department)**:
+- **Beginning WIP (June 1)**: $1,000$ gallons ($100\%$ complete for Direct Materials, $40\%$ complete for Conversion); carried-forward cost $= \$4,400$ ($\$4,000$ DM + $\$400$ Conversion).
+- **Started in June**: $76,000$ gallons; **Transferred to Bottling**: $75,000$ gallons; **Ending WIP (June 30)**: $2,000$ gallons ($100\%$ DM, $20\%$ Conversion).
+- **June Costs Incurred**: Direct Materials $= \$304,000$; Conversion $= \$75,000$ ($\$32,000$ Direct Labor + $\$43,000$ Manufacturing Overhead); Total June costs added $= \$379,000$.
+
+### 9.5.1 Part I: Physical Flow (Gallons)
+
+| Inputs | Gallons | Outputs | Gallons |
+| :--- | :---: | :--- | :---: |
+| Beginning WIP (June 1) | $1,000$ | Gallons completed & transferred | $75,000$ |
+| Started in June | $76,000$ | Ending WIP (June 30) | $2,000$ |
+| **Gallons to account for** | **$77,000$** | **Gallons accounted for** | **$77,000$** |
+
+*(Units started and completed in June $= 75,000 - 1,000 = 74,000\text{ gallons}$.)*
+
+### 9.5.2 Part II: Equivalent Units (FIFO)
+
+| Equivalent Units Schedule | Direct Materials | Conversion |
+| :--- | :---: | :---: |
+| **Based on Monthly Input:** | | |
+| Finish Beginning WIP ($1,000$ gal: $0\%$ DM, $60\%$ Conv.) | $0$ | $600$ |
+| Start new units in June ($74,000$ completed + $2,000$ end WIP $\times 100\%$ DM / $20\%$ Conv.) | $76,000$ | $74,400$ |
+| **Equivalent units of input** | **$76,000$** | **$75,000$** |
+| **Based on Monthly Output (Reconciliation):** | | |
+| Units transferred ($74,000$ DM; $600 + 74,000 = 74,600$ Conv.) | $74,000$ | $74,600$ |
+| Ending WIP ($2,000 \times 100\%$ DM; $2,000 \times 20\%$ Conv.) | $2,000$ | $400$ |
+| **Equivalent units of output** | **$76,000$** | **$75,000$** |
+
+### 9.5.3 Part III: Cost per Equivalent Unit
+
+| Calculation | Total Unit Cost | Direct Materials | Conversion Costs |
+| :--- | :---: | :---: | :---: |
+| Cost of input resources, June | | $\$304,000$ | $\$75,000$ |
+| Equivalent units, June | | $\div\; 76,000$ | $\div\; 75,000$ |
+| **Cost per equivalent unit, June** | **$\$5.00$** | **$\$4.00$** | **$\$1.00$** |
+
+### 9.5.4 Part IV: Total Cost Assignment
+
+| Cost Assignment Section | Total Costs | Direct Materials | Conversion Costs |
+| :--- | :---: | :---: | :---: |
+| **Costs to Account For:** | | | |
+| Cost of beginning WIP, June 1 | $\$4,400$ | | |
+| Cost added in June | $\$379,000$ | | |
+| **Total cost to account for, June** | **$\$383,400$** | | |
+| **Costs Accounted For:** | | | |
+| *Cost of goods transferred in June:* | | | |
+| Beginning WIP costs, June 1 | $\$4,400$ | $\$4,000$ *(1,000 × \$4)* | $\$400$ *(1,000 × 40% × \$1)* |
+| Cost to complete beginning WIP | $\$600$ | $\$0$ | $\$600$ *(1,000 × 60% × \$1)* |
+| Cost of units started and completed | $\$370,000$ | $\$296,000$ *(74,000 × \$4)* | $\$74,000$ *(74,000 × \$1)* |
+| **Total cost transferred in June** | **$\$375,000$** | **$\$300,000$** | **$\$75,000$** |
+| Add: Ending WIP, June 30 | $\$8,400$ | $\$8,000$ *(2,000 × \$4)* | $\$400$ *(2,000 × 20% × \$1)* |
+| **Total cost accounted for in June** | **$\$383,400$** | **$\$308,000$** | **$\$75,400$** |
+
+---
+
+## 9.6 Evaluating Departmental Efficiency & Ethical Risks
+
+### 9.6.1 Evaluating Departmental Efficiency
+
+- **Isolate Departmental Costs**: Only costs **incurred within a department** should be evaluated when measuring that department's efficiency; **costs transferred in** from upstream departments must be excluded so upstream inefficiencies do not distort downstream evaluations.
+- **Benchmarking**: Compare current-period unit costs (for materials and conversion) against **budgeted unit costs** or **prior-period unit costs**.
+
+> [!warning] Ethics, Fraud, and Corporate Governance: Equivalent Unit Manipulation
+> Intentionally **overstating the number of equivalent units** of production (e.g., inflating the estimated percentage of completion of ending WIP inventory):
+> 1. **Understates** the cost per equivalent unit ($\text{Costs} \div \text{Inflated EUP}$),
+> 2. **Understates** Cost of Goods Manufactured and Cost of Goods Sold (shifting more cost into Ending WIP Inventory on the Balance Sheet), and
+> 3. Artificially **overstates** reported Net Income.
