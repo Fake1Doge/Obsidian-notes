@@ -562,8 +562,8 @@ flowchart TD
 1. Locate the first account named in the journal entry (**Cash**, Account No. 101).
 2. Enter the date (**2015 Jan 20**) in the date column of the Cash account.
 3. Enter the journal reference (**J-1**) in the posting reference column of the ledger.
-4. Record the debit amount (**$80,000**) in the debit column of the Cash ledger account.
-5. Compute and update the Cash account's running balance (**$80,000** Debit).
+4. Record the debit amount (**\$80,000**) in the debit column of the Cash ledger account.
+5. Compute and update the Cash account's running balance (**\$80,000** Debit).
 6. Return to the General Journal and enter the Cash account number (**101**) into the posting reference (LP) column of the journal. *(This proves the item has been posted and provides a direct cross-reference).*
 7. Repeat the exact sequence for the credited account (**Capital Stock**, Account No. 301).
 
@@ -782,22 +782,22 @@ flowchart TD
 ### 2.3.2 Institutional Case Study: H.J. Boswell, Inc. Income Statement
 The following multi-step income statement represents the annual operating performance of **H.J. Boswell, Inc.** for the year ended December 31, 2023:
 
-#### Table 2.1: H.J. Boswell, Inc. Income Statement ($ millions, except per share data)
-| Line Item | Component Detail ($M) | Statement Total ($M) | Economic & Operational Interpretation |
+#### Table 2.1: H.J. Boswell, Inc. Income Statement (USD millions, except per share data)
+| Line Item | Component Detail (USD M) | Statement Total (USD M) | Economic & Operational Interpretation |
 | :--- | :---: | :---: | :--- |
-| **Sales** | | **$2,700.00** | Gross operating revenues earned from commercial delivery. |
+| **Sales** | | **\$2,700.00** | Gross operating revenues earned from commercial delivery. |
 | **Cost of goods sold (COGS)** | | **(2,025.00)** | Direct manufacturing / product acquisition costs. |
-| **Gross profit** | | **$675.00** | Initial production profit margin available for overhead. |
+| **Gross profit** | | **\$675.00** | Initial production profit margin available for overhead. |
 | *Operating expenses:* | | | Overhead incurred to sustain corporate operations. |
 | - Selling expense | $(90.00)$ | | Sales personnel compensation, advertising, delivery logistics. |
 | - General and administrative expense | $(67.50)$ | | Executive, legal, compliance, and corporate HQ upkeep. |
 | - Depreciation and amortization expense | $(135.00)$ | | Non-cash allocation of fixed plant and equipment wear. |
 | **Total operating expenses** | | **(292.50)** | Combined commercial operational overhead. |
-| **Net operating income (EBIT)** | | **$382.50** | **Operating earnings** earned strictly from core activities. |
+| **Net operating income (EBIT)** | | **\$382.50** | **Operating earnings** earned strictly from core activities. |
 | **Interest expense** | | **(67.50)** | Direct financing cost paid to bank lenders and bondholders. |
-| **Earnings before taxes (EBT)** | | **$315.00** | Taxable corporate income base. |
+| **Earnings before taxes (EBT)** | | **\$315.00** | Taxable corporate income base. |
 | **Income taxes** | | **(66.15)** | Corporate income taxes (Effective statutory tax rate: $21\%$). |
-| **Net income** | | **$248.85** | **Net bottom-line earnings** attributable to equity owners. |
+| **Net income** | | **\$248.85** | **Net bottom-line earnings** attributable to equity owners. |
 
 #### Supplementary Per-Share & Dividend Distribution Data:
 - **Dividends paid to stockholders during the year**: $\$45.00\text{ million}$
@@ -879,17 +879,17 @@ $$\text{EBIT} - \text{Interest Expense} = \text{Earnings Before Taxes (EBT)}$$
 $$\text{EBT} - \text{Taxes (21\%)} = \text{Net Income}$$
 
 #### 2.5.1.2 & 3: Numerical Execution:
-| Line Item | Calculation | Balance ($) |
+| Line Item | Calculation | Balance (USD) |
 | :--- | :--- | :---: |
-| **Revenues** | Stated gross sales | **$15,898,000** |
+| **Revenues** | Stated gross sales | **\$15,898,000** |
 | **Less: Cost of goods sold** | $\$10,033,000 \times (1 - 0.10)$ | **(9,029,700)** |
-| **Equals: Gross Profit** | $\$15,898,000 - \$9,029,700$ | **$6,868,300** |
+| **Equals: Gross Profit** | $\$15,898,000 - \$9,029,700$ | **\$6,868,300** |
 | **Less: Operating and other expenses** | Stated corporate overhead | **(5,055,000)** |
-| **Equals: Net Operating Income (EBIT)**| $\$6,868,300 - \$5,055,000$ | **$1,813,300** |
+| **Equals: Net Operating Income (EBIT)**| $\$6,868,300 - \$5,055,000$ | **\$1,813,300** |
 | **Less: Interest expense** | Financing debt obligation | **(162,000)** |
-| **Equals: Earnings Before Taxes (EBT)**| $\$1,813,300 - \$162,000$ | **$1,651,300** |
+| **Equals: Earnings Before Taxes (EBT)**| $\$1,813,300 - \$162,000$ | **\$1,651,300** |
 | **Less: Income taxes (21%)** | $\$1,651,300 \times 0.21$ | **(346,773)** |
-| **Equals: NET INCOME** | $\$1,651,300 - \$346,773$ | **$1,304,527** |
+| **Equals: NET INCOME** | $\$1,651,300 - \$346,773$ | **\$1,304,527** |
 
 #### Per-Share Computation:
 $$\text{Revised EPS} = \frac{\text{Net Income}}{\text{Common Shares}} = \frac{\$1,304,527}{376,000\ \text{shares}} = \mathbf{\$3.469 \approx \$3.47\ \text{per share}}$$
@@ -967,7 +967,7 @@ Under U.S. GAAP and IFRS, assets are primarily recorded at **Historical Cost** (
 | Valuation Driver | Accounting Reality & Discrepancy Mechanism | Financial Consequence |
 | :--- | :--- | :--- |
 | **1. Historical Cost Convention** | Assets are recorded at the dollar price paid at historical acquisition dates. GAAP prohibits upward revaluations of physical property based on market speculation. | Long-held real estate (e.g., land purchased decades ago) is severely understated on the balance sheet relative to prevailing commercial market values. |
-| **2. Depreciation Arbitrariness** | Accumulated depreciation reflects statutory and tax-driven accounting formulas (e.g., straight-line amortization over an arbitrary 10-year period) rather than actual economic or market value deterioration. | A corporate building or precision machine may appreciate or retain functionality while its balance sheet book value declines toward salvage value ($0). |
+| **2. Depreciation Arbitrariness** | Accumulated depreciation reflects statutory and tax-driven accounting formulas (e.g., straight-line amortization over an arbitrary 10-year period) rather than actual economic or market value deterioration. | A corporate building or precision machine may appreciate or retain functionality while its balance sheet book value declines toward salvage value (\$0). |
 | **3. Non-Capitalized Intangibles** | Highly valuable economic assets—including intellectual property, algorithmic trade secrets, brand recognition, and engineering human capital—cannot be recognized on the balance sheet unless acquired via third-party acquisition. | Tech companies often trade at enterprise market values far exceeding their balance sheet accounting book values. |
 
 > [!note] Lower of Cost or Market (LCM) Exception
@@ -1042,20 +1042,20 @@ Analyze the balance sheet mechanics of retail corporation **The Gap, Inc.** when
 #### 3.4.3.1 & 2: Template Formulation & Substitution Strategy:
 Current liabilities and cash both decrease by $\$1,000,000,000$.
 
-#### 3.4.3.2 Reconstructed Balance Sheet Schedule ($):
-| Balance Sheet Line Item | Balance ($) | Balance Sheet Line Item | Balance ($) |
+#### 3.4.3.2 Reconstructed Balance Sheet Schedule (USD):
+| Balance Sheet Line Item | Balance (USD) | Balance Sheet Line Item | Balance (USD) |
 | :--- | :---: | :--- | :---: |
 | **Current Assets:** | | **Current Liabilities:** | |
 | Cash ($\$1,885,000,000 - \$1,000,000,000$) | $885,000,000$ | Current liabilities ($\$2,128,000,000 - \$1,000,000,000$) | $1,128,000,000$ |
 | Inventories | $1,615,000,000$ | | |
 | Other current assets | $809,000,000$ | | |
-| **Total Current Assets** | **$3,309,000,000** | **Total Current Liabilities** | **$1,128,000,000** |
+| **Total Current Assets** | **\$3,309,000,000** | **Total Current Liabilities** | **\$1,128,000,000** |
 | **Long-Term Assets:** | | **Long-Term Liabilities:** | |
 | Net property, plant, and equipment | $2,523,000,000$ | Long-term liabilities | $2,539,000,000$ |
 | Other long-term assets | $590,000,000$ | | |
 | | | **Stockholders' Equity:** | |
 | | | Common equity | $2,755,000,000$ |
-| **TOTAL ASSETS** | **$6,422,000,000** | **TOTAL LIABILITIES & EQUITY** | **$6,422,000,000** |
+| **TOTAL ASSETS** | **\$6,422,000,000** | **TOTAL LIABILITIES & EQUITY** | **\$6,422,000,000** |
 
 #### 3.4.3.3 Analytical Insights:
 1. **Balance Sheet Equilibrium**:
@@ -1070,21 +1070,21 @@ Current liabilities and cash both decrease by $\$1,000,000,000$.
 
 The following comparative balance sheet illustrates the capital position of **H.J. Boswell, Inc.** across fiscal years ending December 31, 2022, and December 31, 2023:
 
-#### Table 3.1: H.J. Boswell, Inc. Comparative Balance Sheets ($ millions)
-| ASSETS | 2022 ($M) | 2023 ($M) | LIABILITIES & STOCKHOLDERS' EQUITY | 2022 ($M) | 2023 ($M) |
+#### Table 3.1: H.J. Boswell, Inc. Comparative Balance Sheets (USD millions)
+| ASSETS | 2022 (USD M) | 2023 (USD M) | LIABILITIES & STOCKHOLDERS' EQUITY | 2022 (USD M) | 2023 (USD M) |
 | :--- | :---: | :---: | :--- | :---: | :---: |
 | **Cash** | $94.50$ | $90.00$ | **Accounts payable** | $184.50$ | $189.00$ |
 | **Accounts receivable** | $139.50$ | $162.00$ | **Accrued expenses** | $45.00$ | $45.00$ |
 | **Inventory** | $229.50$ | $378.00$ | **Short-term notes** | $63.00$ | $54.00$ |
-| **Other current assets** | $13.50$ | $13.50$ | **Total current liabilities** | **$292.50** | **$288.00** |
-| **Total current assets** | **$477.00** | **$643.50** | **Long-term debt** | $720.00$ | $771.75$ |
-| | | | **Total liabilities** | **$1,012.50** | **$1,059.75** |
+| **Other current assets** | $13.50$ | $13.50$ | **Total current liabilities** | **\$292.50** | **\$288.00** |
+| **Total current assets** | **\$477.00** | **\$643.50** | **Long-term debt** | $720.00$ | $771.75$ |
+| | | | **Total liabilities** | **\$1,012.50** | **\$1,059.75** |
 | **Gross plant and equipment** | $1,669.50$ | $1,845.00$ | **Common stockholders' equity:** | | |
 | *Less: Accumulated depreciation* | $(382.50)$ | $(517.50)$ | - Common stock — par value | $45.00$ | $45.00$ |
-| **Net plant and equipment** | **$1,287.00** | **$1,327.50** | - Paid-in capital | $324.00$ | $324.00$ |
+| **Net plant and equipment** | **\$1,287.00** | **\$1,327.50** | - Paid-in capital | $324.00$ | $324.00$ |
 | | | | - Retained earnings | $382.50$ | $542.25$ |
-| | | | **Total common stockholders' equity** | **$751.50** | **$911.25** |
-| **TOTAL ASSETS** | **$1,764.00** | **$1,971.00** | **TOTAL LIABILITIES & EQUITY** | **$1,764.00** | **$1,971.00** |
+| | | | **Total common stockholders' equity** | **\$751.50** | **\$911.25** |
+| **TOTAL ASSETS** | **\$1,764.00** | **\$1,971.00** | **TOTAL LIABILITIES & EQUITY** | **\$1,764.00** | **\$1,971.00** |
 
 #### Balance Sheet Verification & Reconciliation:
 - **Net Working Capital (2022)**: $\$477.00\text{M} - \$292.50\text{M} = \mathbf{\$184.50\text{ million}}$
@@ -1102,24 +1102,24 @@ The following comparative balance sheet illustrates the capital position of **H.
 To examine the fundamental structure in a service enterprise, consider the complete Statement of Financial Position of **Syantik Travel Agency** as of December 31, 2017:
 
 #### Table 3.2: Syantik Travel Agency Statement of Financial Position (December 31, 2017)
-| ASSETS | Amount ($) | LIABILITIES & OWNERS' EQUITY | Amount ($) |
+| ASSETS | Amount (USD) | LIABILITIES & OWNERS' EQUITY | Amount (USD) |
 | :--- | :---: | :--- | :---: |
 | **Cash** | $22,500$ | **Liabilities:** | |
 | **Notes Receivable** | $10,000$ | Notes Payable | $41,000$ |
 | **Accounts Receivable** | $60,500$ | Accounts Payable | $36,000$ |
 | **Supplies** | $2,000$ | Salaries Payable | $3,000$ |
-| **Office Equipment** | $15,000$ | **Total Liabilities** | **$80,000** |
+| **Office Equipment** | $15,000$ | **Total Liabilities** | **\$80,000** |
 | **Building** | $90,000$ | **Owners' Equity:** | |
 | **Land** | $100,000$ | Capital Stock | $150,000$ |
 | | | Retained Earnings | $70,000$ |
-| | | **Total Owners' Equity** | **$220,000** |
-| **TOTAL ASSETS** | **$300,000** | **TOTAL LIABILITIES & OWNERS' EQUITY** | **$300,000** |
+| | | **Total Owners' Equity** | **\$220,000** |
+| **TOTAL ASSETS** | **\$300,000** | **TOTAL LIABILITIES & OWNERS' EQUITY** | **\$300,000** |
 
 $$\mathbf{Assets\ (\$300,000) = Liabilities\ (\$80,000) + Owners'\ Equity\ (\$220,000)}$$
 
 - **Economic Resources**: Syantik controls $\$300,000$ of productive economic resources (liquid cash, credit receivables, office gear, real property).
-- **External Creditor Claims**: Debts totaling $\$80,000$ ($41k in promissory notes, $36k trade credit, and $3k in earned but unpaid employee salaries).
-- **Owners' Residual Claims**: The equity owners hold legal claims over the remaining $\$220,000$ ($150,000 original capital stock investment plus $\$70,000$ in accumulated retained earnings).
+- **External Creditor Claims**: Debts totaling $\$80,000$ (\$41k in promissory notes, \$36k trade credit, and \$3k in earned but unpaid employee salaries).
+- **Owners' Residual Claims**: The equity owners hold legal claims over the remaining $\$220,000$ (\$150,000 original capital stock investment plus $\$70,000$ in accumulated retained earnings).
 
 
 ---
@@ -1224,8 +1224,8 @@ Financing activities encompass transactions with debt lenders and equity shareho
 ### 4.3.1 Balance Sheet Variance Schedule (2022 vs. 2023)
 To construct the formal cash flow statement for **H.J. Boswell, Inc.**, changes across every balance sheet account between December 31, 2022, and December 31, 2023, are computed:
 
-#### Table 4.1: H.J. Boswell, Inc. Balance Sheet Variance Schedule ($ millions)
-| Balance Sheet Account | 2022 ($M) | 2023 ($M) | Absolute Change ($M) | Economic Impact on Cash |
+#### Table 4.1: H.J. Boswell, Inc. Balance Sheet Variance Schedule (USD millions)
+| Balance Sheet Account | 2022 (USD M) | 2023 (USD M) | Absolute Change (USD M) | Economic Impact on Cash |
 | :--- | :---: | :---: | :---: | :--- |
 | **Cash** | $94.50$ | $90.00$ | **$(4.50)$** | Net decrease in cash balance. |
 | **Accounts receivable** | $139.50$ | $162.00$ | **$+22.50$** | **Use**: Uncollected credit sales tied up cash. |
@@ -1252,10 +1252,10 @@ To construct the formal cash flow statement for **H.J. Boswell, Inc.**, changes 
 ### 4.3.2 Formal Statement of Cash Flows (Table 3.4)
 The formal indirect method presentation reorganizes these variances into corporate activities:
 
-#### Table 4.2: H.J. Boswell, Inc. Statement of Cash Flows for 2023 ($ millions)
-| Cash Flow Component | Item Cash Flow ($M) | Category Total ($M) |
+#### Table 4.2: H.J. Boswell, Inc. Statement of Cash Flows for 2023 (USD millions)
+| Cash Flow Component | Item Cash Flow (USD M) | Category Total (USD M) |
 | :--- | :---: | :---: |
-| **Cash Balance as of December 31, 2022 (Beginning Cash)** | | **$94.50** |
+| **Cash Balance as of December 31, 2022 (Beginning Cash)** | | **\$94.50** |
 | **Cash Flows from Operating Activities:** | | |
 | Net income | $204.75$ | |
 | *Adjustments to reconcile net income to cash flow:* | | |
@@ -1264,7 +1264,7 @@ The formal indirect method presentation reorganizes these variances into corpora
 | - Less: Increase in inventory | $(148.50)$ | |
 | - Add: Increase in accounts payable | $4.50$ | |
 | - Accrued expenses variance | $0.00$ | |
-| **Net cash flow provided by operating activities (CFO)** | | **$173.25** |
+| **Net cash flow provided by operating activities (CFO)** | | **\$173.25** |
 | **Cash Flows from Investing Activities:** | | |
 | Purchases of plant and equipment (CapEx) | $(175.50)$ | |
 | **Net cash flow used by investing activities (CFI)** | | **(175.50)** |
@@ -1273,8 +1273,8 @@ The formal indirect method presentation reorganizes these variances into corpora
 | Proceeds from issuing long-term debt | $51.75$ | |
 | Cash dividends paid to equity stockholders | $(45.00)$ | |
 | **Net cash flow used by financing activities (CFF)** | | **(2.25)** |
-| **Net increase (decrease) in cash during the year** | | **$(4.50)** |
-| **Cash Balance as of December 31, 2023 (Ending Cash)** | | **$90.00** |
+| **Net increase (decrease) in cash during the year** | | **\$(4.50)** |
+| **Cash Balance as of December 31, 2023 (Ending Cash)** | | **\$90.00** |
 
 > [!note] Analytical Footnote on Net Income Reconciliation
 > Note that Table 3.4 in the course lecture presents Operating Activities Net Income as $\$204.75\text{M}$, yielding Operating Cash Flow of $\$173.25\text{M}$. When compared with Table 3.1 ($248.85\text{M}$), this demonstrates how variations in tax accounting and non-operating items are reconciled within formal SEC filings. In both scenarios, the cash variance reconciles to the exact $-\$4.50\text{ million}$ cash delta.
@@ -1339,10 +1339,10 @@ flowchart TD
 - **Economic Event**: Mail and his family organize Overnight Auto Service, investing $\$80,000$ cash in exchange for $8,000$ shares of common stock at $\$10$ per share.
 - **Accounting Impact**: Cash (Asset) increases by $\$80,000$; Capital Stock (Equity) increases by $\$80,000$.
 
-| Assets ($) | Liabilities ($) | Owners' Equity ($) |
+| Assets (USD) | Liabilities (USD) | Owners' Equity (USD) |
 | :--- | :--- | :--- |
-| Cash: $80,000 | | Capital Stock: $80,000 |
-| **Total Assets: $80,000** | **Total Liabilities: $0** | **Total Equity: $80,000** |
+| Cash: \$10,000 | | Capital Stock: \$10,000 |
+| **Total Assets: \$10,000** | **Total Liabilities: \$1** | **Total Equity: \$10,000** |
 
 $$\text{Assets (\$80,000)} = \text{Liabilities (\$0)} + \text{Equity (\$80,000)}$$
 
@@ -1352,11 +1352,11 @@ $$\text{Assets (\$80,000)} = \text{Liabilities (\$0)} + \text{Equity (\$80,000)}
 - **Economic Event**: Overnight purchases commercial land from the municipality for $\$52,000$ cash.
 - **Accounting Impact**: Cash decreases by $\$52,000$ (to $\$28,000$); Land (Asset) increases by $\$52,000$. Total assets remain unchanged.
 
-| Assets ($) | Liabilities ($) | Owners' Equity ($) |
+| Assets (USD) | Liabilities (USD) | Owners' Equity (USD) |
 | :--- | :--- | :--- |
-| Cash: $28,000 | | Capital Stock: $80,000 |
-| Land: $52,000 | | |
-| **Total Assets: $80,000** | **Total Liabilities: $0** | **Total Equity: $80,000** |
+| Cash: \$18,000 | | Capital Stock: \$10,000 |
+| Land: \$12,000 | | |
+| **Total Assets: \$10,000** | **Total Liabilities: \$1** | **Total Equity: \$10,000** |
 
 ---
 
@@ -1364,12 +1364,12 @@ $$\text{Assets (\$80,000)} = \text{Liabilities (\$0)} + \text{Equity (\$80,000)}
 - **Economic Event**: Overnight acquires an existing garage building for $\$36,000$, paying $\$6,000$ cash down and issuing a 90-day promissory note payable for the remaining $\$30,000$.
 - **Accounting Impact**: Cash decreases by $\$6,000$ (to $\$22,000$); Building (Asset) increases by $\$36,000$; Notes Payable (Liability) increases by $\$30,000$.
 
-| Assets ($) | Liabilities ($) | Owners' Equity ($) |
+| Assets (USD) | Liabilities (USD) | Owners' Equity (USD) |
 | :--- | :--- | :--- |
-| Cash: $22,000 | Notes Payable: $30,000 | Capital Stock: $80,000 |
-| Building: $36,000 | | |
-| Land: $52,000 | | |
-| **Total Assets: $110,000** | **Total Liabilities: $30,000** | **Total Equity: $80,000** |
+| Cash: \$12,000 | Notes Payable: \$10,000 | Capital Stock: \$10,000 |
+| Building: \$16,000 | | |
+| Land: \$12,000 | | |
+| **Total Assets: \$110,000** | **Total Liabilities: \$10,000** | **Total Equity: \$10,000** |
 
 $$\text{Assets (\$110,000)} = \text{Liabilities (\$30,000)} + \text{Equity (\$80,000)}$$
 
@@ -1379,13 +1379,13 @@ $$\text{Assets (\$110,000)} = \text{Liabilities (\$30,000)} + \text{Equity (\$80
 - **Economic Event**: Overnight purchases automotive repair equipment and specialized diagnostic tools for $\$13,800$ on credit from Snappy Tools, due within 60 days.
 - **Accounting Impact**: Tools & Equipment (Asset) increases by $\$13,800$; Accounts Payable (Liability) increases by $\$13,800$.
 
-| Assets ($) | Liabilities ($) | Owners' Equity ($) |
+| Assets (USD) | Liabilities (USD) | Owners' Equity (USD) |
 | :--- | :--- | :--- |
-| Cash: $22,000 | Notes Payable: $30,000 | Capital Stock: $80,000 |
-| Tools & Equipment: $13,800 | Accounts Payable: $13,800 | |
-| Building: $36,000 | **Total Liabilities: $43,800** | |
-| Land: $52,000 | | |
-| **Total Assets: $123,800** | **Total Liabilities: $43,800** | **Total Equity: $80,000** |
+| Cash: \$12,000 | Notes Payable: \$10,000 | Capital Stock: \$10,000 |
+| Tools & Equipment: \$13,800 | Accounts Payable: \$13,800 | |
+| Building: \$16,000 | **Total Liabilities: \$13,800** | |
+| Land: \$12,000 | | |
+| **Total Assets: \$123,800** | **Total Liabilities: \$13,800** | **Total Equity: \$10,000** |
 
 ---
 
@@ -1393,14 +1393,14 @@ $$\text{Assets (\$110,000)} = \text{Liabilities (\$30,000)} + \text{Equity (\$80
 - **Economic Event**: Realizing it purchased excess tools, Overnight sells surplus tools to Ace Towing for $\$1,800$ (equal to cost). Ace agrees to pay within 45 days.
 - **Accounting Impact**: Tools & Equipment decreases by $\$1,800$ (to $\$12,000$); Accounts Receivable (Asset) increases by $\$1,800$. No gain or loss is realized.
 
-| Assets ($) | Liabilities ($) | Owners' Equity ($) |
+| Assets (USD) | Liabilities (USD) | Owners' Equity (USD) |
 | :--- | :--- | :--- |
-| Cash: $22,000 | Notes Payable: $30,000 | Capital Stock: $80,000 |
-| Accounts Receivable: $1,800 | Accounts Payable: $13,800 | |
-| Tools & Equipment: $12,000 | **Total Liabilities: $43,800** | |
-| Building: $36,000 | | |
-| Land: $52,000 | | |
-| **Total Assets: $123,800** | **Total Liabilities: $43,800** | **Total Equity: $80,000** |
+| Cash: \$12,000 | Notes Payable: \$10,000 | Capital Stock: \$10,000 |
+| Accounts Receivable: \$1,800 | Accounts Payable: \$13,800 | |
+| Tools & Equipment: \$12,000 | **Total Liabilities: \$13,800** | |
+| Building: \$16,000 | | |
+| Land: \$12,000 | | |
+| **Total Assets: \$123,800** | **Total Liabilities: \$13,800** | **Total Equity: \$10,000** |
 
 ---
 
@@ -1408,14 +1408,14 @@ $$\text{Assets (\$110,000)} = \text{Liabilities (\$30,000)} + \text{Equity (\$80
 - **Economic Event**: Ace Towing pays $\$600$ cash to Overnight as a partial settlement of its open receivable balance.
 - **Accounting Impact**: Cash increases by $\$600$ (to $\$22,600$); Accounts Receivable decreases by $\$600$ (to $\$1,200$).
 
-| Assets ($) | Liabilities ($) | Owners' Equity ($) |
+| Assets (USD) | Liabilities (USD) | Owners' Equity (USD) |
 | :--- | :--- | :--- |
-| Cash: $22,600 | Notes Payable: $30,000 | Capital Stock: $80,000 |
-| Accounts Receivable: $1,200 | Accounts Payable: $13,800 | |
-| Tools & Equipment: $12,000 | **Total Liabilities: $43,800** | |
-| Building: $36,000 | | |
-| Land: $52,000 | | |
-| **Total Assets: $123,800** | **Total Liabilities: $43,800** | **Total Equity: $80,000** |
+| Cash: \$12,600 | Notes Payable: \$10,000 | Capital Stock: \$10,000 |
+| Accounts Receivable: \$1,200 | Accounts Payable: \$13,800 | |
+| Tools & Equipment: \$12,000 | **Total Liabilities: \$13,800** | |
+| Building: \$16,000 | | |
+| Land: \$12,000 | | |
+| **Total Assets: \$123,800** | **Total Liabilities: \$13,800** | **Total Equity: \$10,000** |
 
 ---
 
@@ -1423,14 +1423,14 @@ $$\text{Assets (\$110,000)} = \text{Liabilities (\$30,000)} + \text{Equity (\$80
 - **Economic Event**: Overnight makes a partial cash payment of $\$6,800$ to Snappy Tools against its account payable.
 - **Accounting Impact**: Cash decreases by $\$6,800$ (to $\$15,800$); Accounts Payable decreases by $\$6,800$ (to $\$7,000$). Total liabilities drop to $\$37,000$.
 
-| Assets ($) | Liabilities ($) | Owners' Equity ($) |
+| Assets (USD) | Liabilities (USD) | Owners' Equity (USD) |
 | :--- | :--- | :--- |
-| Cash: $15,800 | Notes Payable: $30,000 | Capital Stock: $80,000 |
-| Accounts Receivable: $1,200 | Accounts Payable: $7,000 | |
-| Tools & Equipment: $12,000 | **Total Liabilities: $37,000** | |
-| Building: $36,000 | | |
-| Land: $52,000 | | |
-| **Total Assets: $117,000** | **Total Liabilities: $37,000** | **Total Equity: $80,000** |
+| Cash: \$15,800 | Notes Payable: \$10,000 | Capital Stock: \$10,000 |
+| Accounts Receivable: \$1,200 | Accounts Payable: \$1,000 | |
+| Tools & Equipment: \$12,000 | **Total Liabilities: \$17,000** | |
+| Building: \$16,000 | | |
+| Land: \$12,000 | | |
+| **Total Assets: \$117,000** | **Total Liabilities: \$17,000** | **Total Equity: \$10,000** |
 
 ---
 
@@ -1438,14 +1438,14 @@ $$\text{Assets (\$110,000)} = \text{Liabilities (\$30,000)} + \text{Equity (\$80
 - **Economic Event**: Overnight renders auto repair services during the final week of January, receiving $\$2,200$ cash from customers.
 - **Accounting Impact**: Cash increases by $\$2,200$ (to $\$18,000$); Retained Earnings (Equity) increases by $\$2,200$ from earned service revenues.
 
-| Assets ($) | Liabilities ($) | Owners' Equity ($) |
+| Assets (USD) | Liabilities (USD) | Owners' Equity (USD) |
 | :--- | :--- | :--- |
-| Cash: $18,000 | Notes Payable: $30,000 | Capital Stock: $80,000 |
-| Accounts Receivable: $1,200 | Accounts Payable: $7,000 | Retained Earnings: $2,200 |
-| Tools & Equipment: $12,000 | **Total Liabilities: $37,000** | **Total Equity: $82,200** |
-| Building: $36,000 | | |
-| Land: $52,000 | | |
-| **Total Assets: $119,200** | **Total Liabilities: $37,000** | **Total Equity: $82,200** |
+| Cash: \$18,000 | Notes Payable: \$10,000 | Capital Stock: \$10,000 |
+| Accounts Receivable: \$1,200 | Accounts Payable: \$1,000 | Retained Earnings: \$1,200 |
+| Tools & Equipment: \$12,000 | **Total Liabilities: \$17,000** | **Total Equity: \$12,200** |
+| Building: \$16,000 | | |
+| Land: \$12,000 | | |
+| **Total Assets: \$119,200** | **Total Liabilities: \$17,000** | **Total Equity: \$12,200** |
 
 ---
 
@@ -1453,14 +1453,14 @@ $$\text{Assets (\$110,000)} = \text{Liabilities (\$30,000)} + \text{Equity (\$80
 - **Economic Event**: Overnight pays operating expenses totaling $\$1,400$ in cash (employee wages $\$1,200$ and facility utility bill $\$200$).
 - **Accounting Impact**: Cash decreases by $\$1,400$ (to $\$16,600$); Retained Earnings decreases by $\$1,400$ (from $\$2,200$ to $\$800$).
 
-| Assets ($) | Liabilities ($) | Owners' Equity ($) |
+| Assets (USD) | Liabilities (USD) | Owners' Equity (USD) |
 | :--- | :--- | :--- |
-| Cash: $16,600 | Notes Payable: $30,000 | Capital Stock: $80,000 |
-| Accounts Receivable: $1,200 | Accounts Payable: $7,000 | Retained Earnings: $800 |
-| Tools & Equipment: $12,000 | **Total Liabilities: $37,000** | **Total Equity: $80,800** |
-| Building: $36,000 | | |
-| Land: $52,000 | | |
-| **Total Assets: $117,800** | **Total Liabilities: $37,000** | **Total Equity: $80,800** |
+| Cash: \$16,600 | Notes Payable: \$10,000 | Capital Stock: \$10,000 |
+| Accounts Receivable: \$1,200 | Accounts Payable: \$1,000 | Retained Earnings: \$100 |
+| Tools & Equipment: \$12,000 | **Total Liabilities: \$17,000** | **Total Equity: \$10,800** |
+| Building: \$16,000 | | |
+| Land: \$12,000 | | |
+| **Total Assets: \$117,800** | **Total Liabilities: \$17,000** | **Total Equity: \$10,800** |
 
 $$\mathbf{Total\ Assets\ (\$117,800) = Total\ Liabilities\ (\$37,000) + Total\ Equity\ (\$80,800)}$$
 
@@ -1553,15 +1553,15 @@ Financial statements do not operate in isolation; they are intricately interconn
 flowchart TD
     subgraph Articulation["Enterprise Financial Statement Articulation"]
         direction TB
-        BS_Open["Beginning Balance Sheet<br/>(Financial Position at Date $T_0$)"]
+        BS_Open["Beginning Balance Sheet<br/>(Financial Position at Date T0)"]
 
-        subgraph IntervalFlows["Operating & Cash Flows over Interval $(T_0 \to T_1)$"]
-            IS["Income Statement<br/>$\text{Revenues} - \text{Expenses} = \text{Net Income}$"]
-            SCF["Statement of Cash Flows<br/>$\text{CFO} + \text{CFI} + \text{CFF} = \Delta \text{Cash}$"]
-            SRE["Statement of Retained Earnings<br/>$\text{Beg RE} + \text{Net Income} - \text{Dividends} = \text{End RE}$"]
+        subgraph IntervalFlows["Operating & Cash Flows over Interval (T0 -> T1)"]
+            IS["Income Statement<br/>Revenues - Expenses = Net Income"]
+            SCF["Statement of Cash Flows<br/>CFO + CFI + CFF = Change in Cash"]
+            SRE["Statement of Retained Earnings<br/>Beg RE + Net Income - Dividends = End RE"]
         end
 
-        BS_Close["Ending Balance Sheet<br/>(Financial Position at Date $T_1$)"]
+        BS_Close["Ending Balance Sheet<br/>(Financial Position at Date T1)"]
 
         BS_Open --> IS & SCF & SRE
         IS -->|"Net Income"| SRE
@@ -1584,10 +1584,10 @@ Financial statements provide quantitative accounting metrics, but institutional 
 flowchart LR
     Ecosystem["Corporate Financial Reporting Ecosystem"]
 
-    Ecosystem --> Primary["Primary Audited Statements<br/>- Balance Sheet<br/>- Income Statement<br/>- Cash Flow Statement<br/>- Statement of Equity"]
-    Ecosystem --> Disclosures["Mandatory Disclosures & Notes<br/>- Summary of Significant Accounting Policies<br/>- Contingent Liabilities & Lawsuits<br/>- Segment & Geographic Disclosures"]
-    Ecosystem --> MDNA["Management Interpretation (MD&A)<br/>- Executive Liquidity Analysis<br/>- Capital Resource Plans<br/>- Forward-Looking Operational Commentary"]
-    Ecosystem --> External["Macroeconomic & Industry Intelligence<br/>- Industry Benchmarks & Competitor Margins<br/>- Central Bank Interest Rates & Inflation<br/>- Regulatory Shifts & Technological Disruptions"]
+    Ecosystem --> Primary["Primary Audited Statements<br/>• Balance Sheet<br/>• Income Statement<br/>• Cash Flow Statement<br/>• Statement of Equity"]
+    Ecosystem --> Disclosures["Mandatory Disclosures & Notes<br/>• Summary of Significant Accounting Policies<br/>• Contingent Liabilities & Lawsuits<br/>• Segment & Geographic Disclosures"]
+    Ecosystem --> MDNA["Management Interpretation (MD&A)<br/>• Executive Liquidity Analysis<br/>• Capital Resource Plans<br/>• Forward-Looking Operational Commentary"]
+    Ecosystem --> External["Macroeconomic & Industry Intelligence<br/>• Industry Benchmarks & Competitor Margins<br/>• Central Bank Interest Rates & Inflation<br/>• Regulatory Shifts & Technological Disruptions"]
 ```
 
 - **Footnote Disclosures**: Provide critical granular detail regarding revenue recognition methods, inventory valuation methods (FIFO vs. LIFO), contractual lease liabilities, and debt covenants.

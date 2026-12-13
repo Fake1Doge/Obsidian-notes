@@ -18,6 +18,13 @@ aliases:
 
 # Topic 1: Software Architecture
 
+> [!abstract] Learning Outcomes (Topic 1)
+> By the end of this topic, students should be able to:
+> 1. Understand software architecture, its characteristics, and key terminology.
+> 2. Explain why software architecture is critically important.
+> 3. Describe software architecture across different system contexts.
+> 4. Explain different architectural views and architectural styles.
+
 ## 1.1 The Discipline and Foundations of Software Architecture
 
 The study of **software architecture** is the study of how complex software systems are conceived, structured, partitioned, and assembled.
@@ -55,8 +62,8 @@ In the building domain, an architect does not begin by laying bricks; they first
 ### 1.1.2 Formal Definition of Software Architecture
 Software architecture forms the foundational element of software design.
 
-> [!info] Definition: Software Architecture
-> The **software architecture** of a computing system is the set of structures needed to reason about the system, comprising software elements, relations among them, and properties of both.
+> [!info] Definition: Software Architecture (Bass, Clements, Kazman, 2024)
+> The **software architecture** of a computing system is the set of software structures needed to reason about the system, which comprise software elements, relations among them, and properties of both.
 > 
 > It involves understanding and organizing a system, all of its components, their interactions, the operational environment, and the fundamental design principles that govern its evolution.
 
@@ -96,10 +103,10 @@ According to Lecture 1 (Slide 12), software architecture fulfills four primary f
 A common source of confusion in software design is the distinction between a **structure** and a **view**:
 
 > [!info] Structure vs. View
-> - **Structure:** The actual set of physical or logical elements as they exist in software or hardware in reality.
+> - **Structure:** A structure is simply a set of elements held together by a relation — the actual physical or logical elements as they exist in software or hardware in reality.
 > - **View:** A documented representation of a coherent set of architectural elements and relations, authored by and presented to system stakeholders.
 > 
-> *Core Principle: "Architects design structures. They document views of those structures."*
+> *Core Principle: "Architects design structures. They document views of those structures."* Documenting an architecture is a matter of documenting the relevant views and then adding **cross-view documentation** that applies to more than one view.
 
 ```mermaid
 flowchart TD
@@ -119,12 +126,18 @@ flowchart TD
 ```
 
 ### 1.3.1 The Human Body Analogy
-Consider the human body as an anatomical architecture:
-- An **X-ray view** reveals the skeletal structure of bones and joints.
+Consider the human body as an anatomical architecture (Lecture 1, Slide 13):
+- A **skeletal view** reveals the structural framework of bones and joints.
 - A **vascular view** visualizes the circulatory network of arteries, veins, and blood flow.
-- A **neurological view** maps the brain, spinal cord, and neural pathways.
+- An **X-ray view** exposes internal density structures non-invasively for diagnostic inspection.
 
-Each view looks completely different, serves a distinct diagnostic purpose, and suppresses irrelevant organs, yet all describe the **same unified biological entity**. To communicate meaningfully about software architecture, engineers must always make clear which specific structure and view they are discussing.
+Each view looks completely different, serves a distinct diagnostic purpose, and suppresses irrelevant organs, yet all describe the **same unified biological entity**. Similarly, Lecture 2 (Slide 14) illustrates how a single house requires four distinct engineering blueprints:
+1. **Sections View:** Structural framing, roof rafters, and cross-sectional elevation.
+2. **Floor Plan:** Room dimensions, doors, and spatial layout.
+3. **Plumbing View:** Natural gas lines, water supply plumbing, and drain-waste-vent (DWV) systems.
+4. **Electrical View:** Light switches, smoke detectors, 110V receptacles, telephone jacks, and cable TV outlets.
+
+To communicate meaningfully about software architecture, engineers must always make clear which specific structure and view they are discussing.
 
 ### 1.3.2 One System, Multiple Structures: Decomposition View vs. Client-Server View
 Slide 23 of Lecture 1 demonstrates that a single software system inevitably possesses multiple distinct, orthogonal structures simultaneously. Consider a standard networked client-server application:
@@ -170,6 +183,51 @@ flowchart TD
 | **Primary Audience** | Programmers, build release engineers, configuration managers. | Network architects, performance engineers, capacity planners. |
 | **Architectural Insight** | Informs how source code is organized, compiled, and modularized. | Analyzes network throughput, server bottleneck saturation, and concurrency. |
 
+### 1.3.3 Architecture Representations of the World Wide Web (WWW)
+Lectures 1 (Slides 24–27) demonstrates how the **World Wide Web** itself can be represented through three completely different architectural views depending on the stakeholder's focus:
+
+1. **Information / Hypertext View ("This is the web"):** A collection of interrelated hypertext documents ($A$–$G$) navigated via a web browser (e.g., Chrome) governed by **HTTP**, **URI**, **MIME**, and **HTML** standards.
+2. **Network Topology View ("So is this"):** A collection of physical computers interconnected across the **Internet**, partitioned into client **User Agents** (`user agent 1–3`) and **Origin Servers** (`origin server 1–3`).
+3. **Runtime HTTP Interaction View ("and this"):** Traces live request-response exchanges (`GET A` $\to$ `Representation of A` with hyperlink `<a href=D>`, followed by `GET D` $\to$ `Representation of D`) across specific host machines (`machine.uci.edu`, `machine.usc.edu`, `machine.ucl.ac.uk`).
+
+```mermaid
+flowchart TD
+    subgraph WWW_Views["Three Architectural Representations of the World Wide Web"]
+        direction TB
+        subgraph View1["1. Hypertext Document Graph (HTTP, URI, MIME, HTML)"]
+            direction LR
+            DocA["Doc A"] --> DocB["Doc B"]
+            DocA --> DocC["Doc C"]
+            DocA --> DocD["Doc D"]
+            DocE["Doc E"] --> DocB
+            DocF["Doc F"] --> DocC
+            DocF --> DocG["Doc G"]
+        end
+
+        subgraph View2["2. Interconnected Computers View"]
+            direction LR
+            UA1["User Agent 1"] <--> Net["Internet"]
+            UA2["User Agent 2"] <--> Net
+            UA3["User Agent 3"] <--> Net
+            Net <--> OS1["Origin Server 1"]
+            Net <--> OS2["Origin Server 2"]
+            Net <--> OS3["Origin Server 3"]
+        end
+
+        subgraph View3["3. Runtime HTTP Trace Across Origin Servers"]
+            direction LR
+            C_UA1["User Agent 1"] -->|"1: GET A"| S_UCI["Origin Server 1 (machine.uci.edu)<br/>Docs: A (href=D), B, C"]
+            S_UCI -->|"2: Representation of A"| C_UA1
+            C_UA1 -->|"3: GET D"| S_USC["Origin Server 2 (machine.usc.edu)<br/>Docs: D (image), E"]
+            S_USC -->|"4: Representation of D"| C_UA1
+            C_UA3["User Agent 3"] -->|"5: GET D"| S_USC
+            S_USC -->|"6: Representation of D"| C_UA3
+            C_UA2["User Agent 2 (Idle)"]
+            S_UCL["Origin Server 3 (machine.ucl.ac.uk)<br/>Docs: F, G"]
+        end
+    end
+```
+
 ---
 
 ## 1.4 The Three Primary Categories of Architectural Structures
@@ -191,35 +249,130 @@ flowchart LR
 - **Core Questions Answered:**
   - *What is the primary functional responsibility assigned to each module?*
   - *What other software elements is a module allowed to use?*
-  - *What modules are related by generalization/inheritance (`is-a`) or composition (`part-of`)?*
-- **Key Relationships:** `is-part-of`, `depends-on`, `is-a` (inheritance), `allowed-to-use`.
+  - *What other software does it actually use and depend on?*
+  - *What modules are related to other modules by generalization/inheritance (`is-a`) or composition (`is-part-of`)?*
+  - Enables architects to answer questions about the **impact on the system when the responsibilities assigned to each module change**.
+- **Key Relationships:** `is-part-of` (part/whole), `depends-on` (dependency), `is-a` (generalization/specialization), and **Layered** (aggregation of modules into layers).
 - **Primary Quality Attribute:** **Modifiability**. Module structures allow engineers to isolate changes, preventing ripple effects across the codebase.
-- **UML Notations:** UML Package Diagrams, Class Diagrams.
+- **UML Notations:** UML Package Diagrams, Class Diagrams (e.g., `CommonDialog` abstract class in italics, `UIElement` implementing `IAnimatable` via a lollipop interface, and `System.IO.Log` packages).
+
+#### Module View Example: Climate Control System in Vehicles (Slide 18)
+```mermaid
+classDiagram
+    class ReferenceModel {
+        -setRequiredTemperature
+    }
+    class Display {
+        +display()
+    }
+    class TemperatureSensor {
+        -senseData
+    }
+    class Controller {
+        +start()
+        +stop()
+    }
+    class Actuator {
+        +on()
+        +off()
+    }
+    class Cooler
+    class Heater
+    class Fan {
+        -speed
+    }
+
+    Controller --> ReferenceModel : checks
+    Controller --> Display : updates
+    TemperatureSensor --> Controller : calls
+    Controller --> Actuator : calls
+    Actuator <|-- Cooler
+    Actuator <|-- Heater
+    Actuator <|-- Fan
+```
 
 ### 1.4.2 2. Component-and-Connector (C&C) Structures (Runtime Dynamics)
-- **Nature:** Dynamic runtime execution elements that possess active runtime behavior and pathways of interaction.
+- **Nature:** Dynamic runtime execution elements that possess active runtime behavior (components) and pathways of interaction (connectors).
 - **Constituents:**
-  - **Components:** Encapsulated, replaceable computational entities that execute at runtime (e.g., active server processes, database connection pools, clients, filters, GUI managers). Components expose **ports** representing interfaces.
-  - **Connectors:** Pathways of interaction mediating communication between components (e.g., Remote Procedure Calls [RPC], message queues, TCP/IP sockets, Unix pipes, shared memory buffers). Connectors bind to component ports via **roles**.
-- **Core Questions Answered:**
+  - **Components:** Encapsulated, replaceable computational entities that execute at runtime (e.g., active server processes, database connection pools, clients, filters, GUI managers). Components expose **ports** with associated connector roles and interfaces.
+  - **Connectors:** Pathways of interaction mediating communication between components (e.g., Remote Procedure Calls [RPC], message queues, TCP/IP sockets, Unix pipes, shared memory buffers).
+- **Relations (in UML Notation):**
+  - Components have **ports** with associated connector **roles** and **interfaces**.
+  - Relations are represented as a **graph of components and connector attachments** (e.g., client-server `invoke-services` role).
+  - **Interface Delegation:** Component ports may be associated with one or more **"internal" ports** inside a composite component (e.g., `Web Store` delegating `ICustomers` between `:Authentication`, `:Orders`, and `:Customers`).
+- **Core Questions Answered (Slide 19):**
   - *What are the major executing components and how do they interact at runtime?*
-  - *What are the shared data stores and communication bottlenecks?*
-  - *Which parts of the system execute in parallel across concurrent threads?*
+  - *What are the major shared data stores?*
+  - *Which parts of the system are replicated?*
+  - *How does data progress through the system?*
+  - *What protocols of communication are used?*
+  - *Can the system's structure change as it executes and, if so, how?*
 - **Primary Quality Attributes:** **Performance**, **Security**, **Availability**, and **Concurrency**.
 - **UML Notations:** UML Component Diagrams, Composite Structure Diagrams, Communication Diagrams.
 
+#### C&C UML Notation & Order System Example (Slide 20)
+```mermaid
+flowchart LR
+    subgraph UML_CC_Key["Component and Connector UML Notation"]
+        direction LR
+        Prov(("Provided Interface")) ---|"Port"| Comp["«component»<br/>Component"]
+        Comp ---|"Port"| Req["Required Interface (Socket)"]
+    end
+
+    subgraph OrderExample["Order / Customer / Inventory C&C Example"]
+        direction TB
+        OS["«component»<br/>Order System"]
+        CR["«component»<br/>Customer Repository"]
+        IS["«component»<br/>Inventory System"]
+        OS -->|"Required: CustomerLookup"| CR
+        OS -->|"Required: ProductAccessor"| IS
+    end
+```
+
 ### 1.4.3 3. Allocation Structures (Software-to-Environment Mappings)
-- **Nature:** Maps software elements (from Module and C&C structures) to the external non-software environment (hardware, file directories, organizational teams).
+- **Nature:** Maps software elements (from Module and C&C structures) to the external non-software environment (hardware, file systems, organizational teams).
+- **Core Questions Answered (Slide 21):**
+  - *What processor does each software element execute on?*
+  - *In which directories or files is each element stored during development, testing, and system building?*
+  - *What is the assignment of each software element to development teams?*
 - **Three Core Allocation Substructures:**
 
 ```mermaid
 flowchart TD
     subgraph AllocationSubstructures["The Three Core Allocation Structures"]
         direction TB
-        Dep["Deployment Structure<br/>Maps runtime software components to hardware processing nodes,<br/>network subnets, virtual machines, and cloud instances."]
-        Impl["Implementation Structure<br/>Maps source code modules to directory trees, repositories,<br/>version control branches, and build configuration files."]
-        Work["Work Assignment Structure<br/>Assigns responsibility for designing, implementing, and testing<br/>specific modules to engineering teams, squads, or external contractors."]
+        Dep["Deployment Structure<br/>Shows how software is assigned to hardware processing<br/>and communication elements."]
+        Impl["Implementation Structure<br/>Shows how software elements (modules) are mapped to the file<br/>structures in the system's development, integration, test, or<br/>configuration control environments."]
+        Work["Work Assignment Structure<br/>Assigns responsibility for implementing and integrating<br/>the modules to the teams who will carry out the tasks."]
     end
+```
+
+#### Allocation View Example: Book Club Web Application (Slide 22)
+```mermaid
+flowchart LR
+    subgraph SunX4150["«device» Sun Fire X4150 Server"]
+        subgraph Tomcat7["«JSP server» Tomcat 7"]
+            subgraph Catalina["«executionEnvironment» Catalina Servlet Container"]
+                WAR["«artifact» book_club_app.war"]
+                JAR1["«artifact» user_services.jar"]
+                LIB["web-tools-lib.jar"]
+                WEBXML["«deployment spec» web.xml"]
+                COMP["«component» OnlineOrders"]
+                WAR -.->|"«manifest»"| COMP
+                WEBXML --- COMP
+            end
+        end
+    end
+
+    subgraph SunSPARC["«device» Sun SPARC Server"]
+        subgraph Oracle["«database system» Oracle 10g"]
+            U_Schema["«schema» Users"]
+            O_Schema["«schema» Orders"]
+            I_Schema["«schema» Inventory"]
+        end
+    end
+
+    SunX4150 <==>|"«protocol» TCP/IP (Communication Path)"| SunSPARC
 ```
 
 ---
@@ -235,162 +388,174 @@ Slide 28 of Lecture 1 formalizes the architectural design lifecycle. The softwar
 flowchart LR
     subgraph Drivers["Architectural Drivers"]
         direction TB
-        D1["Purpose & Business Context"]
-        D2["Functional Requirements"]
-        D3["Quality Attributes (NFRs)"]
-        D4["Technical & Resource Constraints"]
-        D5["Stakeholder Concerns"]
+        D1["Design Purpose"]
+        D2["Primary Functionality"]
+        D3["Quality Attributes"]
+        D4["Constraints"]
+        D5["Architectural Concerns"]
     end
 
-    subgraph Architect["Software Architect"]
-        SA["<b>Design Synthesis Engine</b><br/>Applies Design Concepts & Trade-off Analysis"]
+    subgraph Architect["The Architect"]
+        SA["<b>Candidate Design Decisions</b><br/>Evaluates trade-offs & selects architectural structures"]
     end
 
     subgraph Concepts["Design Concepts"]
         direction TB
         C1["Reference Architectures"]
-        C2["Architectural Tactics"]
-        C3["Architectural Patterns & Styles"]
-        C4["COTS & Commercial Frameworks"]
+        C2["Externally Developed Components"]
+        C3["Tactics"]
+        C4["Patterns"]
     end
 
-    subgraph Structures["Architectural Structures"]
+    subgraph Structures["Structures"]
         direction TB
-        S1["Module Structures<br/>(Static Code Packages)"]
-        S2["C&C Structures<br/>(Runtime Dynamic Topologies)"]
-        S3["Allocation Structures<br/>(Physical Hosting & Deployments)"]
+        S1["<b>Module:</b> Uses, Decomposition, Layered, Class/Generalization"]
+        S2["<b>Component-and-Connector:</b> Client-Server, Concurrency, Process, Shared Data"]
+        S3["<b>Allocation:</b> Work Assignment, Deployment, Implementation"]
     end
 
-    Drivers --> SA
-    Concepts --> SA
-    SA --> Structures
+    Drivers -.->|"«gathers»"| SA
+    Concepts -.->|"«selects and instanciates»"| SA
+    SA -.->|"«produces»"| Structures
 ```
 
 ### 1.5.2 Enterprise Case Study: The CS-One-Stop Portal System
-Slides 29–31 of Lecture 1 present the architectural blueprint of the **CS-One-Stop Portal** (an enterprise university portal for computer science students and faculty) represented across the three primary architectural views:
+Slides 29–31 of Lecture 1 present the architectural blueprint of the **CS-One-Stop Portal** represented across the three primary architectural views:
 
-#### 1.5.2.1 CS-One-Stop Module View (Package Hierarchy)
-The static code structure organizes system capabilities into two distinct vertical layers:
+#### 1.5.2.1 CS-One-Stop Module View (Example 1 — Package Hierarchy)
+The static code structure organizes system capabilities across `User`, `Presentation Layer`, and `Business Login Layer` (slide label):
 
 ```mermaid
 flowchart TD
-    subgraph CS_Portal_Modules["CS-One-Stop Portal: Module Decomposition View"]
+    subgraph CS_Portal_Modules["CS-One-Stop Portal: Module View (Slide 29)"]
         direction TB
-        
-        subgraph PresLayer["Presentation Layer (UI Modules)"]
-            direction LR
-            M_Login["Login Module"]
-            M_SignUp["Sign Up Module"]
+        ActorUser["«package» User"]
+
+        subgraph PresLayer["Presentation Layer"]
+            direction TB
+            M_Login["Login"]
+            M_SignUp["Sign Up"]
             M_StuView["Student View"]
             M_LecView["Lecturer View"]
             M_AdminView["Admin View"]
-            M_Dash["Dashboard Module"]
+            M_Dash["Dashboard"]
+            M_SignUp -.-> M_Login
+            M_SignUp -.->|"«need»"| M_Dash
+            M_StuView -.->|"«merge»"| M_Dash
+            M_LecView -.->|"«merge»"| M_Dash
+            M_AdminView -.->|"«merge»"| M_Dash
         end
 
-        subgraph BizLayer["Business Logic Layer (Services)"]
+        subgraph BizLayer["Business Login Layer"]
             direction TB
-            M_UserMgmt["User Management Module<br/>(Authentication & Role Authorization)"]
-            
-            subgraph SubServices["Specialized Functional Modules"]
-                direction LR
-                M_Event["Event & Scheduling"]
-                M_Announce["Announcement"]
-                M_Files["File Sharing & Resources"]
-                M_Email["Email Service"]
-                M_Collab["Collaboration & Discussion"]
+            subgraph ModEvent["Event & Scheduling"]
+                direction TB
+                E1["Event Creation & Management"]
+                E2["RSVP Creation"]
+                E3["Calendar Integration"]
             end
+            subgraph ModUser["User management module"]
+                direction TB
+                U1["User Registration"]
+                U2["User Authentication"]
+                U3["Role Assignment"]
+            end
+            subgraph ModFiles["File Sharing & Resources"]
+                direction TB
+                F1["File Download Access"]
+                F2["File Version Control"]
+                F3["File Upload & Management"]
+            end
+            subgraph ModAnnounce["Announcement"]
+                A1["Create & Edit Announcement"]
+            end
+            subgraph ModEmail["Email"]
+                Em1["Email notification"]
+                Em2["Chatbot Assistant"]
+            end
+            subgraph ModCollab["Collaboration & Discussion"]
+                Co1["Discussion Forum"]
+                Co2["Group Chat"]
+            end
+
+            ModUser -.->|"«import»"| ModEvent
+            ModUser -.->|"«import»"| ModFiles
+            ModUser -.->|"«import»"| ModEmail
+            ModUser -.->|"«import»"| ModCollab
+            ModEvent -.->|"«import»"| ModAnnounce
         end
 
-        PresLayer ==>|«use»| M_UserMgmt
-        M_UserMgmt -->|«import»| M_Event
-        M_UserMgmt -->|«import»| M_Announce
-        M_UserMgmt -->|«import»| M_Files
-        M_UserMgmt -->|«import»| M_Email
-        M_UserMgmt -->|«import»| M_Collab
+        ActorUser -.->|"«access»"| PresLayer
+        PresLayer -.->|"«access»"| BizLayer
     end
 ```
 
-#### 1.5.2.2 CS-One-Stop C&C View (5-Tier Runtime Network Architecture)
-The runtime view visualizes concurrent processes, network communication boundaries, and cloud middle-tier integrations:
-
-```mermaid
-flowchart TD
-    subgraph CSTierArch["CS-One-Stop Portal: 5-Tier Component-and-Connector View"]
-        direction TB
-        
-        subgraph Tier1["1. Client Tier"]
-            direction LR
-            B_Desktop["Desktop Web Browser"]
-            B_Mobile["Mobile Browser"]
-        end
-
-        subgraph TierNet["2. Network Boundary"]
-            InternetCloud["Public Internet<br/>(HTTPS / WSS / TLS 1.3)"]
-        end
-
-        subgraph Tier2["3. Server Tier"]
-            WebServer["Next.js Web Server Node<br/>(SSR, Reverse Proxy, Route Handlers)"]
-        end
-
-        subgraph Tier3["4. Middle Tier (Cloud Microservices & APIs)"]
-            direction LR
-            Clerk["Clerk Auth Service<br/>(OAuth, JWT, Session Tokens)"]
-            NeonSvc["Neon Serverless Middleware<br/>(Connection Pooling, Query Engine)"]
-            OpenAI["OpenAI API Service<br/>(AI Academic Advisory Agent)"]
-        end
-
-        subgraph Tier4["5. Data Tier"]
-            DB[("CS-One-Stop Database<br/>PostgreSQL Serverless Cluster")]
-        end
-
-        Tier1 <==> InternetCloud
-        InternetCloud <==> WebServer
-        WebServer <==>|Secure RPC / REST| Clerk
-        WebServer <==>|REST API| OpenAI
-        WebServer <==>|Postgres Wire Protocol| NeonSvc
-        NeonSvc <==>|TLS Connection Pool| DB
-    end
-```
-
-#### 1.5.2.3 CS-One-Stop Allocation View (Cloud Deployment Architecture)
-The allocation view maps software execution units to physical hardware and serverless cloud infrastructure:
+#### 1.5.2.2 CS-One-Stop C&C View (Example 2 — 5-Tier Runtime Network Architecture)
+The runtime view visualizes concurrent client browsers, internet boundary, web server, middle-tier cloud APIs, and the persistent data tier:
 
 ```mermaid
 flowchart LR
-    subgraph AllocationCS["CS-One-Stop Portal: Physical Deployment Architecture"]
-        direction LR
-        
-        subgraph DevNode["User Hardware Node"]
-            UserDevice["User's Computing Device<br/>(Windows / macOS / iOS / Android)"]
-            BrowserProc["«process»<br/>Modern Web Browser"]
-            UserDevice --- BrowserProc
-        end
-
-        subgraph NetlifyCloud["Netlify Edge Cloud Infrastructure"]
-            NetlifyNode["«execution environment»<br/>Netlify Global Edge Network"]
-            NextApp["«artifact»<br/>CS-One-Stop Next.js Application"]
-            ServerlessFunc["«execution environment»<br/>Serverless Route Handlers"]
-            NetlifyNode --- NextApp
-            NetlifyNode --- ServerlessFunc
-        end
-
-        subgraph AuthCloud["Clerk Cloud Infrastructure"]
-            ClerkNode["«device»<br/>Clerk Authentication Server"]
-            ClerkSvc["«component»<br/>Clerk Auth Provider Engine"]
-            ClerkNode --- ClerkSvc
-        end
-
-        subgraph NeonCloud["Neon Cloud Datacenter"]
-            NeonNode["«device»<br/>Neon Cloud PostgreSQL Instance"]
-            DBEngine["«database system»<br/>PostgreSQL 16 Engine"]
-            NeonNode --- DBEngine
-        end
-
-        BrowserProc ==>|HTTPS / Port 443| NetlifyNode
-        BrowserProc -.->|Client-Side SDK Auth| ClerkNode
-        ServerlessFunc ==>|Server-Side Verification| ClerkNode
-        ServerlessFunc ==>|Encrypted TCP / Port 5432| NeonNode
+    subgraph ClientTier["Client Tier"]
+        direction TB
+        C_Desk["Desktop Client (Browser)"]
+        C_Lap["Laptop Client (Browser)"]
+        C_Mob["Mobile Client (Browser)"]
     end
+
+    subgraph InternetTier["Internet"]
+        Net["Internet Cloud"]
+    end
+
+    subgraph ServerTier["Server Tier"]
+        WebSrv["Web Server"]
+    end
+
+    subgraph MiddleTier["Middle Tier"]
+        direction TB
+        Clerk["Clerk Auth"]
+        Neon["Neon Services"]
+        OpenAI["OpenAI API"]
+    end
+
+    subgraph DataTier["Data Tier"]
+        DB[("CS One Stop Portal Database")]
+    end
+
+    ClientTier <--> InternetTier
+    InternetTier --> WebSrv
+    WebSrv <--> Clerk
+    WebSrv <--> Neon
+    WebSrv <--> OpenAI
+    Neon --> DB
+```
+
+#### 1.5.2.3 CS-One-Stop Allocation View (Example 3 — Deployment Architecture)
+The allocation view maps software components to physical/cloud deployment nodes:
+
+```mermaid
+flowchart LR
+    subgraph UserDevice["User's Device"]
+        UD_Web["«component» Web Application"]
+    end
+
+    subgraph NetlifyApp["Netlify App"]
+        NA_Web["«component» Web Application"]
+        NA_DB["«component» API database connection"]
+        NA_Auth["«component» API user Auth connection"]
+        NA_Web --- NA_DB --- NA_Auth
+    end
+
+    subgraph ClerkNode["Clerk Auth Services"]
+        C_Auth["«component» Google Account Authentication"]
+    end
+
+    subgraph NeonNode["Neon Services"]
+        N_PG["«component» PostgreSQL Data Report"]
+    end
+
+    UserDevice -.->|"«http over internet»"| NetlifyApp
+    NA_Auth -.->|"«authentication connection»"| ClerkNode
+    NA_DB -.->|"«database connection»"| NeonNode
 ```
 
 
@@ -406,6 +571,7 @@ flowchart TD
         R4["Downstream Constraints<br/>Defines inviolable boundaries and patterns that guide implementation teams."]
         R5["Cost & Schedule Forecasting<br/>Provides project managers with work breakdown structures for reliable estimation."]
         R6["Component Assembly Focus<br/>Focuses engineering on assembling robust components rather than ad-hoc coding."]
+        R7["Transferable & Reusable Model<br/>Forms the reusable heart of a software product line across related systems."]
     end
 ```
 
@@ -416,7 +582,7 @@ flowchart TD
 A software system may execute its core functions correctly, but if it is painfully slow, easily hacked, or impossible to modify, it is a catastrophic engineering failure.
 
 > [!important] Architecture Determines Quality Attributes
-> **Architecture is largely about the achievement of quality attributes.** While individual algorithms determine localized correctness, the overall system architecture substantially determines non-functional qualities such as throughput, latency, fault tolerance, security, and maintainability.
+> **Architecture is largely about the achievement of quality attributes.** While individual algorithms determine localized correctness, the overall system architecture substantially determines non-functional qualities such as throughput, latency, fault tolerance, security, and maintainability. Consequently, the architect must document enough information so that the architecture can be **analysed** to verify whether a system derived from it will possess the necessary quality attributes (Lecture 2, Slide 5).
 
 ```mermaid
 flowchart TD
@@ -447,19 +613,55 @@ Architecture documentation serves three vital organizational functions:
 ```mermaid
 flowchart LR
     Doc["Architecture Documentation"] --> U1["1. Means of Education<br/>• Onboards new engineers and architects<br/>• Explains solution to customers & funding sponsors"]
-    Doc --> U2["2. Stakeholder Communication<br/>• Facilitates consensus across diverse roles<br/>• Benchmarks progress and remaining work"]
+    Doc --> U2["2. Stakeholder Communication<br/>• Facilitates consensus across diverse roles<br/>• Provides a framework for systematic attack on designing the architecture<br/>• Benchmarks progress and remaining work"]
     Doc --> U3["3. Basis for Construction & Analysis<br/>• Blueprints tell developers what to implement<br/>• Supplies metrics to evaluate quality attributes"]
 ```
 
 1. **Means of Education:** Introduces new team members, external security auditors, incoming architects, and client sponsors to the system topology, accelerating onboarding and regulatory approvals.
-2. **Primary Vehicle for Stakeholder Communication:** Serves as the central negotiation artifact, reconciling conflicting priorities (e.g., product management desiring immediate features vs. security teams demanding strict authentication).
+2. **Primary Vehicle for Stakeholder Communication:** Serves as the central negotiation artifact, reconciling conflicting priorities (e.g., product management desiring immediate features vs. security teams demanding strict authentication) and providing a **framework for systematic attack** on designing the architecture.
 3. **Basis for System Construction and Analysis:** Dictates contracts, interfaces, and constraints to construction teams, while providing evaluators with the architectural data needed to assess performance and security models.
+
+#### Project Manager & Project Stakeholders (Lecture 2, Slide 10)
+```mermaid
+flowchart TD
+    subgraph External["External Stakeholders"]
+        OC["Oversight Committee"]
+        Client["Client"]
+        Users1["User (External)"]
+        Users2["User (External)"]
+        OC --- Client
+    end
+
+    PM["Project Manager"]
+
+    subgraph Internal["Internal Stakeholders"]
+        Sub["Subcontractor"]
+        TL1["Team Leader 1"]
+        TL2["Team Leader 2"]
+        Mem["Team Members"]
+        TL1 --- Mem
+        TL2 --- Mem
+    end
+
+    Client <--> PM
+    Users1 <--> PM
+    Users2 <--> PM
+    PM <--> Sub
+    PM <--> TL1
+    PM <--> TL2
+    Users1 <--> TL1
+    Users2 <--> TL2
+```
 
 ---
 
 ## 1.9 Philippe Kruchten's "4+1" Architectural View Model
 
-Published in 1995 by **Philippe Kruchten** (Rational Software / IEEE Software), the **"4+1" View Model** addresses the fundamental reality that **no single visual diagram can satisfy all stakeholders simultaneously**.
+Published in 1995 by **Philippe Kruchten** (Rational Software / IEEE Software), the **"4+1" View Model** addresses the fundamental reality that **no single visual diagram can satisfy all stakeholders simultaneously**. Lecture 2 (Slide 16) frames architecture documentation around two foundational questions:
+1. *What views are useful when designing and documenting a system's architecture?*
+2. *What notations should be used for describing architectural models?* (depending on the level of complexity of a diagram).
+
+Its overarching purpose is **to ensure that architects have considered and documented all the important aspects of software-intensive systems** (Slide 17).
 
 > [!note] Theoretical Extension: Hofmeister, Nord & Soni (2000)
 > Slide 15 of Lecture 2 notes that alongside Kruchten's 4+1 Model, software architecture literature includes the four-view model proposed by **Hofmeister, Nord, and Soni (2000)**:
@@ -475,18 +677,22 @@ flowchart TD
         
         subgraph TopViews["Static & Conceptual Views"]
             direction LR
-            LV["Logical View<br/>(Domain Vocabulary, Classes, Objects)<br/>Audience: Designers, Domain Experts"]
-            DV["Development View<br/>(Packages, Modules, Subsystems)<br/>Audience: Programmers, Build Engineers"]
+            LV["Logical View<br/>Stakeholder: End-user<br/>Concern: Functionality<br/>(Classes, Objects, State, Sequence, Communication)"]
+            DV["Development View<br/>Stakeholder: Programmers<br/>Concern: Software Management<br/>(Packages, Modules, Subsystems)"]
+            LV --> DV
         end
         
-        UC["+1: Use Case / Scenario View<br/>(User Requirements, Scenarios, Stories)<br/>Binds and Validates All 4 Views"]
+        UC["+1: Use Case / Scenario View<br/>(Scenarios & Use Cases)<br/>Binds and Validates All 4 Views"]
         
         subgraph BottomViews["Runtime & Physical Views"]
             direction LR
-            PV["Process View<br/>(Concurrency, Threads, Tasks, Sync)<br/>Audience: Systems Integrators, Performance"]
-            PhV["Physical View<br/>(Hardware Nodes, Networks, Deployment)<br/>Audience: DevOps, Systems Engineers"]
+            PV["Process View<br/>Stakeholder: Integrators<br/>Concerns: Performance, Scalability<br/>(Concurrency, Threads, Tasks, Sync)"]
+            PhV["Physical View<br/>Stakeholder: System Engineers<br/>Concerns: Topology, Communications<br/>(Hardware Nodes, Networks, Deployment)"]
+            PV --> PhV
         end
         
+        LV --> PV
+        DV --> PhV
         LV --- UC
         DV --- UC
         UC --- PV
@@ -500,18 +706,19 @@ flowchart TD
 - **Focus:** Captures the vocabulary, entities, and conceptual services of the problem domain.
 - **Constituents:** Classes, objects, interfaces, operations, and relationships (`generalization`, `association`, `dependency`).
 - **Primary Audience:** System architects, designers, business analysts, and domain experts.
-- **Concrete Slide Example (Slide 19 of Lecture 2):** A **UML Sequence Diagram** tracing dynamic message exchange between actors and system objects:
+- **Concrete Slide Example (Slide 19 of Lecture 2):** A **UML Sequence Diagram** tracing dynamic message exchange between an actor (`Clerk`) and the automated system (`:System`):
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Clerk as «actor»<br/>Clerk
-    participant Sys as «system»<br/>:System
+    actor Clerk as Clerk
+    participant Sys as :System
     
     Note over Clerk,Sys: Inquiry Interaction Workflow
-    Clerk ->> Sys: inquire(itemCode, branchId)
+    Clerk ->> Sys: inquireOnItem (catalogID, prodID, size)
     activate Sys
-    Sys -->> Clerk: return itemDetails(title, price, stockQuantity)
+    Sys -->> Clerk: item information
+    Note right of Sys: item information - description, price, quantity
     deactivate Sys
 ```
 
@@ -521,26 +728,20 @@ sequenceDiagram
 - **Focus:** Addresses the runtime concurrency, execution threads, communication mechanisms, and synchronization of the running system.
 - **Constituents:** Independent processes, execution threads, synchronization semaphores, deadlock avoidance, and event queues.
 - **Primary Audience:** Systems integrators, performance analysts, and concurrency engineers.
-- **Concrete Slide Example (Slide 20 of Lecture 2):** A **UML Activity Diagram** formalizing the execution workflow of the `Rental::setRental` operation:
+- **Concrete Slide Example (Slide 20 of Lecture 2):** A **UML Activity Diagram** formalizing the execution workflow of `Rental::setRental` (checking customer existence, registering if missing, adding rented cars in a loop, and finalizing payment):
 
 ```mermaid
 flowchart TD
-    StartNode((Start)) --> A1["Calculate Rental Duration"]
-    A1 --> Dec1{"Duration > Max Allowed?"}
-    
-    Dec1 -- "[True / Overdue]" --> A_Flag["Flag Overdue & Apply Penalty Surcharge"]
-    Dec1 -- "[False / Valid]" --> A_Fee["Compute Base Rental Fee"]
-    
-    A_Flag --> Join1[ ]
-    A_Fee --> Join1
-    
-    Join1 --> Fork1{Fork}
-    Fork1 --> A_Inv["Update Rental Inventory"]
-    Fork1 --> A_Charge["Charge Customer Credit Card"]
-    
-    A_Inv --> Join2{Join}
-    A_Charge --> Join2
-    Join2 --> EndNode(((End)))
+    StartNode((Initial)) -->|"Rental::setRental"| A_GetCust["getCust (Customer::)"]
+    A_GetCust --> Dec1{"Customer Found?"}
+    Dec1 -->|"[not found]"| A_SetCust["setCust (Customer::)"]
+    Dec1 -->|"[found]"| A_SetCar["setCar (Car::)"]
+    A_SetCust --> A_SetCar
+    A_SetCar --> A_TotalPay["totalPay (Payment::)"]
+    A_TotalPay --> Dec2{"More Cars?"}
+    Dec2 -->|"[more cars]"| A_SetCar
+    Dec2 -->|"[no more cars]"| A_SetPay["setPay (Payment::)"]
+    A_SetPay --> EndNode(((End)))
 ```
 
 ---
@@ -549,16 +750,18 @@ flowchart TD
 - **Focus:** Organizes the actual software codebase, compilation packages, and physical artifact manifests.
 - **Constituents:** Software modules, JAR/WAR/EAR packages, source directories, libraries, and third-party frameworks.
 - **Primary Audience:** Software engineers, programmers, build managers, and configuration controllers.
-- **Concrete Slide Example (Slide 21 of Lecture 2):** A **UML Manifestation Diagram** showing a compiled Java archive manifesting a runtime component:
+- **Concrete Slide Example (Slide 21 of Lecture 2):** A **UML Manifestation Diagram** showing `CRSClient.jar` (`«artifact»`) manifesting the `CRS Client` (`«component»`), which exposes a required interface socket for `CRS Service`:
 
 ```mermaid
 flowchart TD
     subgraph DevViewManifest["Development View: UML Artifact Manifestation"]
-        direction TB
-        JarArtifact["«artifact»<br/><b>CRSClient.jar</b><br/>(Client Desktop Binary Package)"]
-        Comp["«component»<br/><b>CRS Client</b><br/>(Customer Reservation System GUI)"]
+        direction LR
+        JarArtifact["«artifact»<br/><b>CRSClient.jar</b>"]
+        Comp["«component»<br/><b>CRS Client</b>"]
+        ReqSvc["Required Interface:<br/><b>CRS Service</b>"]
         
-        JarArtifact ..->|«manifest»| Comp
+        JarArtifact -.->|"«manifest»"| Comp
+        Comp --- ReqSvc
     end
 ```
 
@@ -568,25 +771,24 @@ flowchart TD
 - **Focus:** Maps the software elements onto the physical hardware infrastructure, computing nodes, and execution networks.
 - **Constituents:** Physical servers, network routers, communication links (TCP/IP, HTTP), virtual machines, and cloud containers.
 - **Primary Audience:** Deployment engineers, infrastructure architects, cloud/DevOps specialists, and network administrators.
-- **Concrete Slide Example (Slide 22 of Lecture 2):** A **UML Deployment Diagram** illustrating multi-tier hardware hosting:
+- **Concrete Slide Example (Slide 22 of Lecture 2):** A **UML Deployment Diagram** illustrating multi-tier hardware hosting across `:Client`, `:Server`, and external `«component» DatabaseSystem`:
 
 ```mermaid
 flowchart LR
-    subgraph ClientNode["«device»<br/>Client PC Node"]
-        BrowserProc["«process»<br/>Web Browser"]
+    subgraph ClientNode["«device» :Client"]
+        BrowserProc["«artifact» Browser"]
     end
 
-    subgraph ServerNode["«device»<br/>Enterprise Server Node"]
-        direction TB
-        IntServer["«execution environment»<br/>Internet Server (Apache HTTPD)"]
-        AppServer["«execution environment»<br/>Application Server (Tomcat / WebSphere)"]
-        DBSystem["«database system»<br/>DatabaseSystem (Oracle / PostgreSQL)"]
-        
-        IntServer -->|Internal Pipe / AJP| AppServer
-        AppServer -->|JDBC Connection Pool| DBSystem
+    subgraph ServerNode["«device» :Server"]
+        direction LR
+        IntServer["«artifact» Internet Server"]
+        AppServer["«artifact» Application Server"]
     end
 
-    BrowserProc <==>|HTTP / HTTPS Port 443| IntServer
+    DBSystem["«component» DatabaseSystem"]
+
+    ClientNode --- ServerNode
+    ServerNode --- DBSystem
 ```
 
 ---
@@ -597,27 +799,27 @@ flowchart LR
 - **The Central "+1" Function:**
   - Serves as the unifying core that binds the four orthogonal views together.
   - Used during architectural reviews to validate whether the structures defined in the Logical, Process, Development, and Physical views correctly realize stakeholder functional and non-functional requirements.
-- **Concrete Slide Example (Slide 23 of Lecture 2):** A **UML Use Case Diagram** of a Library Management System:
+- **Concrete Slide Example (Slide 23 of Lecture 2):** A **UML Use Case Diagram** of a `Library System`:
 
 ```mermaid
 flowchart LR
-    User["«actor»<br/>Library User"]
-    Lib["«actor»<br/>Librarian"]
+    User["«actor» Library user"]
+    Lib["«actor» Librarian"]
 
-    subgraph LibraryBoundary["Library Management System"]
-        UC1(["Borrow Book"])
-        UC2(["Return Book"])
-        UC3(["Search Catalog"])
-        UC4(["Add New Book Title"])
-        UC5(["Update Member Account"])
+    subgraph LibraryBoundary["Library System"]
+        UC1(["Register book loan"])
+        UC2(["Register book return"])
+        UC3(["Query book availability"])
+        UC4(["Add new book"])
     end
 
     User --- UC1
     User --- UC2
     User --- UC3
+    Lib --- UC1
+    Lib --- UC2
     Lib --- UC3
     Lib --- UC4
-    Lib --- UC5
 ```
 
 ---
@@ -626,7 +828,7 @@ flowchart LR
 
 | View Name | Primary Perspective | Core Artifacts & Elements | Primary Stakeholder Audience | Standard UML Diagrams |
 | :--- | :--- | :--- | :--- | :--- |
-| **Logical View** | Domain functionality & abstractions | Classes, objects, domain entities | System Designers, Business Analysts | Class, Object, State Diagrams |
+| **Logical View** | Domain functionality & abstractions | Classes, objects, domain entities | System Designers, Business Analysts (End-user functionality) | Class, Object, State, Sequence, Communication Diagrams |
 | **Process View** | Runtime concurrency & communication | Threads, processes, sync, IPC | Integrators, Performance Engineers | Activity, Control/Data Flow Charts |
 | **Development View** | Codebase architecture & packaging | Packages, modules, COTS libraries | Programmers, Release Engineers | Package, Component Diagrams |
 | **Physical View** | Hardware topography & hosting | Servers, VMs, networks, cloud nodes | DevOps, Infrastructure Specialists | Deployment Diagrams |
@@ -689,8 +891,9 @@ flowchart LR
 - **Architectural Benefits:**
   - **Centralized Data Management & Security:** Critical business rules and data stores reside in secure server environments.
   - **Separation of Concerns:** User interface evolution is decoupled from back-end transactional processing.
+  - **Scalability:** Servers and clients can be scaled independently to accommodate growing workloads.
   - **Flexibility in Client Types:** Multiple heterogeneous clients (web, iOS, Android, IoT) consume identical back-end API contracts.
-- **Representative Applications:** E-commerce portals, core banking transaction engines, multiplayer network games.
+- **Representative Applications:** Distributed systems, e-commerce portals, core banking transaction engines, multiplayer network games.
 
 ---
 
@@ -754,39 +957,73 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    subgraph EDATopology["Event-Driven Architecture (EDA) Pipeline"]
+    subgraph EDATopology["Event-Driven Architecture (EDA): Streams & Overlapping Roles (Slide 8)"]
         direction LR
-        subgraph Producers["Event Producers"]
-            P1["UI Actions"]
-            P2["IoT Sensors"]
-            P3["Microservices"]
+        subgraph Producers["Event Producers (May write to multiple streams)"]
+            P1["Producer 1"]
+            P2["Producer 2"]
         end
-        subgraph Broker["Event Broker / Bus"]
-            B["Message Queue / Log<br/>(Apache Kafka, RabbitMQ, AWS Lambda)"]
+        subgraph Streams["Streams (Channels for conveying events)"]
+            direction TB
+            St1[("Stream 1")]
+            St2[("Stream 2")]
+            St3[("Stream 3")]
         end
-        subgraph Consumers["Event Consumers"]
-            C1["Inventory Service"]
-            C2["Billing Service"]
-            C3["Analytics Engine"]
+        subgraph Consumers["Event Consumers (May read from multiple streams)"]
+            C1["Consumer 1"]
+            C2["Consumer 2"]
+            CP["Consumer | Producer<br/>(Overlapping Role in Same App)"]
         end
-        Producers ==>|Publish Events| Broker
-        Broker ==>|Route / Deliver| Consumers
+        P1 -->|Produce Event| St1
+        P2 -->|Produce Event| St1
+        P2 -->|Produce Event| St2
+        St1 -->|Consume Event| C1
+        St1 -->|Consume Event| CP
+        St2 -->|Consume Event| CP
+        St2 -->|Consume Event| C2
+        CP -->|Produce Event| St3
     end
 ```
 
+- **Stream & Topic Routing Nuances (Lecture 3, Slides 8–9):**
+  - **Streams** act as persistent channels for conveying events; producers may write to multiple streams, consumers may read from multiple streams, and a single application may act simultaneously as both **Consumer and Producer**.
+  - Inside an **Event Broker**, events are partitioned into **Topics** (`TOPIC 01`, `TOPIC 02`, ...); consumers explicitly send `SUBSCRIBE TOPIC` registrations to receive only relevant event streams.
+- **Domain Applications (Slide 8):** E-commerce, IoT, financial services, logistics and supply chain, social media, and healthcare.
+
 #### The Four Core Components of EDA
 1. **Event:** A significant, time-stamped record of a state change or historical occurrence (e.g., `OrderPlaced`, `TemperatureExceededThreshold`).
-2. **Event Producer:** The component that detects a domain occurrence, serializes it into an event message, and publishes it to the infrastructure.
-3. **Event Broker:** The intermediary message-oriented middleware (MOM) that ingests, persists, filters, and routes events to subscribers (e.g., Apache Kafka, RabbitMQ, AWS SNS/SQS).
+2. **Event Producer:** The component that detects a domain occurrence, serializes it into an event message, and publishes it to the infrastructure (e.g., UI, sensor).
+3. **Event Broker:** The intermediary message-oriented middleware (MOM) that ingests, persists, filters, and routes events to subscribers (e.g., Apache Kafka, RabbitMQ, AWS Lambda).
 4. **Event Consumer:** The service, function, or worker that subscribes to specific event channels, parses incoming messages, and executes business logic.
 
-#### Retail and E-Commerce Case Study
-When a customer clicks "Place Order" on an e-commerce platform:
-1. The Web UI emits an `OrderPlaced` event into the event broker.
-2. The **Inventory Service** consumes the event to decrement warehouse stock.
-3. The **Payment Service** consumes the event to charge the customer's credit card.
-4. The **Notification Service** consumes the event to dispatch an SMS confirmation.
-5. All consumers operate in parallel and completely independently without synchronous blocking.
+#### Retail and E-Commerce Case Study (Event Mesh, Slide 10)
+In a modern retail ecosystem, decoupled event producers emit domain events into a **Network of Event Brokers (Event Mesh)**, which ingests, filters, and routes them to subscribing consumers that react in real time and may emit subsequent events:
+
+```mermaid
+flowchart TD
+    subgraph Producers["Event Producers (Purchases, Inquiries, Actions)"]
+        direction LR
+        Mob["Mobile Application<br/>(Stock Inquiry, New Order)"]
+        POS["Point-of-Sale System<br/>(Return, New Order)"]
+        Web["eCommerce Website<br/>(Shipping Inquiry, New Order)"]
+    end
+
+    Mesh["<b>Network of Event Brokers (Event Mesh)</b><br/>Ingests, filters, and routes events to subscribing consumers"]
+
+    subgraph Consumers["Event Consumers (Subscribe to Relevant Events)"]
+        direction LR
+        Fin["Finance<br/>(Subscribes: New Order, Return)"]
+        Wh["Warehouse Database<br/>(Subscribes: New Order, Stock Inquiry)"]
+        CS["Customer Service<br/>(Subscribes: Stock Inquiry, Shipping Inquiry)"]
+    end
+
+    Mob -->|"Stock Inquiry / New Order"| Mesh
+    POS -->|"Return / New Order"| Mesh
+    Web -->|"Shipping Inquiry / New Order"| Mesh
+    Mesh -->|"New Order / Return"| Fin
+    Mesh -->|"New Order / Stock Inquiry"| Wh
+    Mesh -->|"Stock Inquiry / Shipping Inquiry"| CS
+```
 
 ---
 
@@ -809,6 +1046,8 @@ flowchart TD
     end
 ```
 
+- **Benefits (Slide 11):** Separation of concerns, modularity, and maintainability.
+- **Standard Web Application Example:** Presentation layer (UI), business logic layer, and data access layer (also frequently drawn as concentric layered rings: *User interface layer* [outermost] $\to$ *Application layer* $\to$ *Utility layer* $\to$ *Core layer* [innermost]).
 - **Governing Constraint:** A layer is only allowed to access services provided by the layer immediately below it (in *strict* layering) or any lower layer (in *relaxed* layering). Higher layers never depend on implementation details of lower layers.
 - **Enterprise Resource Planning (ERP) Case Study:**
   - *User Interaction Layer:* Screens, forms, dynamic menus, accounting reports.
@@ -847,7 +1086,7 @@ flowchart TD
         subgraph MonolithApps["Application-Dependent Business Functions"]
             direction LR
             AF1["<b>Service Scheduling</b><br/>• Check Customer Status<br/>• Determine Availability"]
-            AF2["<b>Order Processing</b><br/>• Check Customer Status<br/>• Verify Customer Credit<br/>• Order Status Tracking"]
+            AF2["<b>Order Processing</b><br/>• Check Customer Status<br/>• Determine Product Availability<br/>• Verify Customer Credit<br/>• Order Status Tracking"]
             AF3["<b>Account Management</b><br/>• Calculate Shipping Charges<br/>• Order Status Tracking<br/>• Check Credit"]
         end
         
@@ -907,41 +1146,50 @@ flowchart TD
 ---
 
 ### 1.12.7 7. Microservice Architecture
-**Microservice Architecture** refines and evolves SOA by decomposing an application into a suite of small, autonomous, independently deployable services organized strictly around business capabilities.
+**Microservice Architecture** refines and evolves SOA by decomposing an application into a suite of small, autonomous, independently deployable services organized strictly around business capabilities that interact via APIs.
 
 ```mermaid
-flowchart TD
-    subgraph MicroserviceTopology["Microservice Architecture"]
-        direction TB
-        API_GW["API Gateway<br/>(Routing, Rate Limiting, Authentication)"]
-        subgraph Services["Autonomous Microservices (Database-per-Service)"]
-            direction LR
-            subgraph MS1["User Service"]
-                U_Code["Service Code"]
-                U_DB[("User DB")]
-                U_Code --- U_DB
-            end
-            subgraph MS2["Catalog Service"]
-                C_Code["Service Code"]
-                C_DB[("Catalog DB")]
-                C_Code --- C_DB
-            end
-            subgraph MS3["Payment Service"]
-                P_Code["Service Code"]
-                P_DB[("Payment DB")]
-                P_Code --- P_DB
-            end
+flowchart LR
+    subgraph MicroserviceTopology["Microservice Architecture for eCommerce App (Slide 15)"]
+        direction LR
+        subgraph Clients["Client Apps"]
+            Mob["Mobile"]
+            Sys["System (Web)"]
         end
-        API_GW ==>|REST / gRPC| MS1
-        API_GW ==>|REST / gRPC| MS2
-        API_GW ==>|REST / gRPC| MS3
+        subgraph Entry["Routing & Storefront"]
+            API_GW["API Gateway"]
+            SF["Storefront Web App"]
+        end
+        subgraph Services["Autonomous Business Services"]
+            AccSvc["Account Service"]
+            InvSvc["Inventory Service"]
+            ShipSvc["Shipping Service"]
+        end
+        subgraph Databases["Database-per-Service"]
+            AccDB[("Account Database")]
+            InvDB[("Inventory Database")]
+            ShipDB[("Shipping Database")]
+        end
+
+        Mob --> API_GW
+        Sys --> SF
+        API_GW --> AccSvc
+        API_GW --> InvSvc
+        SF --> AccSvc
+        SF --> InvSvc
+        SF --> ShipSvc
+        AccSvc --> AccDB
+        InvSvc --> InvDB
+        ShipSvc --> ShipDB
     end
 ```
 
 - **Key Differentiator:** Unlike monolithic systems or traditional SOA with shared databases, each microservice owns its private database (**Database-per-Service** pattern), preventing shared database coupling.
-- **Architectural Properties:**
-  - **Decoupled Deployment:** Services can be upgraded, deployed, or rolled back independently without touching the rest of the application.
-  - **Polyglot Engineering:** Each microservice can be authored in the programming language, framework, and data store best suited to its domain problem.
+- **Architectural Properties (Slide 15):**
+  - **Loosely Coupled & Highly Maintainable:** Changes to one service's internal logic or schema do not break peer services.
+  - **Highly Testable:** Small, bounded service contracts enable isolated automated unit and contract testing.
+  - **Independently Deployable:** Services can be upgraded, deployed, or rolled back independently without touching the rest of the application.
+  - **Organized Around Business Capabilities & Polyglot Engineering:** Each microservice can be authored in the programming language, framework, and data store best suited to its domain problem.
 
 #### Architectural Evolution: Monolithic vs. Service-Oriented vs. Microservices
 Slide 16 of Lecture 3 illustrates the historical progression across the three primary application architectures:
@@ -1021,12 +1269,23 @@ In the **Data Flow** architectural style, the system treats processing as a prog
 
 ```mermaid
 flowchart LR
-    subgraph PipeAndFilter["Pipe-and-Filter Architectural Style"]
+    subgraph PipeAndFilter["Pipe-and-Filter Architectural Style (Parallel Branches & Feedback, Slide 17)"]
         direction LR
-        Source["Data Source"] ==>|Pipe 1| F1["Filter 1<br/>(Validate & Sanitize)"]
-        F1 ==>|Pipe 2| F2["Filter 2<br/>(Transform & Enrich)"]
-        F2 ==>|Pipe 3| F3["Filter 3<br/>(Aggregate & Compress)"]
-        F3 ==>|Pipe 4| Sink["Data Sink"]
+        InStream((Input)) --> F1["Filter 1"]
+        F1 -->|Pipe| F2["Filter 2"]
+        F2 -->|Pipe| F3A["Filter 3A"]
+        F2 -->|Pipe| F3B["Filter 3B"]
+        F2 -->|Pipe| F3C["Filter 3C"]
+        F3A -->|Pipe| F4A["Filter 4A"]
+        F3C -->|Pipe| F4C["Filter 4C"]
+        F4A -->|Pipe| F5_Top["Filter 5 (Merge Output)"]
+        F3B -->|Pipe| F5_Top
+        F4C -->|Pipe| F5_Top
+        F4C -->|Pipe| F5_Bot["Filter 6 (Secondary Output)"]
+        F4C -->|"Feedback Pipe"| F_FB["Feedback Filter"]
+        F_FB -->|"Loop Pipe"| F3C
+        F5_Top --> Out1((Output 1))
+        F5_Bot --> Out2((Output 2))
     end
 ```
 
@@ -1041,19 +1300,31 @@ The **Main Program and Subprogram** style is the classical, hierarchical call-an
 
 ```mermaid
 flowchart TD
-    subgraph CallAndReturn["Main Program / Subprogram Hierarchy"]
+    subgraph CallAndReturn["Main Program / Subprogram Architecture (Slide 18)"]
         direction TB
-        Main["Main Program<br/>(Control Orchestrator)"]
-        Sub1["Subprogram A<br/>(Input Handler)"]
-        Sub2["Subprogram B<br/>(Calculation Engine)"]
-        Sub3["Subprogram C<br/>(Output Formatter)"]
-        Sub21["Routine B.1"]
-        Sub22["Routine B.2"]
-        Main -->|Calls| Sub1
-        Main -->|Calls| Sub2
-        Main -->|Calls| Sub3
-        Sub2 -->|Calls| Sub21
-        Sub2 -->|Calls| Sub22
+        Main["Main program"]
+        C1["Controller subprogram 1"]
+        C2["Controller subprogram 2"]
+        C3["Controller subprogram 3"]
+        A1["Application subprogram 1"]
+        A2["Application subprogram 2"]
+        A3["Application subprogram 3"]
+        A4["Application subprogram 4"]
+        A5["Application subprogram 5"]
+        A6["Application subprogram 6"]
+        A7["Application subprogram 7"]
+
+        Main --- C1
+        Main --- C2
+        Main --- C3
+        C1 --- A1
+        C1 --- A2
+        C2 --- A3
+        C2 --- A4
+        C3 --- A5
+        C3 --- A6
+        A5 --- A7
+        A6 --- A7
     end
 ```
 
@@ -1079,17 +1350,36 @@ flowchart TD
 2. **Architects Document Views:** Because no single diagram can represent all facets of a system, architects create specialized views (e.g., Kruchten's 4+1) targeting specific stakeholder questions.
 3. **Architectural Styles Provide Proven Templates:** When designing structures, architects apply established styles (Client-Server, Layered, EDA, Microservices) to systematically achieve desired quality attributes.
 
+> [!important] Practical Summary of Architecture Views (Lecture 3, Slide 21)
+> - **Different views address different concerns** (static modifiability vs. runtime performance vs. hardware topology).
+> - **Not all views are necessary** for every project; select only the views that answer critical stakeholder questions.
+> - **Significant effort is needed to maintain concurrent views**, especially as the software system evolves over time.
+
 ---
 
 # Topic 2: Software Architecture Styles
 
+> [!abstract] Learning Outcomes (Topic 2)
+> By the end of this topic, students should be able to:
+> 1. Understand modules as the basis of standard architectural views.
+> 2. Outline the information required for documenting module views.
+> 3. Explain common architectural styles in the module, component-and-connector, and allocation categories.
+
 ## 2.1 Foundations of Module Views
 
 ### 2.1.1 Overview and Elements of Module Views
-In software architecture documentation, it is virtually impossible to complete the architectural description of any non-trivial system without at least one **Module View**.
+In software architecture documentation, it is virtually impossible to complete the architectural description of any non-trivial system without at least one **Module View**. Recall two foundational definitions (Lecture 4, Slide 5):
+- **Architectural Style:** A specialization of element and relation types, together with a set of constraints on how they can be used.
+- **View:** A representation of a structure.
 
-> [!info] Definition: Module
-> A **module** is an implementation unit of software that provides a coherent, well-defined set of responsibilities. It is a static, compile-time construct (e.g., a package, class, source file, namespace, or subsystem).
+> [!info] Definition: Module, Responsibility, and Properties
+> - **Module:** An implementation unit of software that provides a coherent set of responsibilities (e.g., a package, class, source file, namespace, or subsystem).
+> - **Responsibility:** A general statement about an architecture element and what it is expected to contribute to the architecture.
+> - **Properties:** Important information associated with each module and the relationships among the modules plus constraints (e.g., responsibilities, visibility, interfaces, revision histories).
+> - **Style Examples:** Decomposition, Uses, and Layered styles.
+
+> [!note] Style-Specific Aggregation & Decomposition Criteria (Slide 8)
+> Modules can be aggregated and decomposed according to criteria specific to the chosen style—for example, the **Layered style** aggregates modules via the `allowed-to-use` relation, whereas the **Generalization style** aggregates modules based on shared commonality.
 
 ```mermaid
 flowchart TD
@@ -1109,10 +1399,29 @@ When documenting module structures, architects distinguish between standard modu
   2. Possesses the architectural capability to be executed independently.
   3. Can be developed, tested, and deployed incrementally by a dedicated team.
 
-> [!tip] Case Study: The Mars Exploratory Robot
-> In the architecture of a Mars Exploratory Robot:
-> - **Navigation, Motion, Power Management, and Communication** are classified as **Subsystems** because they perform autonomous, cohesive missions essential to the robot's exploration goals.
-> - **Utility Math Libraries** are an aggregation of modules with cohesive functionality, but they are **not** classified as a subsystem because they lack the ability to operate independently to achieve an overarching system mission.
+> [!tip] Case Study: The Mars Exploratory Robot (Slide 21)
+> In the architecture of a **Mars Exploratory Robot**:
+> - **Navigation, Motion, Power Management, Communication, and Monitoring** are classified as **Subsystems** because they perform autonomous, cohesive missions essential to the robot's overall exploration purpose.
+> - **Utility libraries** (along with *interprocess communication* and *device drivers*) are an aggregation of modules with coherent functionality, but they are **not** classified as a subsystem because they lack the ability to operate independently to do work recognizably part of the overall system's purpose.
+>
+> ```mermaid
+> flowchart TD
+>     subgraph MarsRobot["Mars Exploratory Robot: Subsystems vs. Shared Libraries"]
+>         direction TB
+>         subgraph Subsystems["Subsystems (Mission-Cohesive & Independently Executable)"]
+>             direction LR
+>             Nav["Navigation"]
+>             Mot["Motion"]
+>             Pow["Power Management"]
+>             Com["Communication"]
+>             Mon["Monitoring"]
+>         end
+>         Util["utility libraries"]
+>         IPC["interprocess communication"]
+>         Drv["device drivers"]
+>         Subsystems --> Util --> IPC --> Drv
+>     end
+> ```
 
 ---
 
@@ -1123,9 +1432,9 @@ Module views depict three foundational static relations:
 flowchart TD
     subgraph ModuleRelations["The Three Foundational Module Relations"]
         direction TB
-        R1["<b>1. Is-Part-Of:</b><br/>Defines a part-whole aggregation relationship between a submodule (the part) and an aggregate module (the whole).<br/><i>Primary relation in the Decomposition Style.</i>"]
-        R2["<b>2. Depends-On:</b><br/>Defines an operational dependency where Module A requires the presence of a correctly functioning Module B to fulfill its contract.<br/><i>Primary relation in the Uses and Layered Styles.</i>"]
-        R3["<b>3. Is-A:</b><br/>Defines a generalization/specialization relationship where a child module specializes or inherits from a general parent module.<br/><i>Primary relation in the Generalization Style.</i>"]
+        R1["<b>1. Is-Part-Of:</b><br/>Defines a part-whole relationship between a submodule (the part) and an aggregate module (the whole). In its most general form, simply indicates aggregation.<br/><i>Primary relation in the Decomposition Style.</i>"]
+        R2["<b>2. Depends-On:</b><br/>Defines a dependency where Module A requires Module B; logical associations between classes (e.g., in UML class diagrams) also depict a dependency.<br/><i>Primary relation in the Uses and Layered Styles.</i>"]
+        R3["<b>3. Is-A:</b><br/>Defines a generalization/specialization relationship where a child module specializes a general parent module (inheritance is a special case).<br/><i>Primary relation in the Generalization Style.</i>"]
     end
 ```
 
@@ -1181,23 +1490,56 @@ flowchart TD
 ---
 
 ### 2.1.3 Usages of Module Views
-Module views serve multiple critical engineering functions across the system lifecycle:
+Module views serve six critical engineering functions across the system lifecycle (Lecture 4, Slide 11):
 1. **Blueprint for Source Code Construction:** Provides programmers with the direct organizational blueprint for codebases, directories, and package structures.
-2. **Work Assignment and Project Scheduling:** Serves as the primary unit of work breakdown, allowing managers to assign distinct modules to development squads without cross-team collisions.
-3. **Impact and Change Analysis:** Enables architects to trace ripple effects when an interface or responsibility undergoes modification.
-4. **Requirements Traceability:** Maps functional requirements directly to implementing code packages.
-5. **Explaining Codebase Architecture:** Accelerates onboarding of new engineers by providing a high-level cognitive map of system responsibilities.
+2. **Planning Incremental Development:** Identifies dependency subsets so teams can deliver working increments step-by-step.
+3. **Work Assignment, Implementation Schedules, and Budget:** Serves as the primary unit of work breakdown, allowing managers to assign modules to squads and estimate schedules and budgets.
+4. **Impact and Change Analysis:** Enables architects to trace ripple effects when an interface or responsibility undergoes modification.
+5. **Requirements Traceability:** Maps functional requirements directly to implementing code packages.
+6. **Explaining System Functionality & Architecture:** Accelerates onboarding of new engineers by explaining both the codebase structure and the functionality of the system.
 
-> [!warning] The Critical Limitation of Module Views
-> Module views **CANNOT** be used to evaluate runtime quality attributes such as latency, throughput, concurrency, or hardware deadlock. Because module views are static partitions of code, reasoning about runtime behavior requires mapping module views onto **Component-and-Connector (C&C)** and **Allocation** views.
+> [!warning] The Critical Limitation of Module Views (Slide 14)
+> Module views **CANNOT** be used to evaluate runtime quality attributes such as **performance**, **reliability**, latency, throughput, concurrency, or hardware deadlock. Because module views are static partitions of code, reasoning about runtime behavior requires mapping module views onto **Component-and-Connector (C&C)** and **Allocation** views.
 
 ---
 
 ### 2.1.4 Notations for Documenting Module Views
 Module views are documented using three standard notations:
 - **Informal Box Notations:** Boxes depicting modules nested inside larger boxes, or connected with labeled association arrows.
-- **Unified Modeling Language (UML):** Representing modules as UML Packages, Classes, or Components, with dependency arrows (`<<use>>`), composition diamonds (`is-part-of`), and generalization arrows (`is-a`).
+- **Unified Modeling Language (UML):** Representing modules as UML Packages (`ModuleA`, `ModuleB`), Classes (`Class1`–`Class4`, `SuperClass`), or Components, with dependency arrows (`<<use>>`), composition diamonds (`is-part-of`), associations (`0..1`, `1`), and generalization arrows (`is-a`).
 - **Dependency Structure Matrix (DSM):** A square matrix whose rows and columns represent modules; a non-empty cell $(i, j)$ signifies that Module $i$ depends on Module $j$, enabling algorithmic detection of cyclic dependencies.
+
+#### Example: UML Notations for Module Views (Lecture 4, Slide 13)
+```mermaid
+flowchart LR
+    subgraph ModA["«package» ModuleA"]
+        direction TB
+        subgraph ModA1["«package» ModuleA1"]
+            C1["Class1<br/>-classVariable, -variable<br/>+classMethod(), +method()"]
+        end
+        ModA2["«package» ModuleA2"]
+    end
+
+    subgraph ModB["«package» ModuleB"]
+        direction TB
+        subgraph ModB1["«package» ModuleB1"]
+            C2["Class2<br/>+classVariable, +variable, +constantVariable<br/>+method(), +classMethod()"]
+        end
+        subgraph ModB2["«package» ModuleB2"]
+            C3["Class3<br/>+classVariable, +variable, +constantVariable<br/>+classMethod(), +method()"]
+            C4["Class4<br/>+variable<br/>+method()"]
+            Sup["SuperClass<br/>+variableSuper<br/>+methodSuper()"]
+            C3 -->|"0..1 +class4 (1)"| C4
+            C3 -->|is-a| Sup
+        end
+    end
+
+    ModA1 -.-> ModB1
+    ModA2 -.-> ModB2
+    C1 -->|"+class2 (0..1)"| C2
+    C2 -->|"+class3 (0..1)"| C3
+    C2 -->|is-a| Sup
+```
 
 ---
 
@@ -1222,6 +1564,23 @@ flowchart TD
 
 ### 2.2.1 1. The Decomposition Style
 The **Decomposition Style** partitions a software system into hierarchical units of implementation, detailing how overall system responsibilities are divided among submodules.
+
+| Element | Specification |
+| :--- | :--- |
+| **Elements** | Modules and Submodules. |
+| **Relations** | **Decomposition Relation** (a strict form of the `is-part-of` relation). The documentation should specify the criteria used to define the decomposition. |
+| **Constraints** | 1. **Strictly Acyclic:** No loops or circular decompositions permitted.<br/>2. **Single-Parent Rule:** Every submodule belongs to exactly one parent module. |
+| **Notations (Slide 17)** | • **Informal Notations:** Named boxes containing other named boxes.<br/>• **UML:** Nested module decomposition shown by nesting, with the aggregate module shown as a **package**. |
+| **Usage** | Reasoning about code organization, planning team work assignments, and localizing modifications. |
+
+#### Exercise: E-Learning System Decomposition (Slide 19)
+- **Prompt:** An e-learning system allows students to access courses, view lessons, and take quizzes. It contains five core modules:
+  1. **Course management** – manages the list of available courses and the details.
+  2. **Lesson delivery** – provides the content of each lesson including videos, documents, or slides.
+  3. **Quiz** – offers quizzes to assess students' understanding of each course.
+  4. **User management** – handles profiles, logins, and roles (e.g., student, instructor).
+  5. **Progress tracking** – tracks each student's progress through courses and lessons.
+- **Instructions:** *(1)* Draw the system architectural diagram (Decomposition style); *(2)* Further decompose e-learning modules.
 
 ```mermaid
 flowchart TD
@@ -1253,15 +1612,8 @@ flowchart TD
     end
 ```
 
-| Element | Specification |
-| :--- | :--- |
-| **Elements** | Modules and Submodules. |
-| **Relations** | **Decomposition Relation** (a strict form of the `is-part-of` relation). |
-| **Constraints** | 1. **Strictly Acyclic:** No loops or circular decompositions permitted.<br/>2. **Single-Parent Rule:** Every submodule belongs to exactly one parent module. |
-| **Usage** | Reasoning about code organization, planning team work assignments, and localizing modifications. |
-
 #### Case Study: The ATIA-M System Decomposition View
-Slides 18 and 25 of Lecture 4 document the enterprise decomposition hierarchy of the US Army Training Information Architecture - Migrated (ATIA-M) system (**Figures 2.2 & 2.3**):
+Slide 18 of Lecture 4 documents the enterprise decomposition hierarchy of the US Army Training Information Architecture - Migrated (ATIA-M) system (**Figures 2.2 & 2.3**):
 
 ```mermaid
 flowchart TD
@@ -1332,6 +1684,13 @@ The **Uses Style** models functional dependencies between modules, tracking whic
 > [!info] The "Uses" Relation
 > Module $A$ **uses** Module $B$ if and only if the correct functioning of $A$ depends on the presence of a correct implementation of $B$ to satisfy its specified requirements.
 
+| Dimension | Specification (Lecture 4, Slide 23) |
+| :--- | :--- |
+| **Elements** | Modules (units of implementation). |
+| **Relations** | **`uses`** (a specialization of `depends-on`). |
+| **Constraints** | No hard topological limits; however, cyclic dependencies ($A \text{ uses } B \text{ uses } A$), broad fan-out, or long dependency chains severely degrade incremental delivery and test isolation. |
+| **What It's For** | 1. **Planning incremental development** (identifying minimal buildable subsets).<br/>2. **Debugging and testing** (isolating faulty dependencies).<br/>3. **Gauging the effect of changes** (impact analysis across dependent modules). |
+
 ```mermaid
 flowchart TD
     subgraph UsesTopology["The Uses Style: Incremental Subset Planning"]
@@ -1349,8 +1708,6 @@ flowchart TD
         M_Data ==>|«use»| M_Kernel
     end
 ```
-
-- **Topological Constraints:** The Uses style imposes no hard topological limits; however, architectural anti-patterns such as cyclic dependencies ($A 	ext{ uses } B 	ext{ uses } A$), broad fan-out, or long dependency chains severely degrade the architecture's capacity for incremental delivery and test isolation.
 
 #### Notations for Documenting the Uses Style (Figure 2.7)
 Slide 24 of Lecture 4 illustrates **Figure 2.7**, showing the progression from coarse-grained to fine-grained UML representations of uses relations:
@@ -1414,7 +1771,7 @@ Alongside UML, architects employ a square **Dependency Structure Matrix (DSM)** 
 > - Row `vo` (Value Objects) is used by `client`, `ejb`, `cc`, and `common`, demonstrating that `vo` is a foundational shared data module at the base of the dependency tree.
 
 #### Enterprise Case Study: ATIA-M Uses View (Figure 2.10)
-Slide 25 of Lecture 4 presents **Figure 2.10**, showing the top-level uses dependencies of the ATIA-M system:
+Slide 25 of Lecture 4 presents **Figure 2.10**, showing the top-level uses dependencies of **ATIA-M**—a large Web-based, Java EE application that supports training in the U.S. Army, where C# thick clients communicate with server-side Java EE components using **Web services technology**:
 
 ```mermaid
 flowchart TD
@@ -1479,15 +1836,23 @@ flowchart TD
 > If the incremental project plan calls for delivering **`admin.client`** in the next sprint, the diagram proves that the deployment package **MUST** include:
 > 1. `admin.client`
 > 2. `admin.core` (directly used by `admin.client`)
-> 3. `dao` (used by `admin.core`)
-> 4. `util` (used by `admin.core` and `dao`)
+> 3. `web::accessControl` (directly used by `admin.client`)
+> 4. `dao` (used by `admin.core`)
+> 5. `util` (used by `admin.core` and `dao`)
 > 
-> Modules `estore.webapp` and `estore.core` are completely omitted from the build, dramatically reducing verification scope and testing overhead.
+> Modules `estore.webapp`, `estore.core`, and `web::shared` are completely omitted from the build, dramatically reducing verification scope and testing overhead.
 
 ---
 
 ### 2.2.3 3. The Generalization Style
 The **Generalization Style** organizes modules according to their shared commonalities and domain variations using the `is-a` relationship.
+
+| Dimension | Specification (Lecture 4, Slide 28) |
+| :--- | :--- |
+| **Elements** | Modules, with an optional **`abstract`** property indicating a module does not contain a complete implementation. |
+| **Relations** | Specialization of `is-a`: **class inheritance**, **interface inheritance**, or **inheritance realization**. |
+| **Constraints** | Multiple parents are allowed (*multiple inheritance*, although it is often considered a dangerous design approach). |
+| **What It's For** | 1. Expressing inheritance in Object-Oriented Design (OOD).<br/>2. Incrementally describing evolution and extension.<br/>3. Supporting software reuse. |
 
 #### UML Notations for the Generalization Style (Figures 2.12 & 2.13)
 Slide 29 of Lecture 4 formalizes the two standard UML notations:
@@ -1651,6 +2016,12 @@ classDiagram
 ### 2.2.4 4. The Layered Style
 The **Layered Style** is one of the most widely adopted module patterns in software engineering. Modules are grouped into a set of ordered layers, where each layer exposes a cohesive public interface.
 
+> [!note] Partitioning Alone Is Not Layering (Lecture 4, Slide 33)
+> Dividing software into arbitrary pie slices, parallel columns, or isolated clusters (Figure 2.16) does **not** constitute a layering. Layers must interact according to a **strict ordering relation**:
+> - **Elements:** Layers—the description of each layer should define what modules the layer contains.
+> - **Relations:** **`allowed-to-use`** (a specialization of generic `depends-on`); the design must define the layer usage rules (e.g., *a layer is allowed to use any lower layer*) and any **allowable exceptions**.
+> - **What It's For (Slide 35):** Managing complexity and facilitating the communication of the code structure to developers.
+
 ```mermaid
 flowchart TD
     subgraph LayeredConstraints["The Layered Style: Strict Allowed-to-Use Rules"]
@@ -1774,14 +2145,44 @@ flowchart LR
     end
 ```
 
-#### Detailed Comparison: Stack vs. Concentric Rings vs. Sidecars
-1. **The Stack Paradigm:** Simplest and most common representation. Read strictly from top to bottom.
-2. **Segmented Layers:** When a layer is partitioned into multiple sub-packages, ambiguity arises regarding whether adjacent segments can call each other. The documentation key must explicitly state whether intra-layer calls are permissible.
-3. **Concentric Rings Paradigm:**
-   - Innermost ring = lowest foundational layer (e.g., Operating System Kernel).
-   - Outermost ring = highest application layer.
-   - *Geometric Advantage:* A concentric ring can naturally depict multi-way adjacency that cannot be drawn in a simple 2D rectangular stack without crossing lines.
-4. **Layers with a Sidecar:** Platform-wide infrastructure services (e.g., Logging, Telemetry, Security Frameworks) are utilized across all vertical layers. Drawing connections from every layer to a bottom box clutters diagrams; placing them as a **Sidecar** visually conveys their universal availability.
+#### Detailed Comparison: Stack vs. Concentric Rings vs. Sidecars (Slides 37–42)
+1. **The Stack Paradigm (Figures 2.18 & 2.19):** Simplest and most common representation. Read strictly from top to bottom via geometric adjacency, though **arrows can also be used** to explicitly depict the `allowed-to-use` relation.
+2. **Segmented Layers (Figure 2.20):** Often arises when a pre-existing set of units, such as **imported modules**, share the same `allowed-to-use` relation. In Figure 2.20 (`UI` [`Web UI`, `Rich Client`, `Command Line`] $\to$ `Business Logic` $\to$ `Data Access` [`Local Data Access`, `Remote Data Access`]), segments of the top layer are **not** allowed to use each other, whereas segments of the bottom layer (`Remote Data Access` $\to$ `Local Data Access`) **are** allowed. Because this is a frequent source of ambiguity, architects must consistently differentiate intra-layer usage rules.
+3. **Concentric Rings Paradigm (Figure 2.21):**
+   - Innermost ring = lowest foundational layer (e.g., Operating System Kernel); outermost ring = highest application layer.
+   - A ring may be subdivided into **sectors** (meaning the same thing as a segmented layer).
+   - *Equivalence Rule (Slide 40):* There is **no semantic difference** between a stack of rectangles and concentric rings, **except when segmented layers have restrictions on the `allowed-to-use` relation within the layer** (e.g., Figure 2.21's stack cannot accurately show which sectors may call one another, whereas a ring diagram captures multi-way geometric adjacency naturally).
+4. **Layers with a Sidecar (Figures 2.22 & 2.23):** Layers placed on the side typically represent utility libraries or platform services (e.g., **OS, runtime environment**). The designer **must specify which usage rules pertain** (e.g., whether layers $A, B, C$ can use sidecar $D$, or vice versa, via an explicit key or annotation).
+5. **Size and Color:** Box sizes and colors may encode relative module size, team ownership, or third-party status; **if they carry meaning, size and color must be explained in the key accompanying the layer diagram**.
+
+```mermaid
+flowchart LR
+    subgraph SegmentedEx["Segmented Layers (Slide 38)"]
+        direction TB
+        subgraph UI_L["UI Layer (Top: No intra-layer calls)"]
+            direction LR
+            S1["Web UI"]
+            S2["Rich Client"]
+            S3["Command Line"]
+        end
+        BL_L["Business Logic"]
+        subgraph DA_L["Data Access (Bottom: Intra-layer allowed)"]
+            direction LR
+            RDA["Remote Data Access"] -->|allowed-to-use| LDA["Local Data Access"]
+        end
+        UI_L -->|allowed-to-use| BL_L -->|allowed-to-use| DA_L
+    end
+
+    subgraph SidecarEx["Layers with Sidecar (Slide 41)"]
+        direction LR
+        subgraph StackABC["Application Stack"]
+            direction TB
+            LA["Layer A"] --> LB["Layer B"] --> LC["Layer C"]
+        end
+        SD["Sidecar D<br/>(OS / Runtime / Utility Libraries)"]
+        StackABC -.->|"Usage rules per Key"| SD
+    end
+```
 
 ---
 
@@ -1834,14 +2235,31 @@ In standard Object-Oriented Programming (OOP), modules designed to represent coh
 - **Code Tangling:** Occurs when a single class or module contains code addressing multiple distinct concerns simultaneously (e.g., an `Account` class interleaves deposit/withdrawal math with database transaction rollbacks and security audit trails).
 - **Code Scattering:** Occurs when the implementation of a single concern is duplicated and dispersed across numerous independent modules (e.g., access control verification checks copy-pasted across `Account`, `Customer`, and `ATM`).
 
-**Aspect-Oriented Programming (AOP)** directly complements OOP. The cross-cutting logic is factored out of domain classes and isolated into dedicated **aspects**. The language compiler or runtime engine executes a **weaving process** that transparently injects the aspect's advice into the target execution join-points.
+**Aspect-Oriented Programming (AOP)** directly complements OOP. The cross-cutting logic is factored out of domain classes and isolated into dedicated **aspects**, placed in one or more **aspect views** that contain information to bind each aspect module to the target modules. The language compiler or runtime engine executes a **weaving process** that transparently injects the aspect's advice into the target execution join-points.
 
-#### Documenting Aspects in UML
-Documenting aspects using standard UML poses visual challenges because drawing explicit `crosscuts` dependency arrows from one aspect to dozens of target classes produces unreadable "spaghetti" diagrams. Architects resolve this using two standard conventions:
-1. **Stereotyped Classes:** Aspects are modeled as UML classes adorned with the stereotype `«aspect»` (e.g., `«aspect» TransactionManagement`).
-2. **Comment-Based Binding Specifications:** Instead of connecting dependency lines to every target class, architects attach a UML note/comment box to the aspect specifying pattern-matching predicates (pointcut expressions) that characterize which modules are crosscut:
+#### Documenting Aspects in UML (Figures 2.33 & 2.34)
+Documenting aspects using standard UML—**especially when the target implementation platform supports AOP** (Lecture 5, Slide 6)—poses visual challenges because drawing explicit `crosscuts` dependency arrows from one aspect to dozens of target classes produces unreadable "spaghetti" diagrams. Architects resolve this using two standard conventions:
+1. **Stereotyped Classes (Figure 2.33):** Aspects are modeled as UML classes adorned with the stereotype `«aspect»` (e.g., `«aspect» TransactionManagement`, `«aspect» Internationalization`).
+2. **Comment-Based Binding Specifications (Figure 2.34):** Instead of connecting dependency lines to every target class, architects attach a UML note/comment box to the aspect specifying pattern-matching predicates (pointcut expressions) that characterize which modules are crosscut:
    - *Example 1:* Attached to `«aspect» TransactionManagement`: `"Crosscuts calls to any operation within an EJB that contains the @transactional annotation"`.
    - *Example 2:* Attached to `«aspect» Internationalization`: `"Crosscuts any calls to the Locale library"`.
+
+```mermaid
+flowchart TD
+    subgraph AspectUML["Documenting Aspects in UML (Figures 2.33 & 2.34)"]
+        direction LR
+        subgraph Fig234_Tx["TransactionManagement Aspect"]
+            ATx["«aspect»<br/>TransactionManagement"]
+            NTx["Note: Crosscuts calls to any operation<br/>within an EJB that contains the<br/>@transactional annotation"]
+            ATx -.- NTx
+        end
+        subgraph Fig234_I18n["Internationalization Aspect"]
+            AI18n["«aspect»<br/>Internationalization"]
+            NI18n["Note: Crosscuts any calls to<br/>the Locale library"]
+            AI18n -.- NI18n
+        end
+    end
+```
 
 #### Enterprise Case Study: The IkeWiki System Architecture
 **IkeWiki** is a semantic wiki application implemented in Java EE using the Spring Framework and Google Web Toolkit (GWT). Its architecture employs the Aspects style to enforce separation of concerns across four mission-critical aspects:
@@ -1965,13 +2383,89 @@ classDiagram
 | **Cardinality Symbols** | Graphic symbols at line endpoints: `||` (Exactly 1), `o|` (Zero or 1), `>|` (One or more), `>o` (Zero or more). | Textual multiplicity bounds at association ends: `1`, `0..1`, `1..*`, `0..*`. |
 | **Identifying Relations** | Solid line = Identifying (child entity is existence-dependent and shares PK); Dashed line = Non-identifying. | Composition diamond (`*--`) denotes identifying lifecycle dependence; simple association arrow denotes non-identifying. |
 
-#### Case Studies: PetShop Application & Library Domain Model
-1. **The PetShop Application Data Model:**
-   - Designed around commercial e-commerce entities: `Supplier`, `Product`, `Category`, `Item`, `Inventory`, `CartItem`, `User`, `Order`, `LineItem`, and `OrderStatus`.
-   - Core functional transactions consist almost entirely of creating, retrieving, updating, and deleting (CRUD) instances of these entities.
-2. **The Library Domain Model:**
-   - Organizes abstract `Book` descriptions (ISBN, Title, Author) separate from physical circulating copies (`BookItem` with barcode, RFID, shelf location, and loan period).
-   - Models relationships between `Patron`, `Account`, `Librarian`, and service interfaces (`Search`, `Manage`), governing borrowing rules and reservation queues.
+#### Case Studies: PetShop Application & Library Domain Model (Lecture 5, Slides 11–12)
+1. **The PetShop Application Data Model (Figure 2.45):**
+   - A web store that **keeps a catalogue of pets and takes purchase orders from registered web users**, where the majority of functionality consists of retrieving, creating, or updating the data elements shown in the data model.
+   - Core entities & relations (`Supplier`, `Category`, `Product`, `Item`, `Inventory`, `CartItem`, `User`, `Order`, `LineItem`, `OrderStatus`):
+
+```mermaid
+erDiagram
+    SUPPLIER ||--o{ ITEM : supplies
+    CATEGORY ||--o{ PRODUCT : classifies
+    PRODUCT ||--o{ ITEM : defines
+    ITEM ||--|| INVENTORY : tracks
+    ITEM ||--o{ CARTITEM : "added to"
+    USER ||--o{ CARTITEM : owns
+    USER ||--o{ ORDER : places
+    ORDER ||--|{ LINEITEM : contains
+    ITEM ||--o{ LINEITEM : "ordered in"
+    ORDER ||--o{ ORDERSTATUS : "has status"
+```
+
+2. **The Library Domain Model (Slide 12):**
+   - Organizes abstract `Book` descriptions (ISBN, `name`, `subject`, `overview`, `publisher`, `publicationDate`, `lang`) separate from physical circulating copies (`Book Item` with `barcode`, `tag` RFID, `isReferenceOnly`, `numberOfPages`, `format`, `borrowed`, `loanPeriod`, `dueDate`, `isOverdue`).
+   - Models `Author` (`wrote`), `Account` (`borrowed` `0..12`, `reserved` `0..3`, `AccountState`: Active/Frozen/Closed), `Library` (holds `Book Item`s and `Account`s), `Catalog` (`records` `Book Item`s and uses `Search` / `Manage` interfaces), `Patron` (uses `Search`), and `Librarian` (uses `Search` and `Manage`).
+
+```mermaid
+classDiagram
+    class Book {
+        <<abstract>>
+        +ISBN : String
+        +name : String
+        +subject : String
+        +lang : String
+    }
+    class BookItem {
+        <<entity>>
+        +barcode : String
+        +tag : RFID
+        +format : Format
+        +isOverdue : Boolean
+    }
+    class Author {
+        +name : String
+        +birthDate : Date
+    }
+    class Account {
+        <<entity>>
+        +number : id
+        +opened : Date
+        +state : AccountState
+    }
+    class Library {
+        +name : String
+        +address : Address
+    }
+    class Catalog
+    class Patron {
+        +name : FullName
+        +address : Address
+    }
+    class Librarian {
+        +name : FullName
+        +position : String
+    }
+    class Search {
+        <<interface>>
+    }
+    class Manage {
+        <<interface>>
+    }
+
+    Book <|-- BookItem
+    Book "1..*" -- "1..*" Author : wrote
+    BookItem "0..12" -- Account : borrowed
+    BookItem "0..3" -- Account : reserved
+    Library o-- "*" BookItem
+    Library "1" -- "*" Account : accounts
+    Catalog "1" -- "*" BookItem : records
+    Patron -- Account : account
+    Patron ..> Search : uses
+    Librarian ..> Search : uses
+    Librarian ..> Manage : uses
+    Catalog ..> Search
+    Catalog ..> Manage
+```
 
 ---
 
@@ -2002,7 +2496,7 @@ flowchart TD
 
 ### 2.2.9 Comprehensive Summary Matrix of the Six Module Styles
 
-The six module styles address complementary static structural concerns across software systems:
+The six module styles address complementary static structural concerns across software systems, collectively providing a **blueprint for the source code and the data model** (Lecture 5, Slides 14–15). In particular, the **Data Model** style is essential for improving **performance** and modifiability in **data-centric systems**, while the **Aspects** view is particularly useful when the implementation uses **AOP**:
 
 | Module Style | Primary Element | Primary Relation | Core Topological Constraints | Primary Architectural Quality / Purpose |
 | :--- | :--- | :--- | :--- | :--- |
@@ -2062,17 +2556,14 @@ In C&C views, there is **only one foundational structural relation**: the **Atta
 ---
 
 ### 2.3.4 Properties of C&C Views
-Every architectural element in a C&C view must be documented with explicit properties to support downstream engineering analysis:
-- **Element Identity & Type:** Every component and connector has a unique identifier and an architectural category.
-- **Port Capacity & Multiplicity:** Specifies how many concurrent clients or connections a server port can accommodate simultaneously.
-- **Performance Characteristics:** Maximum invocation rates, throughput parameters, and latency thresholds.
-- **Dynamic Introduction Rules:** Documents whether clients and servers can be registered dynamically at runtime (e.g., service discovery) or must be statically configured.
-- **Connector Protocol Properties:** Specifies whether invocations are local in-memory calls or remote network hops, and whether payload streams require cryptographic encryption (e.g., TLS 1.3).
+Every architectural element in a C&C view must be documented with explicit properties to guide **implementation and configuration** of components and connectors and to support downstream engineering analysis (Lecture 6, Slide 10):
+- **Name and Quality Attribute Types:** Every component and connector should have an explicit **name** and **quality attribute type** to assist analysis.
+- **Performance & Dependability Analysis Properties:** Properties required for quantitative and qualitative evaluation, including **reliability**, **performance** (latency, throughput, port capacity), **resource requirements**, **functionality**, and **security**.
 
 ---
 
 ### 2.3.5 Usages and Core Questions Answered by C&C Views
-C&C views provide system architects and developers with the primary vehicle for reasoning about runtime qualities:
+C&C views provide system architects and developers with the primary vehicle for reasoning about runtime qualities—supporting both **qualitative and quantitative analysis** of properties (such as performance, reliability, and security)—and are **normally associated with behavior documentation** (Lecture 6, Slides 8 & 11). The combination of C&C diagrams and supporting documents provides an essential vehicle for communicating the architect's design intent:
 
 > [!tip] Core Architectural Questions Answered by C&C Views:
 > 1. *What are the major executing components and how do they interact at runtime?*
@@ -2237,6 +2728,7 @@ flowchart TD
 
     EB --> PubSub["Publish-Subscribe Style"]
     EB --> P2P_Msg["Point-to-Point Messaging"]
+    EB --> SOA
 
     Rep --> SharedData["Shared Data Style"]
     Rep --> Blackboard["Blackboard Style"]
@@ -2263,8 +2755,8 @@ The **Client-Server Style** is a specialized call-return style representing a co
 | **Overview** | Asymmetric computational model where clients request services and servers fulfill them. |
 | **Elements** | 1. **Client Component:** Invokes services exposed by servers.<br/>2. **Server Component:** Listens for and fulfills service requests.<br/>3. **Request/Reply Connector:** Mediates interactions; possesses two distinct roles: a **request role** and a **reply role**. |
 | **Relations** | **Attachment Relation:** Associates client service-request ports with the connector's request role, and server-reply ports with the connector's reply role. |
-| **Constraints** | 1. Clients initiate communication; servers respond.<br/>2. Components are organized into tiers (2-tier, 3-tier, multi-tier). |
-| **Properties** | Server port concurrency limits, maximum invocation rates, dynamic client registration, local vs. remote transport, and TLS encryption. |
+| **Constraints** | 1. Clients are connected to servers through **request/reply connectors**.<br/>2. Clients initiate communication; servers respond.<br/>3. Components are organized into tiers (2-tier, 3-tier, multi-tier). |
+| **Properties** | Server port concurrency limits, maximum invocation rates, whether **clients and/or servers can be introduced dynamically**, local vs. remote transport, and TLS encryption. |
 | **What It's For** | 1. Promoting **modifiability and reuse** by factoring common business logic into centralized server components.<br/>2. Improving **scalability and availability** through server replication and load balancing.<br/>3. Rigorous analysis of system dependability, throughput, and network security. |
 
 ---
@@ -2319,11 +2811,11 @@ The **Service-Oriented Architecture (SOA) Style** bridges both Call-Return and E
 ---
 
 ### 2.5.5 Enterprise Case Study: The Adventure Builder Travel System
-Slides 22–23 detail the **Adventure Builder** travel reservation platform, demonstrating an enterprise SOA implementation:
+Slides 22–23 detail the **Adventure Builder** travel reservation platform, posing a key diagnostic question: *"Question: event-based or call-return?"* (Answer: **Both**—it uses synchronous SOAP call-return connectors for consumer website and partner endpoints, combined with asynchronous JMS event/message queues inside the EJB container).
 
 ```mermaid
 flowchart TD
-    subgraph AdventureBuilder["Adventure Builder SOA & Messaging Architecture"]
+    subgraph AdventureBuilder["Adventure Builder Top-Level SOA Architecture (Slide 22)"]
         direction TB
 
         subgraph ClientTier["Client Applications"]
@@ -2334,39 +2826,66 @@ flowchart TD
         subgraph ConsumerSite["Consumer Website (Java EE)"]
             CW["Consumer Website Front-End"]
             CatDB[("Adventure Catalog DB")]
-            CW --- CatDB
+            CW ---|jdbc| CatDB
         end
 
         subgraph CoreOPC["Order Processing Center (OPC)"]
             OPC_Core["OPC Engine"]
             Broker["Web Service Broker"]
-            Reg["Service Registry"]
+            Reg["service registry"]
             OPC_DB[("Adventure OPC DB")]
-            OPC_Core --- OPC_DB
-            OPC_Core --- Reg
+            OPC_Core ---|jdbc| OPC_DB
+            OPC_Core ---|TBD| Reg
             OPC_Core --- Broker
         end
 
         subgraph ExternalPartners["External Web Service Providers"]
-            Bank["Bank<br/>(CreditCardService)"]
+            Bank["Bank<br/>(CreditCard Service)"]
             Air["Airline Provider<br/>(AirlinePO Service)"]
             Lodg["Lodging Provider<br/>(LodgingPO Service)"]
             Act["Activity Provider<br/>(ActivityPO Service)"]
         end
 
-        Browser ==>|HTTPS| CW
+        Browser ==>|http/https| CW
         CW ==>|"OpcPurchaseOrderService (SOAP Call)"| OPC_Core
         CW ==>|"OpcOrderTrackingService (SOAP Call)"| OPC_Core
-        Broker ==>|"CreditCardService (SOAP)"| Bank
-        Broker ==>|"AirlinePO Service (SOAP)"| Air
-        Broker ==>|"LodgingPO Service (SOAP)"| Lodg
-        Broker ==>|"ActivityPO Service (SOAP)"| Act
+        OPC_Core ==>|"CreditCardService (SOAP Call)"| Bank
+        Broker ==>|"AirlinePO Service (SOAP Call)"| Air
+        Broker ==>|"LodgingPO Service (SOAP Call)"| Lodg
+        Broker ==>|"ActivityPO Service (SOAP Call)"| Act
         OPC_Core -.->|SMTP Email Confirmation| MailClient
     end
 ```
 
-- **Internal Processing Mechanics (Slide 23):** Within the EJB container, incoming purchase orders are ingested by stateless session beans (`PoEndpointBean`), transferred onto JMS message queues (`WorkflowMgrQueue`, `OrderFillerQueue`), and processed asynchronously by message-driven beans (`WorkflowManagerBean`, `OrderFillerBean`).
-- The system gracefully combines **synchronous SOAP call-return connectors** (for credit card checkout and inventory confirmation) with **asynchronous message-driven queues** (for background booking orchestration).
+#### EJB Container & JMS Messaging Internals (Slide 23)
+Within the EJB container, synchronous web service endpoints hand off orders onto asynchronous JMS queues (`WorkFlowMgrQueue`, `OrderFillerQueue`, `WebServiceBrokerQueue`, `CRMQueue`) processed by message-driven beans:
+
+```mermaid
+flowchart LR
+    subgraph EJBContainer["Adventure Builder EJB Container (Slide 23)"]
+        direction LR
+        CW2["Consumer Website"] -->|"SOAP: OpcPurchaseOrderService"| PoEP["«SLSB» PoEndpointBean"]
+        CW2 -->|"SOAP: OpcOrderTrackingService"| OtEP["«SLSB» OtEndpointBean"]
+        OtEP -.->|"Java call"| ProcMgr["«SLSB» ProcessManagerBean"]
+        PoEP -->|"JMS"| WFQ["WorkFlowMgrQueue"]
+        WFQ -->|"JMS"| WFBean["«MDB» WorkFlowManagerBean"]
+        WFBean -->|"JMS"| OFQ["OrderFillerQueue"]
+        OFQ -->|"JMS"| OFBean["«MDB» OrderFillerBean"]
+        OFBean -->|"JMS"| WSBQ["WebServiceBrokerQueue"]
+        WSBQ -->|"JMS"| BRBean["«MDB» BrokerRequestorBean"]
+        WFBean -->|"JMS"| CRMQ["CRMQueue"]
+        CRMQ -->|"JMS"| CRMBean["«MDB» CRMBean"]
+        CRMBean -.->|"SMTP"| Inbox["Vacationer's Inbox"]
+        WFBean -.->|"Java call"| MgrBean["«entity» ManagerBean"]
+        WFBean -.->|"Java call"| POBean["«entity» PurchaseOrderBean"]
+        POBean -->|"jdbc"| OPCDB2[("Adventure OPC DB")]
+        BRBean -->|"SOAP"| Partners["Airline / Lodging / Activity Providers"]
+        Partners -->|"SOAP"| BSBean["«SLSB» BrokerServiceBean"]
+        BSBean -->|"JMS"| WFQ
+    end
+```
+
+- **Hybrid Connector Synthesis:** The system gracefully combines **synchronous SOAP call-return connectors** (for credit card checkout, tracking queries, and partner web services) with **asynchronous JMS message-driven queues** (for background booking orchestration and CRM notifications).
 
 ---
 
@@ -2481,16 +3000,16 @@ flowchart LR
 | **Overview** | Asynchronous communication paradigm where event announcers are decoupled from event handlers by an event broker. |
 | **Elements** | 1. **Component:** Any runtime element exposing at least one publish port or subscribe port.<br/>2. **Event Distributor Connector:** Specialized connector (e.g., Event Bus, Message Broker) exposing **announce roles** and **listen roles**. |
 | **Relations** | **Attachment Relation:** Associates component publish ports with distributor announce roles, and component subscribe ports with distributor listen roles. |
-| **Constraints** | A component may concurrently act as both a publisher and a subscriber by exposing ports of both types. |
+| **Constraints** | 1. **Publish ports are attached to announce roles; subscribe ports are attached to listen roles.**<br/>2. A component may concurrently act as both a publisher and a subscriber by exposing ports of both types. |
 | **Properties** | Catalog of announced and subscribed event types, event filtering predicates, and blocking/non-blocking delivery guarantees. |
-| **What It's For** | Broadcasting updates to an unknown, dynamic set of recipients; insulating event producers from consumer failures; foundation for GUI frameworks, IoT sensor networks, and stock feeds. |
+| **What It's For** | Broadcasting updates to an unknown, dynamic set of recipients; insulating event producers from consumer failures; **mailing lists, bulletin boards, social networks**, GUI frameworks, IoT sensor networks, and stock feeds. |
 
 ---
 
 ## 2.8 4. Repository & Shared Data Styles
 
 ### 2.8.1 Architectural Principles of Shared Data
-In the **Shared Data (Repository)** style:
+In the **Shared Data (Repository)** style (closely related to the **Data Model style** in Module views):
 - Multiple autonomous computational components communicate indirectly by reading from and writing to a **centralized persistent data store**.
 - Data accessor components do not hold direct references to one another; the shared repository serves as the universal mediation medium.
 
@@ -2601,10 +3120,10 @@ flowchart LR
 ---
 
 ### 2.10.2 The Triad of Allocation Styles
-The curriculum formalizes three foundational allocation styles:
+The curriculum formalizes three foundational allocation styles (Lecture 6, Slide 37):
 1. **Deployment Style:** Maps runtime C&C components and connectors onto the hardware and execution environments of the computing platform.
-2. **Install Style:** Maps software components and artifacts onto the file systems and directory structures of production, testing, or development environments.
-3. **Work Assignment Style:** Maps source code modules onto development personnel, teams, or external contracting organizations.
+2. **Install Style:** Maps software components and artifacts onto the file systems and directory structures of production, testing, development, or **configuration control** environments.
+3. **Work Assignment Style:** Maps source code modules onto development personnel, teams, or external contracting organizations, and **determines major communication channels between teams** (e.g., regular web meetings, wikis, email lists).
 
 ---
 
@@ -2614,22 +3133,41 @@ The curriculum formalizes three foundational allocation styles:
 | Element Category | Description & Concrete Constituents |
 | :--- | :--- |
 | **Software Elements** | Active runtime execution units, usually **processes and threads** derived from C&C views. Documented properties include CPU requirements, RAM footprints, disk bandwidth, and fault tolerance needs. |
-| **Environmental Elements** | Computing hardware nodes: physical servers, multiprocessors, storage arrays, virtual machines, hypervisors, network switches, routers, firewalls, and gateways. |
+| **Environmental Elements** | Computing hardware nodes and network fabric: physical servers, multiprocessors, storage arrays, virtual machines, hypervisors, network switches, routers, **bridges**, **bandwidth** links, firewalls, and gateways. |
 
 ### 2.11.2 Relations in the Deployment Style
-Slide 40 of Lecture 6 formalizes the three relations governing deployment views:
+Slide 40 of Lecture 6 formalizes the relations governing deployment views:
 1. **`allocated-to`:** Maps a software execution element directly onto the physical computing element where it resides and runs.
-2. **`migrates-to`:** Defines dynamic re-allocation where a software execution element moves entirely from one physical processor to another during runtime (e.g., failover migration, virtual machine live migration).
+2. **`migrates-to` / `execution migrates to`:** Defines dynamic re-allocation where a software execution element moves its live execution from one physical processor to another during runtime (e.g., failover migration, virtual machine live migration).
 3. **`copy-migrates-to`:** Similar to `migrates-to`, except that the software element spawns an active replica of itself onto the destination processor while retaining the original instance on the host processor (e.g., auto-scaling elasticity, cloud replica spawning).
 
 ### 2.11.3 Usages and Strategic Value of Deployment Views
 Deployment views allow engineers and stakeholders to:
-- Perform rigorous capacity planning and quantitative analysis of **performance**, **availability**, **network latency**, and **physical security**.
+- Perform rigorous capacity planning and quantitative analysis of **performance**, **availability**, **deployability**, **network latency**, and **physical security**.
 - Allow testers to design integration test suites based on real network topologies and firewall configurations.
 - Provide procurement and operations teams with precise hardware requirement specifications and cost estimations.
 
 ### 2.11.4 UML Deployment Diagrams
-UML represents physical hardware nodes as 3D rectangular cuboids (`«device»` or `«execution environment»`), connected by physical communication paths annotated with network protocols (e.g., HTTP, TCP/IP, Intranet, T1 line).
+UML represents physical hardware nodes as 3D rectangular cuboids (`«device»` or `«execution environment»`), connected by physical communication paths annotated with network protocols (e.g., HTTP, TCP/IP, `«internet»`, `«intranet»`, T1 line).
+
+#### Example: Deployment Structure in UML (Slide 39)
+```mermaid
+flowchart LR
+    subgraph ClientPC["«device» Internet user PC"]
+    end
+    subgraph AdminPC["«Win desktop» Admin user PC"]
+    end
+    subgraph AppSrv["«Win server» Application server"]
+        WebSphere["«execution environment» :WebSphere"]
+    end
+    subgraph DBSrv["«Linux server» Database server"]
+    end
+    ArtClient["«artifact» app-client.jar"] -.->|"«deploy»"| AdminPC
+    ArtEAR["«artifact» EnterpriseWebApp.ear"] -.->|"«deploy»"| AppSrv
+    ClientPC ---|"«internet» (* to 1)"| AppSrv
+    AdminPC ---|"«intranet» (1 to 1)"| AppSrv
+    AppSrv ---|"«intranet»"| DBSrv
+```
 
 #### Enterprise Case Study: Mainframe Deployment Architecture (Slide 42)
 Slide 42 of Lecture 6 documents a legacy enterprise deployment architecture featuring a central mainframe and partitioned network channels:
@@ -2670,7 +3208,7 @@ flowchart TD
 ```
 
 #### Enterprise Case Study: The Adventure Builder SOA Deployment Architecture (Slide 43)
-Slide 43 of Lecture 6 presents the multi-server hardware deployment view of the Adventure Builder travel system:
+Slide 43 of Lecture 6 presents an unlabelled multi-server deployment diagram with the diagnostic prompt: *"Question: What system does this diagram represent?"* (Answer: **Adventure Builder**, identifiable by `Adventure Catalog DB`, `Adventure OPC DB`, `OpcGF`, and the airline/lodging/activity/bank provider nodes):
 
 ```mermaid
 flowchart TD
@@ -2733,12 +3271,13 @@ flowchart TD
 ## 2.12 2. The Install Style
 
 ### 2.12.1 Architectural Principles and Elements
-The **Install Style** bridges software components and the physical storage media where they are packaged, deployed, and executed:
+The **Install Style** bridges software components and the physical storage media where they are packaged, configured, and deployed (Lecture 6, Slides 44–45):
 - **Software Elements:** C&C components, executable binaries, libraries, and packaged modules.
-- **Environmental Elements:** Configuration items within target file systems: folders, directory trees, configuration scripts, and packaged archives (`.ear`, `.war`, `.jar`).
+- **Environmental Elements:** Configuration items within target file systems organized by file role: **executed files**, **data files**, **log files**, **configuration files**, **scripts**, folders, directory trees, and packaged archives (`.ear`, `.war`, `.jar`).
 - **Relations:**
   - `allocated-to`: A software component is allocated to a configuration item or directory path.
-  - `containment`: One directory or packaged archive contains another file or configuration item in a hierarchical tree structure.
+  - `containment`: One directory or packaged archive contains another file or configuration item.
+- **Constraint (Slide 45):** **Files and folders are organized in a hierarchical tree structure** so engineers retain control/maintenance over versions, packaging, and configuration.
 
 ### 2.12.2 What the Install Style is For (Slide 46)
 Lecture 6 (Slide 46) defines six concrete uses for the install style:
@@ -2923,25 +3462,28 @@ Slide 49 of Lecture 6 defines the primary usages and strategic value of the work
 ---
 
 ### 2.13.3 Enterprise Case Study: NASA Earth Observing System (EOS)
-Slide 51 details the Work Assignment View for the **Science Data Processing Segment (SDPS)**:
+Slide 51 details the Work Assignment View (`ECS Element (Module)` $\to$ `Organizational Unit`) across all three segments (**SDPS**, **CSMS**, and **FOS**) of NASA's Earth Observing System (communication channels reflect the team coordination mechanisms noted on Slide 37):
 
 | Segment | Subsystem (Module) | Responsible Organizational Unit | Communication Channel |
 | :--- | :--- | :--- | :--- |
-| **SDPS (Science Data Processing Segment)** | Client Subsystem | **Science Team** | Bi-weekly science panel sync |
-| SDPS | Interoperability Subsystem | **Prime Contractor Team 1** | Daily standup & JIRA board |
-| SDPS | Ingest Subsystem | **Prime Contractor Team 2** | Shared repository PR reviews |
-| SDPS | Data Management Subsystem | **Data Team** | Technical architecture wiki |
-| SDPS | Data Processing Subsystem | **Data Team** | Technical architecture wiki |
-| SDPS | Data Server Subsystem | **Data Team** | Technical architecture wiki |
-| SDPS | Planning Subsystem | **Orbital Vehicle Team** | Systems telemetry reviews |
-| **CSMS (Communications & System Management)** | System Management Subsystem | **Infrastructure Team** | Weekly DevOps operations sync |
-| CSMS | Communications Subsystem | **Infrastructure Team** | Weekly DevOps operations sync |
-| CSMS | Internetworking Subsystem | **Infrastructure Team** | Weekly DevOps operations sync |
-| **FOS (Flight Operations Segment)** | Planning and Scheduling | **Orbital Vehicle Team** | Systems telemetry reviews |
-| FOS | Telemetry Subsystem | **Orbital Vehicle Team** | Systems telemetry reviews |
-| FOS | Commanding Subsystem | **Orbital Vehicle Team** | Systems telemetry reviews |
-| FOS | Resource Management | **Prime Contractor Team 3** | JIRA board & contract milestones |
-| FOS | User Interface Subsystem | **User Interface Team** | Sprint demo & UX reviews |
+| **SDPS (Science Data Processing Segment)** | Client | **Science team** | Bi-weekly science panel sync |
+| SDPS | Interoperability | **Prime contractor team 1** | Daily standup & JIRA board |
+| SDPS | Ingest | **Prime contractor team 2** | Shared repository PR reviews |
+| SDPS | Data Management | **Data team** | Technical architecture wiki |
+| SDPS | Data Processing | **Data team** | Technical architecture wiki |
+| SDPS | Data Server | **Data team** | Technical architecture wiki |
+| SDPS | Planning | **Orbital vehicle team** | Systems telemetry reviews |
+| **CSMS (Communications & System Management Segment)** | System Management | **Infrastructure team** | Weekly DevOps operations sync |
+| CSMS | Communications | **Infrastructure team** | Weekly DevOps operations sync |
+| CSMS | Internetworking | **Infrastructure team** | Weekly DevOps operations sync |
+| **FOS (Flight Operations Segment)** | Planning and Scheduling | **Orbital vehicle team** | Systems telemetry reviews |
+| FOS | Data Management | **Database team** | Schema review & change logs |
+| FOS | Command Management | **Orbital vehicle team** | Systems telemetry reviews |
+| FOS | Commanding | **Orbital vehicle team** | Systems telemetry reviews |
+| FOS | Resource Management | **Prime contractor team 3** | JIRA board & contract milestones |
+| FOS | Telemetry | **Orbital vehicle team** | Systems telemetry reviews |
+| FOS | User Interface | **User interface team** | Sprint demo & UX reviews |
+| FOS | Analysis | **Orbital vehicle team** | Systems telemetry reviews |
 
 ---
 
@@ -3002,6 +3544,13 @@ flowchart LR
 ---
 
 # Topic 3: Software Design Fundamentals and Issues
+
+> [!abstract] Learning Outcomes (Topic 3)
+> By the end of this topic, students should be able to:
+> 1. Understand fundamentals in software design.
+> 2. Understand other issues in software design.
+> 3. Apply the fundamentals while designing software.
+> 4. Consider relevant issues while designing software.
 
 ## 3.1 Bridging Software Architecture and Software Design
 
@@ -3131,13 +3680,12 @@ flowchart LR
 
 ### 3.3.1 SDLC Context Walkthrough: The i-learn Lifecycle
 
-In the context of **i-learn**, the end-to-end SDLC workflow connects preliminary analysis to design and construction:
-1. **Preliminary Discovery:** Conduct a feasibility study and interview users (lecturers, students, administrators) to capture real needs.
-2. **Input Requirements:** Gather and formalize the functional and non-functional requirements that need to be computerised.
-3. **Structural & Object Design:** Design the UML class diagrams and related behavioral/architectural diagrams.
-4. **Code Transformation:** Transform each designed class into corresponding source code modules.
-5. **Database Construction:** Build the relational/persistent database schema to capture student, course, and telemetry records.
-6. **Testing & Maintenance:** Test the integrated system thoroughly and maintain it through phased rollout until full release.
+In the context of **i-learn**, after conducting a feasibility study and interviewing users (lecturers, students, administrators) to capture their needs, the development lifecycle proceeds as a **5-stage cyclical feedback loop** (Lecture 7, Slide 14):
+1. **Input requirements need to be computerised** (Analysis).
+2. **Design the class diagram and other related diagrams** (Design).
+3. **Transform each class into corresponding source code** (Implementation).
+4. **Build the database to capture the records** (Implementation).
+5. **Test system and maintain until it is fully released** (Testing & Maintenance $\to$ feeds back into future requirement iterations).
 
 ---
 
@@ -3253,7 +3801,16 @@ mindmap
 > Effective abstraction is not merely a syntax feature—it is a core modeling skill that designers must practice continuously. Too little abstraction exposes messy implementation details; too much premature abstraction creates unnecessary indirection.
 
 #### Real-World Abstraction Example: Furniture Domain
-When organizing a house, the high-level abstraction **`Furniture`** groups distinct domain categories without worrying about screw sizes or wood grain: `Wardrobes`, `Kitchen Cabinet`, `Living Room Set`, `Bedroom Set`, and `Dining Set`. Zooming into `Living Room Set` reveals sub-objects (`sofas`, `side table`, `coffee table`, `utility rack`), and zooming further into `sofas` reveals design varieties—allowing designers to reason systematically by grouping objects at each level of abstraction.
+When organizing a house, the high-level abstraction **`Furniture`** groups distinct domain categories without worrying about screw sizes or wood grain: `Wardrobes`, `kitchen cabinet`, `living room set`, `bedroom set`, and `dining set`. Zooming into `living room set` reveals sub-objects (`sofas`, `side table`, `coffee table`, `utility rack`), and zooming further into `sofas` reveals design varieties—allowing designers to reason systematically by grouping objects at each level of abstraction:
+
+```mermaid
+flowchart TD
+    Furn(("Furniture")) --> W(["Wardrobes"])
+    Furn --> LR(["living room set"])
+    Furn --> BR(["bedroom set"])
+    Furn --> DR(["dining set"])
+    Furn --> KC(["kitchen cabinet"])
+```
 
 #### Case Study: Abstraction for Car Rental Service (CRS)
 In object-oriented analysis and design, candidate objects are identified as **nouns** in the problem domain:
@@ -3577,7 +4134,7 @@ Consider building **Grabby MIS**, an enterprise platform uniting three major sub
 - **Human Resource System (HRS):** A *new* subsystem to be developed.
 - **Account Management System (AMS):** A *new* subsystem to be developed.
 
-Decomposition proceeds hierarchically from whole system $\to$ subsystems $\to$ modules/packages:
+Decomposition proceeds hierarchically from whole system $\to$ subsystems (`HRS`, `CRS`, `AMS`) $\to$ **further decomposing each subsystem into 3 modules/packages** (Lecture 8, Slide 3 shows `CRS` decomposed into `Client`, `Transaction`, and `Vehicle`):
 
 ```mermaid
 flowchart TD
@@ -3640,7 +4197,32 @@ flowchart TB
 1. **Sufficiency & Completeness:**
    - A good design captures an accurate abstraction of the real-world problem to be solved by a computerised system.
    - It does **not** mean including every conceivable real-world attribute; rather, the modeled data must be **sufficient** to satisfy the scope of the business logic and rules.
-   - **CRS Example (Sufficiency):** If the `carType` attribute in class `Car` sufficiently stores a descriptive string such as `"SUV-Chevrolet Captiva AWD 2.0 Diesel"`, then creating a dedicated subclass `SuvCar` (with `numOfSeat`, `engineType`, `driveSystem`) is **unnecessary** and over-engineers the hierarchy.
+   - **CRS Example (Sufficiency, Lecture 8, Slide 10):** If the `carType` attribute in class `Car` sufficiently stores a descriptive string such as `"SUV-Chevrolet Captiva AWD 2.0 Diesel"`, then creating a dedicated subclass `SuvCar` (with `numOfSeat`, `engineType`, `driveSystem`) is **unnecessary** (crossed out in the design) and over-engineers the hierarchy:
+
+```mermaid
+classDiagram
+    class Car {
+        +carRegNo
+        +carType
+        +rentRate
+    }
+    class NormalCar {
+        +numOfDoors
+    }
+    class SuvCar_Eliminated {
+        <<Eliminated / Redundant>>
+        +numOfSeat
+        +engineType
+        +driveSystem
+    }
+    class MpvCar {
+        +numOfSeat
+        +typeOfDoors
+    }
+    Car <|-- NormalCar
+    Car <|.. SuvCar_Eliminated : "Unnecessary (covered by carType)"
+    Car <|-- MpvCar
+```
 
 2. **Primitiveness:**
    - Primitiveness ensures that **no redundant derived attribute** is persisted unnecessarily in the physical database when its value can be computed from existing primitive attributes.
@@ -3752,7 +4334,7 @@ flowchart TB
 
 | Domain | Representative Distributed Systems |
 | :--- | :--- |
-| **1. Information Society** | Search engines (Google), Wikipedia, Web portals, Cloud services, MySejahtera, MyDigitalID |
+| **1. Information Society** | Search engines (Google), Wikipedia, Websites, Cloud services, MySejahtera, MyDigitalID |
 | **2. Education** | E-learning platforms, MOOCs (Massive Open Online Courses), Virtual learning environments |
 | **3. Environmental Management** | Sensor networks monitoring earthquakes, floods, and tsunamis (e.g., NASA's Earth Observing System) |
 | **4. Finance & Commerce** | Online banking, Amazon, eBay, PayPal |
@@ -3791,17 +4373,63 @@ flowchart LR
 
 ### 3.9.1 Representing Concurrency: UML Activity Diagrams and Runtime Views
 
-Architects answer two fundamental questions when designing concurrency:
+Architects answer two fundamental questions when designing concurrency (Lecture 9, Slides 7–8):
 
 1. **What UML notation represents concurrency among objects?**
-   - **UML Activity Diagrams** use a **fork node** (depicted as a thick synchronization bar) to split a single control flow into multiple **concurrent flows of actions**, and a join/merge structure to reconverge downstream results.
-   - *Adventure Builder Order Processing Example:* After `Receive order`, `Verify credit card` and `Check balance` run; if `[sufficient balance]`, `Fill order` enters a **fork node** that concurrently dispatches `Process activity order`, `Process lodging order`, and `Process airline order` across three external provider swimlanes (`Activity Supplier`, `Lodging Provider`, `Airline Provider`), whose invoices converge back into `Update order status` $\to$ `Notify customer of success`.
+   - **UML Activity Diagrams** use a **fork node** (depicted as a thick synchronization bar) to split a single control flow into multiple **concurrent flows of actions**, and a **Merge node (does not synchronize)** to reconverge downstream invoice receipts.
+   - *Figure 8.7 — Adventure Builder Order Processing Example (Slide 7):* Across six activity partitions (`Consumer Web Site`, `Order Processing Center`, `Bank`, `Activity Supplier`, `Lodging Provider`, `Airline Provider`): `Receive order` $\to$ `Verify credit card` $\to$ `Check balance` $\to$ decision: if `[insufficient balance]`, `Notify customer of failure` $\to$ Final node; if `[sufficient balance]`, `Fill order` enters a **Fork node** dispatching three concurrent supplier orders (`Process activity order` $\to$ `Send activity invoice`, `Process lodging order` $\to$ `Send lodging invoice`, `Process airline order` $\to$ `Send airline invoice`). Each invoice is received by `Receive ... invoice` accept-event actions, passes through a **Merge node (does not synchronize)** $\to$ `Update order status` $\to$ decision (`[order failed]` $\to$ `Notify customer of failure` vs. `[order complete]` $\to$ `Notify customer of success`) $\to$ Final node.
+
+```mermaid
+flowchart TD
+    subgraph AdvAct["Figure 8.7: Adventure Builder Concurrency Activity Diagram (Slide 7)"]
+        direction TB
+        Init((Initial)) --> RO["[Consumer Web Site] Receive order"]
+        RO --> VCC["[Order Processing Center] Verify credit card"]
+        VCC --> CB["[Bank] Check balance"]
+        CB --> D1{"Balance?"}
+        D1 -->|"[insufficient balance]"| NCF["Notify customer of failure"]
+        NCF --> EndNode(((Final)))
+        D1 -->|"[sufficient balance]"| FO["Fill order"]
+        FO --> ForkBar["=== Fork Node ==="]
+        ForkBar --> PAO["[Activity Supplier] Process activity order"] --> SAI["Send activity invoice"] --> RAI["Receive activity invoice"]
+        ForkBar --> PLO["[Lodging Provider] Process lodging order"] --> SLI["Send lodging invoice"] --> RLI["Receive lodging invoice"]
+        ForkBar --> PArO["[Airline Provider] Process airline order"] --> SArI["Send airline invoice"] --> RArI["Receive airline invoice"]
+        RAI --> MergeNode{"Merge Node (does not synchronize)"}
+        RLI --> MergeNode
+        RArI --> MergeNode
+        MergeNode --> UOS["Update order status"]
+        UOS --> D2{"Status?"}
+        D2 -->|"[order failed]"| NCF
+        D2 -->|"[order complete]"| NCS["Notify customer of success"] --> EndNode
+    end
+```
+
 2. **Which architectural structure designs concurrency or shows a runtime view?**
-   - The **Component-and-Connector (C&C) structure/view** models runtime concurrency—depicting concurrent client instances (`Client Teller 1..N`), asynchronous Publish-Subscribe buses, synchronous Request/Reply connectors to `Account Server-Main` and `Account Server-Backup`, and concurrent database access to `Account Database`.
+   - The **Component-and-Connector (C&C) structure/view** models runtime concurrency (Slide 8): concurrent client instances (`Client Teller 1..N`) attached to a `Publish-Subscribe` connector and `Client-Server Request/Reply` connectors to `Account Server-Main` and `Account Server-Backup`, both linked via `Database Access` connectors to `Account Database`, alongside an `Administrative` (`Database Application`) component also connected via `Database Access` to `Account Database`.
+
+```mermaid
+flowchart TD
+    subgraph RuntimeCC["Runtime Concurrency C&C View (Lecture 9, Slide 8)"]
+        direction TB
+        PubSub["Publish-Subscribe Connector"]
+        Tellers["Client Teller 1..N (Client)"]
+        SrvMain["Account Server-Main (Server)"]
+        SrvBak["Account Server-Backup (Server)"]
+        AccDB[("Account Database (Database)")]
+        AdminApp["Administrative (Database Application)"]
+
+        PubSub ---|"Attachment"| Tellers
+        Tellers -.->|"Client-Server Request/Reply"| SrvMain
+        Tellers -.->|"Client-Server Request/Reply"| SrvBak
+        SrvMain ---|"Database Access"| AccDB
+        SrvBak ---|"Database Access"| AccDB
+        AccDB ---|"Database Access"| AdminApp
+    end
+```
 
 ### 3.9.2 Concurrency Case Study: CRS Online Reservation and Time Constraints
 
-A customer reserves, confirms, and pays for a car rental online. This concurrent transaction involves three objects:
+A customer reserves, confirms, and pays for a car rental online **by making the payment using a credit card**. This concurrent transaction involves three objects:
 - **Active object:** `:Customer` (initiates its own control thread)
 - **Passive objects:** `:Rental` and `:Payment`
 
@@ -3862,8 +4490,8 @@ stateDiagram-v2
 
 ### 3.11.1 Component Taxonomy and Strategic Value
 
-> [!info] Definition: Component
-> A **component** is a modular, catalogued, and easily replaceable implementation construct (e.g., Java libraries, JavaBeans) that exposes a formal **interface** to communicate with other applications or subsystems.
+> [!info] Definition: Component (Lecture 9, Slide 16)
+> A **component** is a modular, catalogued, and easily replaceable implementation construct (e.g., Java libraries, JavaBeans) that exposes a formal **interface** to communicate with other applications or subsystems. A **subsystem** itself can be considered a component because it has an interface to communicate and integrate with other subsystems or components. (By analogy to a **library**, reusable programs are catalogued and categorized like books so engineers can locate and reuse them easily.)
 
 | Component Acquisition Strategy | Description & Examples |
 | :--- | :--- |
@@ -3900,7 +4528,7 @@ Because components execute as OS **processes**, designers must distinguish logic
 | Execution Model | Logical & Physical Mapping | Timing Suitability & Real-World Examples |
 | :--- | :--- | :--- |
 | **Passive Objects / Sequential** | Run on the **same logical processor** on the **same physical processor**. | Strictly sequential, non-concurrent execution. |
-| **Multiple Concurrent Processes (Single CPU)** | Implemented on **different logical processors** sharing the **same physical processor** via multitasking time-slicing. | Suitable when **no strict time constraint** applies (e.g., Windows multitasking shown in Task Manager); strict deadlines require a **scheduler program**. |
+| **Multiple Concurrent Processes (Single CPU)** | Implemented on **different logical processors** sharing the **same physical processor** via multitasking time-slicing. | Suitable when **no strict time constraint** applies (e.g., **Windows XP** / Windows multi-tasking OS shown in Task Manager: `Apps` + `Background processes`); strict deadlines require a **scheduler program**. |
 | **Multi-Processor Environment** | Each task executes on **different physical processors** concurrently. | Essential for **real-time systems** that cannot tolerate execution-time deadline lapses (e.g., **flight radar systems**). |
 
 ---
@@ -3938,7 +4566,7 @@ Human–computer interaction follows a **dialogue metaphor**:
 | **1. Consistency** | Standardize commands, formats, layouts, color codes, button labels, and button locations across the entire UI. | If one form places `Add`, `Edit`, `Delete`, `Find` buttons at the bottom, all other data-entry forms must mirror that exact layout and placement. |
 | **2. Appropriate User Support** | Provide contextual help messages, error-recovery advice, linked help levels, hover **tooltips**, and **status bar** messages. | Microsoft Word status bar indicators and toolbar icon tooltips. |
 | **3. Adequate Feedback from System** | Confirm every user dialogue action or direct manipulation promptly. | Clicking `OK` produces immediate confirmation and advances cleanly to the next workflow event. |
-| **4. Minimal User Input** | Minimize typing to prevent data-entry errors by using lookup codes, dropdown selections, editable pre-filled fields, and sensible defaults. | Returning X-Rent members enter only their **membership number** rather than retyping full personal details. |
+| **4. Minimal User Input** | Minimize typing to prevent data-entry errors by using lookup codes, dropdown selections, **allowing users to edit values already entered if there is an error**, and sensible defaults. | Returning X-Rent members enter only their **membership number** rather than retyping full personal details. |
 
 ---
 
@@ -3986,6 +4614,15 @@ Because database storage is finite and costly, designers must evaluate the trade
 ---
 
 # Topic 4: Software Quality Analysis and Evaluation
+
+> [!abstract] Learning Outcomes & Framing (Topic 4, Lecture 10 Slides 3–4)
+> By the end of this topic, students should be able to:
+> 1. Identify quality attributes of software design.
+> 2. Choose suitable evaluation techniques for a software design.
+> 3. Apply good interface practices in design (Humanising HCI).
+> 4. Perform quantitative measures for software design (LOC, Function Points, Cyclomatic Complexity).
+>
+> *Guiding Reflection:* *"In your opinion, what is software quality?"*
 
 ## 4.1 Software Quality, Quality Attributes, and Quality Models
 
@@ -4095,22 +4732,50 @@ Software inspections verify two complementary artifact classes:
 
 ```mermaid
 flowchart LR
-    IN["Inputs:<br/>Work Product & Resources<br/>(Procedures, Tools, Schedule, Training)"] --> P["1: Planning<br/>(Select Inspection Team)"]
+    IN["Inputs:<br/>Work Product & Resources<br/>(Procedures, Tools, Schedule & Staff Time, Training)"] --> P["1: Planning<br/>(Select Inspection Team)"]
     P --> O["2: Overview Meeting<br/>(Present Background Info)"]
-    O --> PR["3: Preparation<br/>(Identify Potential Defects)"]
+    P -.->|"Optional bypass"| PR["3: Preparation<br/>(Identify Potential Defects)"]
+    O --> PR
     PR --> IM["4: Inspection Meeting<br/>(Find & Record Defects)"]
     IM --> TH["Third Hour<br/>(Open Issues / Solutions)"]
     IM --> RW["5: Rework<br/>(Fix Defects)"]
     TH --> RW
     RW --> FU["6: Follow-Up<br/>(Verify Fixes)"]
-    FU -.->|"Unresolved defects -> repeat"| P
+    FU -.->|"Rework needed"| RW
+    RW -.->|"Major defects -> re-plan"| P
     FU --> OUT["Outputs:<br/>Improved Work Product &<br/>By-Products (Defects, Metrics)"]
 ```
 
-#### Example Inspection Log Form (Team DT1 — WCMS-HLD-1-03)
-During inspection, defects and reviewer preparation metrics are recorded systematically on an **Inspection Log Form** (e.g., Moderator: M. Python, Owner: M. Bean, Product Size: 15 pages, Meeting Time: 30 min):
-- **Engineer Preparation Data:** Tracks Major/Minor defects found, size reviewed (15 pages), preparation time (60–75 min), and inspection rate ($12$–$15\text{ pages/hr}$; average $13.5\text{ pages/hr}$).
-- **Defect Data Log:** Records numbered defect IDs and exact findings (e.g., `1.01: TBD indicates incomplete specification`, `UCD: Missing use case for adding resources to courses`, `SD 4.3: Message to list students incorrectly passed to instance of Student`, `SD 4.23/4.24: Sequence diagram describes interaction not defined in requirements`), tallying common defects ($6$) and unique defects per inspector.
+#### Example Inspection Log Form (Team DT1 — WCMS-HLD-1-03, Lecture 10 Slide 17)
+During inspection, defects and reviewer preparation metrics are recorded systematically on an **Inspection Log Form** (`Date: 14 March 2003`, `Cycle: 1`, `Part/Level: WCMS-HLD-1-03`, `Moderator: M. Python`, `Owner: M. Bean`, `Product Size: 15 pages`, `Meeting Time: 30 min`):
+
+- **Engineer Preparation Data:**
+
+| Engineer | Major Defects | Minor Defects | Size (Size Units) | Time (minutes) | Rate (Size Units/hr) | Est. Yield |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **J.B.** | 8 | 2 | 15 pages | 60 minutes | 15 pages/hr | — |
+| **R.M.** | 9 | 4 | 15 pages | 75 minutes | 12 pages/hr | — |
+| **Totals / Avg** | — | — | — | **67.5 minutes** | **13.5 pages/hr** | — |
+
+- **Complete Defect Data Log (All 11 Logged Defects):**
+
+| No. | Defect Description | J.B. | R.M. |
+| :--- | :--- | :---: | :---: |
+| **1.01** | `TBD` indicates incomplete specification | 1 | 1 |
+| **UCD** | Missing use case for adding resources to courses | 1 | 1 |
+| **UCD** | Extra use case `"Check Enrolment"` | — | 1 |
+| **UCD** | Term course used inconsistently | 1 | — |
+| **SD 4.3** | Message to list students incorrectly passed to instance of `Student` | 1 | 1 |
+| **SD 4.10** | Name does not match UCD | 1 | 1 |
+| **SD 4.11** | Message to list courses incorrectly passed to instance of `Course` | 1 | 1 |
+| **SD 4.14/4.15** | Message to add assessment item used inconsistently | — | 1 |
+| **SD4.23** | Sequence diagram describes interaction not defined in requirements — no corresponding use case | 1 | 1 |
+| **SD4.24** | Sequence diagram describes interaction not defined in requirements — no corresponding use case | 1 | 1 |
+| **SD4.25** | Missing alternate for check weighting | 1 | 1 |
+| **Totals** | *(Major defects tallied per inspector)* | **8** | **9** |
+| **Unique Defects** | *(Defects caught by only one inspector)* | **2** | **3** |
+
+- **Inspection Summary:** `Product Size: 15 pages`, `Total Defects for J.B: 8`, `Total Defects for R.M: 9`, `Common Defects: 6`, `Meeting Time: 30 min` (remaining summary ratios such as `Est. Total Defects`, `Total Number Found`, `Number Left`, `Total Insp. Hours`, `Overall Rate`, `Major Defects/Total`, `Defects/Size Unit`, and `Defects/Hour` are computed after follow-up).
 
 ### 4.3.3 Software Walkthroughs and Case Study
 
@@ -4123,14 +4788,14 @@ During inspection, defects and reviewer preparation metrics are recorded systema
 | **Code Walkthrough** | Logic errors, syntax mistakes, and potential security vulnerabilities in source code. |
 | **Test Plan Walkthrough** | Comprehensiveness and effectiveness of planned testing activities. |
 
-#### Case Study: E-Commerce Checkout Platform Walkthrough
-- **Scenario:** A development team conducts a walkthrough of the **test plan** for a new e-commerce checkout workflow (shipping form and order summary).
+#### Case Study: E-Commerce Checkout Platform Walkthrough (Lecture 10, Slides 20–21)
+- **Scenario:** A development team conducts a walkthrough of the **test plan** for a new e-commerce checkout process—covering `1. SHIPPING` (First Name, Last Name, Postal Code, Address Line 1/2, Municipality, Province/Territory, Country/Region, Delivery Method [Standard FREE / Express], Shipping Phone, Email), `SUMMARY` (Subtotal, Shipping & Handling, Taxes, Total), and `IN YOUR CART (1)`.
 - **Walkthrough Findings:**
   1. Missing test cases for edge cases (such as invalid payment methods).
   2. Unclear acceptance criteria for successful checkout.
   3. Potential security vulnerabilities in the payment gateway integration.
 - **Outcomes:** The test plan is revised before coding begins, defects are resolved early, and confidence in the checkout flow increases.
-- **Walkthrough Classification:** **Test plan walkthrough**.
+- **Self-Check Question (Slide 21):** *"What is the type of software walkthroughs for this case study?"* $\to$ **Test plan walkthrough**.
 
 ---
 
@@ -4278,10 +4943,10 @@ flowchart LR
 #### Micro-Behaviours, Microcopy, and Heuristic Alignment
 
 Subtle **micro-behaviours** connect humane interaction directly to Jakob Nielsen's usability heuristics:
-1. **Tone of voice in microcopy** $\longrightarrow$ *Match between system and the real world* (e.g., Grab's reassuring message *"Pemandu anda akan tiba dalam 2 minit"*; Shopee/Lazada updates *"Penjual sedang menyediakan pesanan anda"* and empathetic recovery *"Maaf, penghantaran anda lewat"* with recovery options, contrasted against intrusive promotional popups).
-2. **Timing & pacing** $\longrightarrow$ *Visibility of system status* (e.g., live driver location and step-by-step parcel tracking milestones).
+1. **Tone of voice in microcopy** $\longrightarrow$ *Match between system and the real world* (e.g., Grab's reassuring message *"Pemandu anda akan tiba dalam 2 minit"*; Shopee/Lazada updates *"Penjual sedang menyediakan pesanan anda"* and empathetic recovery *"Maaf, penghantaran anda lewat"* with recovery options, contrasted against intrusive **TikTok Shop** VIP popups such as *"You've been selected to join VIP ... Diskaun 25%"*).
+2. **Timing & pacing** $\longrightarrow$ *Visibility of system status* (e.g., live driver location and **Shopee / SPX Express** step-by-step parcel tracking milestones `Ordered → Paid → Shipped → Delivered` with exact timestamps).
 3. **Acknowledgement** $\longrightarrow$ *Visibility of system status* (confirming user actions immediately).
-4. **Repair paths** $\longrightarrow$ *User control and freedom* (letting users undo, edit, or recover gracefully—e.g., *"Microcopy that cares"* inline form validation such as *"Please enter a valid email"* and *"Please include at least one number"* rather than dead-end error pages).
+4. **Repair paths** $\longrightarrow$ *User control and freedom* (letting users undo, edit, or recover gracefully—e.g., *"Microcopy that cares"* inline form validation pairing password helper guidance *"Passwords must contain at least one number and be at least 8 characters long."* with specific inline alerts *"Please enter a valid email."* and *"Please include at least one number."* rather than dead-end **Google `500. That's an error.`** pages).
 
 ---
 
@@ -4314,7 +4979,7 @@ Hofstede's six cultural dimensions—**Power Distance**, **Individualism vs. Col
 | **Maximalism** | Taobao | Information-rich layout; multiple offers and choices; prominent ratings, reviews, and social proof; visible promotional and shopping cues. |
 
 #### 4.6.3.3 Rituals & Seasonality and Language & Honorifics
-- **Rituals & Seasonality:** Interfaces adapt to cultural seasons and annual events (e.g., Shopee *12.12 Birthday Sale*, Grab *Penjimatan Perayaan / Ramadan* campaigns).
+- **Rituals & Seasonality:** Interfaces adapt to cultural seasons and annual events (e.g., Shopee *12.12 Birthday Sale*, Grab *Penjimatan Perayaan / Ramadan / Merdeka* campaigns).
 - **Language & Honorifics:** Supporting local languages (e.g., `Bahasa` / `English` toggles) and culturally respectful modes of address (such as formal Malaysian honorifics `YM. Dato'/Dr./Tuan/Puan`) builds immediate regional respect and trust.
 
 ---
@@ -4475,12 +5140,13 @@ Proposed by **Allan Albrecht (1981)** at IBM, **Function Points (FP)** measure s
 
 ```mermaid
 flowchart LR
-    S1["1: Count Business Functions<br/>Across 5 FP Components<br/>(EI, EO, EQ, ILF, EIF)"] --> S2["2: Apply Complexity Factors<br/>Rate Low/Average/High via RET, DET, FUR<br/>-> Sum into Unadjusted FP (UFP)"]
+    S1["1: Count Business Functions<br/>Across 5 FP Components<br/>(EI, EO, EQ, ILF, EIF)"] --> S2["2: Apply Complexity Factors<br/>Rate Low/Average/High via RET, DET, FUR<br/>Multiplier range 0..15 -> Sum into UFP"]
     S2 --> S3["3: Compute Influence Multiplier (VAF)<br/>Based on 14 General Characteristics<br/>(Range: 0.65 to 1.35)"]
-    S3 --> S4["4: Calculate Final FP<br/>FP = UFP x VAF<br/>-> Estimate effort, time & cost"]
+    S3 --> S4["4: Calculate Final FP<br/>FP = UFP x VAF<br/>-> Used in comparative estimates"]
 ```
 
-#### The Five Function Point Components (Derived from System Documents & Prototypes)
+#### The Five Function Point Components (Derived from System Documents & Prototypes, Slide 19)
+Producing a **system document** at each SDLC stage is an essential discipline so FP values can be derived from it, while a **prototype** eases estimation via user interfaces or forms:
 
 ```mermaid
 flowchart LR
@@ -4503,9 +5169,14 @@ Each of the five components is rated **Low**, **Average**, or **High** using thr
 - **DET (Data Element Types):** A unique, non-recursive user-recognisable field (e.g., text fields in a form).
 - **FUR (Files Updated or Referenced):** Combined number of ILFs and EIFs accessed by a transaction.
 
-> [!note] Factor Pairing Rule
+> [!note] Factor Pairing & Weight-Table Splitting Rules (Slide 18)
 > - **EI, EO, and EQ** complexity rankings are determined by **FUR** and **DET**.
 > - **ILF and EIF** complexity rankings are determined by **RET** and **DET**.
+> - **Table Splitting Rule:** Weights can be applied for `EI`, `EO`, and `EQ`; however, **if the weights are different, then the values should be split into different tables**.
+
+#### Who Calculates Function Points? (Lecture 12, Slide 20)
+- **Experienced Software Managers or Project Leaders** handle Function Point calculation and **determine the weights**.
+- Because **the weight for each factor in FP calculation may vary across different software development projects**, determining those weights requires experienced managerial judgment.
 
 ---
 
@@ -4584,7 +5255,7 @@ The **Value Adjustment Factor (VAF)** and final **Function Points (FP)** formula
 
 $$\text{VAF} = 0.65 + \left[ \frac{\sum_{i=1}^{14} C_i}{100} \right], \qquad \text{FP} = \text{UFP} \times \text{VAF}$$
 
-where $C_i \in \{0,1,2,3,4,5\}$ is the rating for characteristic $i$ (yielding $\text{VAF} \in [0.65, 1.35]$). Assuming the sum of all 14 rated characteristics is $\sum_{i=1}^{14} C_i = 40$:
+where $C_i \in \{0,1,2,3,4,5\}$ is the rating for characteristic $i$ (yielding $\text{VAF} \in [0.65, 1.35]$). *(Note: The details of how to rate the 14 characteristics are outside the scope of this course.)* Assuming the sum of all 14 rated characteristics is $\sum_{i=1}^{14} C_i = 40$:
 
 $$\text{VAF} = 0.65 + \frac{40}{100} = 1.05$$
 $$\text{FP} = 25 \times 1.05 = 26.25$$
@@ -4592,14 +5263,14 @@ $$\text{FP} = 25 \times 1.05 = 26.25$$
 #### Step 6: Effort, Schedule, and Cost Estimation Example
 
 Given **26.25 FPs** for the Contact Details form and its supporting components:
-- Assume 26.25 FPs corresponds to $26.25\%$ of a software engineer's daily effort (where 1 workday = $8\text{ hours} = 100\%$ effort).
+- Assume 26.25 FPs corresponds to **$26.25\%$ of a software engineer's daily effort to design, code the programs, and install the system** (where 1 workday = $8\text{ hours} = 100\%$ effort).
 - **Estimated Time:**
   $$\text{Time} = \frac{8}{100} \times 26.25 = 2.1\text{ hours} \quad (\text{at least } 2\text{ hours})$$
 - **Estimated Cost** (assuming salary $\text{RM } 100 / \text{day} = \text{RM } 12.50 / \text{hour}$):
   $$\text{Cost} = \text{RM } 12.50 \times 2.1\text{ hours} = \text{RM } 26.25$$
 
 #### Practical Uses, Pros, and Cons of Function Points
-- **IDE Impact:** Advanced drag-and-drop GUI IDEs reduce UI coding effort, shifting effort proportionally toward backend coding and testing.
+- **IDE Impact on Effort & Ratings (Slides 31–32):** Other project factors—such as **how much IDEs can support the tasks**—also affect the rating of the 14 characteristics; advanced drag-and-drop GUI IDEs reduce UI coding effort, shifting effort proportionally toward backend coding and testing.
 - **Schedule Diagnostic:** Because FP provides an objective delivery baseline, failing to deliver within the FP-estimated schedule indirectly signals underlying design or implementation flaws (which inflate debugging, testing, effort, and cost).
 - **Advantages over LOC:** Design-time availability (before code exists), technology/language independence, and suitability as a benchmark for quality and cost estimation.
 - **Standardization Nuances:** While Longstreet (2008) incorporates non-functional requirements via VAF, other variants count functional requirements only; ISO/IEC defines general FP concepts without endorsing a single proprietary variant (Moore, 2006), while **IFPUG** (International Function Point Users' Group) serves as the *de facto* industry standard.
@@ -4658,7 +5329,7 @@ where:
 - $e$ = number of edges in $G$
 - $n$ = number of nodes in $G$
 
-#### Worked Example 1: setCust() Method
+#### Worked Example 1: setCust() Method (Slides 43–44)
 Pseudocode for `setCust()`:
 ```text
 Do While (Vector not Empty)
@@ -4668,12 +5339,28 @@ Do While (Vector not Empty)
     End
 End
 ```
+
+```mermaid
+flowchart TD
+    N1(("Do While (Vector not Empty)")) -->|"True"| N2(("Do If (custID not Exist)"))
+    N1 -->|"False (Loop Exit)"| N6(("End (Exit)"))
+    N2 -->|"Then"| N3(("Add record"))
+    N2 -->|"Else"| N4(("Prompt: Record already exists"))
+    N3 --> N5(("End (If)"))
+    N4 --> N5
+    N5 -->|"Next Iteration"| N1
+```
+
+- **Connected Components:** `1 part` ($p = 1$).
 - **Edges ($e$):** `7`
 - **Nodes ($n$):** `6`
 - **Calculation:**
   $$V(G) = 7 - 6 + 2 = 3$$
+- **Interpretation:** Based on $V(G) = 3$, engineers can determine whether method `setCust()` is a complex program or not (here $V(G) = 3 \le 10$, indicating simple, low-risk logic).
 
-#### Worked Example 2: procedure XYZ (Nested Conditionals)
+#### Exercise 1 (Worked Solution): procedure XYZ — Nested Conditionals (Slides 42 & 45)
+Notice how nested conditionals in source code map hierarchically onto the **`If-Then-Else`** basic control construct (Slide 42): the outer `if A > 15` (`nodes 2, 3, 9, 10`) forms an outer `If-Then-Else` diamond whose true branch embeds the inner `if B < 10` (`nodes 3, 4, 6, 7`):
+
 ```pascal
 procedure XYZ is
     A, B, C: INTEGER;
@@ -4703,12 +5390,11 @@ flowchart TD
     N7 --> N10((10))
     N9 --> N10
 ```
-- **Edges ($e$):** `9`
-- **Nodes ($n$):** `8` (`1, 2, 3, 4, 6, 7, 9, 10`)
-- **Calculation:**
+- **Given:** Number of edges $e = 9$, number of nodes $n = 8$ (`1, 2, 3, 4, 6, 7, 9, 10`).
+- **Exercise Calculation:**
   $$V(G) = 9 - 8 + 2 = 3$$
 
-#### Worked Example 3: f1(int x, int y) (Euclid-style Loop and Conditional)
+#### Exercise 2 (Worked Solution): f1(int x, int y) — Euclid-Style Loop and Conditional (Slide 46)
 ```c
 int f1(int x, int y) {
     while (x != y) {      // Node 1
@@ -4731,9 +5417,8 @@ flowchart TD
     N4 --> N5
     N5 --> N1
 ```
-- **Edges ($e$):** `7`
-- **Nodes ($n$):** `6`
-- **Calculation:**
+- **Given:** Number of edges $e = 7$, number of nodes $n = 6$.
+- **Exercise Calculation:**
   $$V(G) = 7 - 6 + 2 = 3$$
 
 ### 4.9.3 Interpreting Cyclomatic Complexity: Ratings and Testing Implications
@@ -4769,7 +5454,7 @@ where $P_e$ is the weighted count of **predicate nodes** in flow graph $G$, coun
 
 ## 4.10 Object-Oriented Complexity Metrics (Pezzè & Young, 2008)
 
-To evaluate structural complexity in object-oriented designs and programs, Pezzè and Young (2008) catalog six class-level metrics (originally from the Chidamber & Kemerer suite):
+To evaluate structural complexity in **structured or object-oriented programs**, Pezzè and Young (2008) catalog six additional complexity metrics (from the Chidamber & Kemerer suite):
 
 | Acronym | Metric Name | Operational Definition |
 | :--- | :--- | :--- |
@@ -4779,3 +5464,876 @@ To evaluate structural complexity in object-oriented designs and programs, Pezz�
 | **RFC** | Response for a Class | Number of methods that can potentially execute in response to a message sent to an object of the class. |
 | **CBO** | Coupling Between Object Classes | Number of external classes to which a given class has coupling relationships. |
 | **LCOM** | Lack of Cohesion in Methods | Number of method pairs with disjoint sets of accessed instance variables (measuring low internal cohesion). |
+
+
+---
+
+# Topic 5: Software Design Notations
+
+> [!abstract] Learning Outcomes (Topic 5, Lecture 13 Slide 3 & Lecture 14 Slide 2)
+> By the end of this topic, students should be able to:
+> 1. Explain the term **"model"** related to software design.
+> 2. Describe software design using different notations for **static** and **dynamic** views.
+> 3. Indicate the suitability of static and dynamic views for either **structured** or **object-oriented (OOP)** languages.
+
+## 5.1 Foundations of Models and Standard Design Notations
+
+### 5.1.1 Documenting Architecture and Design
+Across the entire software architecture and design discipline, engineering teams must answer one central question (Lecture 13, Slide 4):
+- **How do you document an architecture so that others can successfully use it, maintain it, and build a system from it?**
+
+Effective architecture and design documentation answers three framing questions:
+1. **What?** — What information should be documented?
+2. **So what?** — What notations should be used to describe that information?
+3. **Now what?** — How should that information be described in writing so that others can carry out their architecture-based work?
+
+### 5.1.2 Standard Notations as a Communication Medium
+Software analysts, architects, and designers must use **standard notations** to draw models and diagrams representing the components of software to be developed (Slide 6):
+- **Expression:** If engineers are to create designs, they must be able to express them unambiguously.
+- **Stakeholder Communication:** Standard notation acts as a shared **communication medium** among stakeholders.
+- **Audience Scoping:** End users are normally involved during the **analysis stage**, so only diagrams relevant to the analysis stage are revealed to users (whereas detailed implementation diagrams target designers and programmers).
+
+### 5.1.3 Reality, Models, and the Expressive-to-Informal Spectrum
+Consider describing a real-world city like **Kuala Lumpur** (Slide 7):
+- **Reality of Kuala Lumpur:** The physical city with all buildings, roads, traffic, and people.
+- **Model 1 — Street Map:** Abstracts roadways, landmarks, and districts for navigation.
+- **Model 2 — Public Transportation Map:** Abstracts rail lines (LRT, MRT, KTM, Monorail) and stations for transit routing.
+
+> [!info] Definition: Model (Slide 8)
+> A **model** is an **abstract representation of an existing reality or a reality to be created**—an image that abstracts from reality or serves as an abstracted representation of a system to be built.
+>
+> Models are specified using:
+> - **Modeling languages / notations** (graphical diagrams)
+> - **Textual descriptions** (specifications and constraints)
+
+Models span a spectrum from **expressive / formal** to **informal** (Slide 9):
+- **UML Class Models vs. UML Package Diagrams:**
+  - *Class models* provide a rich, expressive language for describing classes, attributes, operations, and their interrelationships.
+  - *Package diagrams* (e.g., nested packages `b` containing `b.a` [`b.a.F`, `b.a.G`] and `b.b` [`b.b.E`, `b.b.D`] connected to package `a` [`a.A`, `a.B`, `a.C`]) have a simple notation and a looser interpretation.
+- **Formal Specifications:** Critical systems (such as nuclear power plants) use **mathematical notations** for formal specification and verification.
+- **The Core Modeling Challenge:** Deciding *which* models to build and *how much detail* to include in them.
+
+### 5.1.4 Structural (Static) vs. Behavioural (Dynamic) Views Taxonomy
+Software design notations divide into **two primary categories** (Slides 5, 10–13):
+
+```mermaid
+flowchart TD
+    Root["Software Design Notations"]
+    Static["Structural Descriptions (Static Views)<br/>Does NOT show working flow; emphasizes objects,<br/>attributes, operations & static relationships"]
+    Dynamic["Behavioural Descriptions (Dynamic Views)<br/>Shows working flows & runtime behaviours;<br/>collaborations & object state changes"]
+
+    Root --> Static
+    Root --> Dynamic
+
+    Static --> S1["1: Class and Object Diagrams"]
+    Static --> S2["2: Component Diagrams"]
+    Static --> S3["3: Deployment Diagrams"]
+    Static --> S4["4: Class Responsibility Collaborator (CRC) Cards"]
+    Static --> S5["5: Entity-Relationship Diagrams (ERD)"]
+
+    Dynamic --> D1["1: Activity Diagrams"]
+    Dynamic --> D2["2: Collaboration Diagrams"]
+    Dynamic --> D3["3: Sequence Diagrams"]
+    Dynamic --> D4["4: State Transition and State-Chart Diagrams"]
+    Dynamic --> D5["5: Data Flow Diagrams (DFD)"]
+    Dynamic --> D6["6: Decision Tables and Diagrams"]
+```
+
+| Dimension | Structural Descriptions (Static View) | Behavioural Descriptions (Dynamic View) |
+| :--- | :--- | :--- |
+| **Focus** | Represents the **static structure** of the software; does **not** show the working flow of components. | Shows **working flows or behaviours** of software over time. |
+| **Core Emphasis** | Objects, attributes, operations, and static relationships. | Collaborations among objects and changes to the internal states of objects. |
+| **Representative Example** | UML Class Diagram (e.g., `Customer` class with attributes and methods). | UML Sequence Diagram (e.g., `MainMenu` $\to$ `CustForm` $\to$ `CustController` $\to$ `Customer` $\to$ `CustomerDA`). |
+
+---
+
+## 5.2 Class and Object Diagrams
+
+Both **Class Diagrams** and **Object Diagrams** depict static relationships across classes or instantiated objects (Lecture 13, Slide 14):
+- **Class Diagrams:** Typically show classes with **attributes**, **operations**, **visibility**, and **relationships** between classes.
+- **Object Diagrams:** A structural UML diagram providing a **snapshot** of the system at a specific point in time.
+
+### 5.2.1 Class Diagram Anatomy and Visibility Scopes
+A UML class diagram consists of a set of classes and a set of relationships between classes (Slides 15–16). Every class defines:
+- **Attributes:** What objects of the class **"know"** (data/state).
+- **Operations (Methods):** What objects of the class **"can do"** (behavior).
+
+```text
++-----------------------------------+
+|             MyClass               |  <-- Class name
++-----------------------------------+
+| +attribute1 : int                 |
+| -attribute2 : float               |  <-- Attributes
+| #attribute3 : Circle              |
++-----------------------------------+
+| +op1(in p1 : bool, in p2) : String|
+| -op2(input p3 : int) : float      |  <-- Methods
+| #op3(out p6) : Class6*            |
++-----------------------------------+
+```
+
+#### Visibility Modifiers and Access Rights (Slide 16)
+| Visibility Symbol | Scope | Definition | Same Class | Derived Classes | Any Other Class |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| **`+`** | **Public** | Attributes or operations are visible to other classes. | Yes | Yes | Yes |
+| **`-`** | **Private** | Attributes or operations can only be accessed inside the defining class. | Yes | No | No |
+| **`#`** | **Protected** | Special visibility scope applicable to inheritance hierarchies. | Yes | Yes | No |
+
+### 5.2.2 UML Class Relationship Types
+Slides 17–19 formalize the five foundational UML class diagram relationships:
+
+| Relationship | Semantics & Lifecycle Rules | UML Notation |
+| :--- | :--- | :--- |
+| **1. Inheritance (Generalization)** | Represents an **"is-a"** relationship; `Subclass1` and `Subclass2` are specializations of `SuperClass`. | Solid line with closed hollow triangle pointing to superclass (`SuperClass <|-- Subclass1`). |
+| **2. Simple Association** | A structural link between two peer classes (`Class1` and `Class2`). | Solid line connecting the two classes (`Class1 -- Class2`). |
+| **3. Aggregation** | A special type of association representing a **"part-of"** relationship (`Class2` is part of `Class1`). The child and parent **can exist independently**; many instances (`*`) of `Class2` can associate with `Class1`. | Hollow diamond on the whole (`Class1`) side (`Class1 "1" o-- "*" Class2`). |
+| **4. Composition** | A strict form of aggregation where parts are **destroyed when the whole is destroyed** ("live and die with `Class1`"). Child classes **cannot exist independently**. | Filled black diamond on the whole (`Class1`) side (`Class1 "1" *-- "*" Class2`). |
+| **5. Dependency** | Exists between two classes if changes to the definition of one (`Class2`) may cause changes to the other (`Class1`), **but not the other way around** (`Class1` depends on `Class2`). | Dashed line with open arrowhead pointing to the depended-upon class (`Class1 ..> Class2`). |
+
+```mermaid
+classDiagram
+    class SuperClass
+    class Subclass1
+    class Subclass2
+    SuperClass <|-- Subclass1 : "Inheritance (is-a)"
+    SuperClass <|-- Subclass2 : "Inheritance (is-a)"
+
+    class AssocA
+    class AssocB
+    AssocA -- AssocB : "Simple Association"
+
+    class AggWhole
+    class AggPart
+    AggWhole "1" o-- "*" AggPart : "Aggregation (independent)"
+
+    class CompWhole
+    class CompPart
+    CompWhole "1" *-- "*" CompPart : "Composition (dependent)"
+
+    class DepClient
+    class DepSupplier
+    DepClient ..> DepSupplier : "Dependency"
+```
+
+### 5.2.3 Worked Class Diagram Examples
+
+#### Example 1: GUI Window & Shape Hierarchy Class Diagram (Slide 20)
+Slide 20 annotates every major UML class diagram construct—**Note**, **Dependency**, **Boundary Class**, **Control Class**, **Association**, **Aggregation**, **Class**, **Attribute**, **Operation**, **Composition**, **Generalization**, and **Abstract Class** (`Shape`):
+
+```mermaid
+classDiagram
+    class Frame {
+        <<entity>>
+    }
+    class Event {
+        <<entity>>
+    }
+    class Window {
+        <<entity>>
+        +open()
+        +close()
+        +move()
+        +display()
+        +handleEvent()
+    }
+    note for Window "The main window of the application."
+
+    class DrawingContext {
+        <<control>>
+        +setPoint()
+        +clearScreen()
+        +getVerticalSize()
+        +getHorizontalSize()
+    }
+    class ConsoleWindow {
+        <<boundary>>
+    }
+    class DialogBox {
+        <<boundary>>
+    }
+    class DataController {
+        <<control>>
+    }
+    class Shape {
+        <<entity>>
+        +draw()*
+        +erase()*
+        +move()*
+        +resize()*
+    }
+    class Circle {
+        <<entity>>
+        -radius : float
+        -center : unsigned int
+        +area(in radius : float) : double
+        +circum()
+        +setCenter()
+        +setRadius()
+    }
+    class Rectangle {
+        <<entity>>
+    }
+    class Polygon {
+        <<entity>>
+    }
+    class Point {
+        <<entity>>
+    }
+
+    Frame <|-- Window : Generalization
+    Window ..> Event : Dependency
+    Window <|-- ConsoleWindow
+    Window <|-- DialogBox
+    Window -- DrawingContext : Association
+    DialogBox -- DataController : Association
+    Window "1" o-- "*" Shape : Aggregation
+    Shape <|-- Circle : Generalization
+    Shape <|-- Rectangle
+    Shape <|-- Polygon
+    Circle "1" *-- "*" Point : Composition
+```
+
+*(Note: `Circle` appears with the spelling `Cirlce` on Slide 20; `Shape` is italicized as an abstract class.)*
+
+#### Example 2: E-Commerce Online Order System Class Diagram (Slide 21)
+```mermaid
+classDiagram
+    class Customer {
+        -name : String
+        -address
+    }
+    class Order {
+        -date : date
+        -status : status
+        +calcSubTotal()
+        +calcTax()
+        +calcTotal()
+        +calcTotalWeight()
+    }
+    class OrderDetail {
+        -quantity
+        -taxStatus : String
+        +calcSubTotal()
+        +calcWeight()
+        +calcTax()
+    }
+    class Item {
+        -shippingWeight
+        -description : String
+        +getPriceForQuantity()
+        +getTax()
+        +inStock()
+    }
+    class Payment {
+        -amount : float
+    }
+    class Cash {
+        -cashTendered : float
+    }
+    class Check {
+        -name : String
+        -bankID : String
+        +authorized()
+    }
+    class Credit {
+        -number : String
+        -type : String
+        -expDate
+        +authorized()
+    }
+
+    Customer "1" -- "0..*" Order
+    Order "1" o-- "1..*" OrderDetail : "line item"
+    OrderDetail "0..*" -- "1" Item
+    Order "1" -- "1..*" Payment
+    Payment <|-- Cash
+    Payment <|-- Check
+    Payment <|-- Credit
+```
+
+### 5.2.4 Object Diagrams and Class vs. Object Comparison
+During analysis, a **class diagram** describes the general blueprint of a system, while **object diagrams act as test cases to verify the accuracy and completeness of the class diagram** (Slides 22–26).
+- **Instance Notation:** `objectName : ClassName` (underlined in UML; e.g., `Jaelson:Instructor`, `Monica:Student`, anonymous `:Student`, or untyped `BillClinton` / `someone:`), optionally showing concrete attribute values (e.g., `:Course` with `courseNo: csc340"`, `description: "OOAD"`).
+- **Recursive Department Example (Slide 22):** A `Department` class with a `1` to `0..*` self-aggregation (`subdepartment`) instantiates into `mathStat : Department` (`degree = both`) containing `statistics : Department` (`degree = both`) and `math : Department` (`degree = both`), which in turn contains two `appliedMath : Department` objects (`degree = graduate` and `degree = undergraduate`).
+- **Writer / Document Example (Slide 24):** Represents multiplicity constraints explicitly—`John:Writer` (`name = Jones`, `age = 35`) is linked to two distinct instances of `Document`: `Draft:Document` (`name = legal_proc`, `pageNumber = 54`) and `master:Document` (`name = legal`, `pageNumber = 32`).
+- **User / DataItem Example (Slide 25):** Makes abstract fields concrete for debugging and class discovery—`Joe:User` (`loginName="joe"`, `role="Student"`, `Item=true`, `Password="*******"`) uses `VideoGame:DataItem` (`type="Video Game"`, `id="0384398"`, `author="Monster"`, `year="3000"`).
+
+```mermaid
+flowchart TD
+    subgraph ObjEx["Object Diagram Snapshot Examples (Slides 22 & 24)"]
+        direction LR
+        subgraph DeptTree["Recursive Department Instance Snapshot"]
+            MS["mathStat : Department<br/>degree = both"]
+            ST["statistics : Department<br/>degree = both"]
+            MT["math : Department<br/>degree = both"]
+            AG["appliedMath : Department<br/>degree = graduate"]
+            AU["appliedMath : Department<br/>degree = undergraduate"]
+            MS --- ST
+            MS --- MT
+            MT --- AG
+            MT --- AU
+        end
+        subgraph WriterDocs["Writer-Document Instance Snapshot"]
+            JW["John : Writer<br/>name = Jones, age = 35"]
+            DD["Draft : Document<br/>name = legal_proc, pageNumber = 54"]
+            MD["master : Document<br/>name = legal, pageNumber = 32"]
+            JW --- DD
+            JW --- MD
+        end
+    end
+```
+
+#### Summary Comparison: Class Diagrams vs. Object Diagrams (Slide 26)
+| Dimension | Class Diagrams | Object Diagrams |
+| :--- | :--- | :--- |
+| **Purpose** | Focus on the static structure of a system, depicting classes, attributes, methods, and relationships. Provide a **blueprint** for classes and their organization. | Offer a snapshot of a specific system state by representing instances of classes and relationships at a **particular point in time**. |
+| **Elements Represented** | Classes, interfaces, associations, inheritance relationships, and other class-related concepts. Define the blueprint for creating objects. | **Instances** of classes, emphasizing real objects and their attribute values and links at a specific moment. |
+| **Use in Development Lifecycle** | Primarily used during the **design** phase to **plan** and **communicate** static structure before implementation. | Useful during **design**, and particularly handy for **illustrating** specific instances and links for testing or documentation. |
+| **Representation of Relationships** | Emphasize relationships between classes (associations, generalization, aggregation) at a conceptual level. | Emphasize relationships between specific instances, providing a concrete view of how objects collaborate or interact. |
+
+---
+
+## 5.3 Component Diagrams
+
+### 5.3.1 Component Notation, Ports, and Manifestation
+A **component diagram** shows the overall system architecture and the relationships among logical components (Slides 28–29):
+- **Component:** An executable module of a program consisting of all classes compiled into a single entity.
+- **Ports:** For components connected via ports (such as printer drivers), small **rectangles** are drawn on the edge of the component.
+- **Artifact & Manifestation (Slide 29):** Manifestation between an **artifact** (e.g., `CRSclient.jar`) and a **component** (`CRS Client`, requiring `CRS Service`) is drawn as a **general dashed line with an open arrowhead** directed from the artifact to the packageable element (component or package) and labeled with **`«manifest»`**.
+
+```mermaid
+flowchart BT
+    Jar["«artifact»<br/>CRSclient.jar"] -.->|"«manifest»"| Client["«component»<br/>CRS Client"]
+    Client ---|"Required Interface (Socket)"| Svc["CRS Service"]
+```
+
+### 5.3.2 Component Diagram Examples
+Slide 30 illustrates the **`id Video Store`** component diagram with **3 components** (`ReceiptGenerator`, `CardVerifier`, `Payment`), highlighting that `Payment` exposes **3 provided interfaces** (`IPayReimbursement`, `IPayAcceptance`, `IPayTracking`) and consumes **3 required interfaces** (`ICardVerifier`, `ICustomer`, `IRental`), alongside the explicit `«interface» ICardVerifier` contract:
+
+```mermaid
+flowchart LR
+    subgraph VideoStore["id Video Store Component Diagram (Slide 30)"]
+        direction LR
+        RG["«component»<br/>ReceiptGenerator"]
+        CV["«component»<br/>CardVerifier"]
+        PAY["«component»<br/>Payment"]
+        ICV["«interface» ICardVerifier<br/>+ checkNumberOfDigits() : boolean<br/>+ checkLeadingDigits() : boolean<br/>+ checkChecksum() : boolean"]
+        CUST["Required: ICustomer"]
+        RENT["Required: IRental"]
+        PR["Provided: IPayReimbursement"]
+        PA["Provided: IPayAcceptance"]
+
+        RG -.->|"Requires IPaymentTracking"| PAY
+        CV -->|"Provides ICardVerifier"| PAY
+        CV -.- ICV
+        PAY --- CUST
+        PAY --- RENT
+        PAY --- PR
+        PAY --- PA
+    end
+```
+
+---
+
+## 5.4 Deployment Diagrams
+
+### 5.4.1 Physical Nodes and Compiled Artifacts
+**Deployment diagrams** show the **physical components** of a system (Slide 32):
+- **Node (`:Server`):** Drawn as a 3D cuboid representing a physical computing resource (e.g., a computer or server).
+- **Artifact (`«artifact»`):** An executable module—**components after they have been compiled into executables**.
+
+### 5.4.2 Deployment Diagram Examples
+
+#### Example 1: Sample Deployment Diagram of an Internet System (Slide 33)
+`:Client` (hosting `«artifact» Browser`) communicates with `:Server` (hosting `«artifact» Internet Server` and `«artifact» Application Server`), which communicates externally with `«component» DatabaseSystem`:
+
+```mermaid
+flowchart LR
+    subgraph ClientN["«device» :Client"]
+        Br["«artifact» Browser"]
+    end
+    subgraph ServerN["«device» :Server"]
+        IS["«artifact» Internet Server"]
+        AS["«artifact» Application Server"]
+    end
+    DB["«component» DatabaseSystem"]
+
+    ClientN --- ServerN --- DB
+```
+
+#### Example 2: VideoStore Deployment (Slide 34 — 3 Nodes)
+```mermaid
+flowchart LR
+    subgraph ClientM["Client machine"]
+    end
+    subgraph AppSrv["Application server"]
+        C_Pay["«component» Component Model::Payment"]
+        C_RG["«component» Component Model::ReceiptGenerator"]
+        C_CV["«component» Component Model::CardVerifier"]
+    end
+    subgraph DBSrv["Database server"]
+    end
+    Exe["«artifact» VideoStore.exe"] -.->|"«deploy»"| ClientM
+    Xml["«artifact» scheme.xml"] -.->|"«deploy»"| DBSrv
+    ClientM ---|"1..* to 1"| AppSrv
+    AppSrv ---|"1 to 1"| DBSrv
+```
+
+#### Example 3: Hotel Management System Deployment Diagram (Slide 35)
+```mermaid
+flowchart LR
+    subgraph Workstation["«ClientWorkStation» PC"]
+        subgraph Win8["«OS» Windows 8"]
+            subgraph HMS["«ApplicationServer» HotelManagementServer"]
+                G["Guest"]
+                E["Employee"]
+                R["Room & Room Services"]
+                I["Inventory"]
+                Rest["Restaurant"]
+                S["Spa"]
+                T["Transport and entertainment"]
+                A["Accounts"]
+            end
+        end
+    end
+    Prn["«PrinterServer» ClientPrinter"]
+    DB["DatabaseServer"]
+
+    Workstation --- Prn
+    Workstation --- DB
+```
+
+---
+
+## 5.5 Class Responsibility Collaborator (CRC) Cards
+
+### 5.5.1 Purpose, Structure, and Dimensions
+A **Class Responsibility Collaborator (CRC) card** is a low-tech **brainstorming and design tool** (`15 cm x 8 cm` index card) used in object-oriented software development during **System Design Workshops**, **OOAD**, and **Team Collaboration** sessions (Slides 37–40):
+- **Class:** A set of objects that share common structure and behavior (*"what am I?"*).
+- **Responsibility:** Some behavior for which an object is held accountable (*"What do I know? What do I Do? What do I Decide?"*).
+- **Collaboration:** The process whereby several objects cooperate to provide higher-level behavior (*"Who do I interact with?"*, with a brief description of the purpose).
+- **Relation to UML:** CRC cards correspond to UML in analyzing object interactions within a use case scenario (which can later be drawn as a **sequence diagram**) and feed class responsibilities directly into the **design stage**.
+
+| Class Name: **Student** (Slide 38) | |
+| :--- | :--- |
+| **Responsibilities** | **Collaborators** |
+| Student number, Name, Address, Phone number; Enroll in a seminar; Drop a seminar; Request transcripts | `Seminar` |
+
+| Class Name: **Rental** (CRS Example, Slide 40) | |
+| :--- | :--- |
+| **Responsibilities** | **Collaborators** |
+| Provide list of cars rented by customers. | `Car` provides car details.<br/>`Customer` provides customers' details. |
+
+### 5.5.2 CRC Workshop Workflow and Team Roles
+Slides 41–42 outline the five-step CRC modeling session and collaborative team structure (adapted from Zenebe & Miao, 2001, involving **Users**, **Analyst**, **Programmer**, **Facilitator**, and **Designer**):
+
+```mermaid
+flowchart LR
+    S1["1: Brainstorm the classes<br/>Ask users to suggest possible classes;<br/>get people involved"] --> S2["2: Filter the classes<br/>Eliminate redundant, identify missing,<br/>recognize related classes"]
+    S2 --> S3["3: Define the data in each class<br/>Ensure all participants share<br/>the same meaning"]
+    S3 --> S4["4: Assign classes to participants<br/>Each person role-plays assigned classes"]
+    S4 --> S5["5: Run the scenarios<br/>Walk through each event, assign<br/>responsibilities & record collaborators"]
+```
+
+---
+
+## 5.6 Entity-Relationship Diagrams (ERD)
+
+### 5.6.1 Persistent Data Modeling and ERD vs. UML
+An **Entity-Relationship Diagram (ERD)** models **persistent data** to be stored in a system by representing data objects (**entities**, drawn as rectangles labeled with nouns such as `Customer`, `car`, `Rental`) and their **relationships** (labeled with **verbs** such as `Customer` *rents* `car` / *Rented by*) (Slide 44).
+
+| Dimension | ERD | UML |
+| :--- | :--- | :--- |
+| **Target Paradigm** | Dedicated to **structured** design/programming (such as C language). | Meant for **object-oriented** design; the UML class diagram represents ERD concepts in the OO paradigm. |
+| **Entity & Link Notation** | Uses entity icons to represent stereotypes; **multiplicity** shows minimum and maximum relationship bounds. | Classes act as entities, and connecting lines represent relationships among classes. |
+
+### 5.6.2 Car Rental System ERD Multiplicity Case Study
+Slide 46 illustrates how business rules dictate multiplicity bounds and aggregation vs. composition semantics in CRS:
+- **Multiplicity Rule:** Because a customer exists in the database when the customer makes **at least one rental (`1`)** and there is **no upper limit (`*`)**, write **`1..*`** near `Rental`. If rentals were capped at five cars per customer, write **`1..5`**. (If no maximum is indicated, it defaults to unlimited/infinite.)
+- **Composition vs. Aggregation:** **Composition** controls the life of the related entity (`Component` $\to$ `Car`), whereas **aggregation** does not (`Rental` $\circ$— `Car`).
+
+```mermaid
+classDiagram
+    class Customer
+    class Rental
+    class Car
+    class Component
+    class NormalCar
+    class SuvCar
+    class MpvCar
+
+    Customer "1" -- "1..*" Rental : "Makes >"
+    Rental o-- Car : Aggregation
+    Car *-- Component : Composition
+    Car <|-- NormalCar : Inheritance
+    Car <|-- SuvCar
+    Car <|-- MpvCar
+```
+
+### 5.6.3 Summary and Strategic Value of Structural Descriptions
+Slides 47–49 synthesize all five static view notations and their four core engineering benefits:
+
+| Static View | Description |
+| :--- | :--- |
+| **Class and Object Diagrams** | Show the relationships of classes and objects. |
+| **Component Diagrams** | Show the relationships of components. |
+| **CRC Cards** | Describe the components or classes, their responsibilities, and collaborating components. |
+| **Deployment Diagrams** | Show the relationships of physical nodes. |
+| **Entity-Relationship Diagrams (ERD)** | Conceptual model representing persistent data storage in information systems. |
+
+**Why Structural Descriptions Matter (Slides 48–49):**
+1. **Clarity in Design:** Provide a clear representation of components and relationships, aiding design decisions.
+2. **Communication:** Communicate system architecture across stakeholders, developers, and team members.
+3. **Early Detection of Design Issues:** Analyzing static structure early exposes potential flaws before coding begins.
+4. **Modularization:** Support modularization into well-defined, manageable components.
+
+---
+
+## 5.7 Activity Diagrams
+
+### 5.7.1 Control Flow and Code-Level Mapping
+**Activity diagrams** (Lecture 14, Slide 6) belong to the **behavioural descriptions (dynamic views)** family and illustrate **control flows** from one activity to other activities:
+- Can be used as early as during the **analysis stage**.
+- Detailed activity diagrams help programmers when writing source code to determine **calling of objects among classes**.
+- Especially effective at modeling the logic of **conditional structures and loops**.
+
+### 5.7.2 Worked Activity Diagram Examples
+
+#### Example 1: Library Book Borrowing UML Activity Diagram (Slide 7)
+```mermaid
+flowchart TD
+    Init((Initial)) --> A1["Inquiry about books"]
+    A1 --> A2["Check availability of book"]
+    A2 --> D1{"Available?"}
+    D1 -->|"Not available"| A_NA["Book not available"]
+    A_NA --> EndN(((End)))
+    D1 -->|"Available"| A3["Validate member"]
+    A3 --> D2{"Valid?"}
+    D2 -->|"Not valid"| A_Reg["Register member"]
+    A_Reg --> A5["Issue books"]
+    D2 -->|"Valid"| A4["Checking number of books issued to member"]
+    A4 --> D3{"Quota exceeded?"}
+    D3 -->|"maximum quota exceeded"| A_NotIssued["Book not issued"]
+    A_NotIssued --> A7["Update book status"]
+    D3 -->|"No"| A5
+    A5 --> A6["Add member, book, and issue detail"]
+    A6 --> A7
+    A7 --> EndN
+```
+
+#### Example 2: CRS Activity Diagram — Customer Rents a Car (Slide 8)
+**Use Case Steps:**
+1. When a customer wants to make a rental, the system must check whether the customer exists or not in order to proceed with the rental.
+2. If a customer is not found, add the record of the customer before confirming the car to be rented.
+3. Calculate the total payment.
+4. If there are more cars to be rented, add the next chosen car.
+5. If there are no more rentals, generate the grand total payment.
+
+```mermaid
+flowchart TD
+    Init((Initial node)) -->|"Rental::setRental"| A1["getCust (Customer::)"]
+    A1 --> D1{"Decision node"}
+    D1 -->|"[not found]"| A2["setCust (Customer::)"]
+    D1 -->|"[found]"| A3["setCar (Car::)"]
+    A2 --> A3
+    A3 --> A4["totalPay (Payment::)"]
+    A4 --> D2{"Decision node"}
+    D2 -->|"[more cars]"| A3
+    D2 -->|"[no more cars]"| A5["setPay (Payment::)"]
+    A5 --> EndN(((End node)))
+```
+
+---
+
+## 5.8 Collaboration (Communication) Diagrams
+
+### 5.8.1 Object Interactions, Links, and Navigability
+**Collaboration diagrams** (also known as **communications diagrams**, Slide 10) show the **interactions among objects/classes based on their links and messages**, emphasizing the **relationship between objects** and helping determine **class responsibilities and interfaces**.
+
+```mermaid
+flowchart LR
+    ActorCust["Actor :Customer"] -->|"1. setRentals"| ObjRent[":Rental"]
+    ObjRent -->|"2. getCust / 2.1. [not found]: setCust"| ObjCust[":Customer"]
+    ObjRent -->|"2.2. [found]: setCar (Navigability)"| ObjCar[":Car"]
+    ObjCar -->|"3.*[more cars]: setCar (Iteration)"| ObjCar
+    ObjCar -->|"4. totalPay, 5. setPay"| ObjPay[":Payment"]
+```
+
+---
+
+## 5.9 Sequence Diagrams
+
+### 5.9.1 Time-Ordered Messaging Across Analysis and Design
+**Sequence diagrams** (Slide 12) illustrate interactions among a group of objects with a focus on the **timing order of messages** sent among them:
+- Use the **vertical axis** to represent time visually—showing which messages are sent and when.
+- **Analysis Stage Usage:** Show messages **between actors and the system only**.
+- **Design Stage Usage:** Show **all objects involved in a scenario** represented by the diagram.
+
+### 5.9.2 CRS Sequence Diagram Example (Slide 13)
+Key notation elements: **Lifeline**, **Activation** bar, **Message**, **Condition for alternate flow** (`[found]`, `[not found]`), and **Iteration** (`*[more cars]`):
+
+```mermaid
+sequenceDiagram
+    actor CustActor as ":Customer (Actor)"
+    participant R as ":Rental"
+    participant C as ":Customer"
+    participant Car as ":Car"
+    participant P as ":Payment"
+
+    CustActor->>R: setRentals
+    activate R
+    R->>C: getCust
+    activate C
+    R->>C: "[not found]: setCust"
+    R->>Car: "[found]: setCar"
+    deactivate R
+    activate Car
+    Car->>Car: "*[more cars]: setCar"
+    deactivate C
+    Car->>P: totalPay
+    activate P
+    Car->>P: setPay
+    deactivate P
+    deactivate Car
+```
+
+---
+
+## 5.10 State Transition and State-Chart Diagrams
+
+### 5.10.1 States, Transitions, Events, and Activities
+**State transition and state-chart diagrams** (Slide 15) show the **control flow and changes of states** in a state machine:
+- Consist of **states**, **transitions**, **events**, and **activities**.
+- **Distinction vs. Activity Diagrams:** Activities that do **not** involve state changes are **not** included in the state machine diagram—whereas an activity diagram includes all related activities.
+
+### 5.10.2 CRS Car State-Chart vs. Activity Diagram Comparison (Slides 16–17)
+Zooming into the `setCar` activity of the CRS rental process reveals the state transitions of the `Car` object (`In Process` $\to$ `Rented` $\to$ `Available`):
+
+```mermaid
+stateDiagram-v2
+    [*] --> InProcess : "Car is rented"
+    InProcess --> Rented : "[startDate <= currentDate <= endDate] / setRental()"
+    Rented --> Available : "[endDate < currentDate] / setAvailability()"
+    Available --> [*] : "Car is returned"
+```
+
+### 5.10.3 Airport Check-In State Machine Example (Slide 18)
+Slide 18 depicts `processingAirportPassenger`, including a decision branch (`Issue with reservation` $\to$ `Send to airport travel agency` [Trigger] $\to$ Final) and parallel fork/join execution for `Print boarding pass` and `Receive baggage and print receipts` (with a `No baggage` bypass):
+
+```mermaid
+flowchart LR
+    subgraph AirportCheckIn["processingAirportPassenger (Slide 18)"]
+        direction LR
+        Init((Initial)) --> VR["Verify reservation"]
+        VR --> D1{"Decision"}
+        D1 -->|"Issue with reservation"| Agency["Send to airport travel agency (Trigger)"]
+        Agency --> EndN(((Final)))
+        D1 --> GP["Get preferences"]
+        GP --> ForkBar["=== Fork ==="]
+        ForkBar --> PBP["Print boarding pass"]
+        ForkBar --> D2{"Baggage?"}
+        D2 --> RBR["Receive baggage and print receipts"]
+        D2 -->|"No baggage"| D3{"Merge"}
+        RBR --> D3
+        PBP --> JoinBar["=== Join ==="]
+        D3 --> JoinBar
+        JoinBar --> GTD["Give passenger travel documents"]
+        GTD --> EndN
+    end
+```
+
+---
+
+## 5.11 Data Flow Diagrams (DFD)
+
+### 5.11.1 Structured Data Flow Abstractions and Rules
+**Data Flow Diagrams (DFDs)** (Slides 20–21) show **data flow among a set of processes**, including **inputs**, **outputs**, and **data storage**:
+- **Paradigm Suitability:** DFDs model software systems developed using a **structured programming language** (e.g., C), **not** object-oriented systems (where sequence diagrams are more suitable).
+- **Three Levels of Abstraction:**
+  1. **Context Diagram:** Highest abstraction level showing the entire system as one process and its external agents.
+  2. **DFD Level 0:** Shows the major sub-processes and details of the system in one level.
+  3. **DFD Level 1:** Shows the decomposition of a Level 0 process in greater detail, exposing internal data stores and data flows.
+
+> [!warning] Fundamental DFD Rule (Slide 21)
+> **All flow must begin or end at a processing step**, because data cannot transform on its own without being processed.
+> - **Wrong:** `Entity A -> Entity B` | **Right:** `Entity A -> Process -> Entity B` *(An entity cannot provide data to another entity without processing).*
+> - **Wrong:** `Entity A -> DataStore` | **Right:** `Entity A -> Process -> DataStore` *(Data cannot move directly from an entity to a data store without being processed).*
+> - **Wrong:** `DataStore -> Entity A` | **Right:** `DataStore -> Process -> Entity A` *(Data cannot move directly from a data store to an entity without being processed).*
+> - **Wrong:** `DataStore -> DataStore` | **Right:** `DataStore -> Process -> DataStore` *(Data cannot move directly between data stores without being processed).*
+
+### 5.11.2 CRS Context Diagram and Level 0 DFD (Slides 22–23)
+If CRS is implemented using a **structured language**, DFD models its data flow (whereas for an **OO approach**, sequence diagrams are preferred):
+
+```mermaid
+flowchart LR
+    subgraph CRS_Context["Context Diagram for CRS (Slide 22)"]
+        direction LR
+        Staff["Staff (External agent)"] -->|"Maintenance (Data flow)"| CRS["Car Rental System (CRS) (Process)"]
+        CRS <-->|"Rental (Realtime link)"| Cust["Customer (External agent)"]
+    end
+```
+
+```mermaid
+flowchart TD
+    subgraph CRS_Lvl0["DFD Level 0 for CRS (Slide 23)"]
+        direction TB
+        Staff["Staff"] -->|"Maintenance"| P1["1: Maintain car"]
+        P1 --> DS_Maint[("Maintenance (Data store)")]
+        P2["2: Produce car list"] --> DS_Maint
+        P2 --> DS_Car[("Car (Data store)")]
+        Cust["Customer"] --> P3["3: Update customer"]
+        P3 --> DS_Cust[("Customer (Data store)")]
+        Cust -->|"Rental"| P4["4: Rent car"]
+        DS_Cust --> P4
+        P4 --> DS_Rent[("Rental (Data store)")]
+    end
+```
+
+### 5.11.3 Worked Exercise: Lemonade Stall DFD Construction (Slides 24–34)
+Demonstrates the four-step DFD creation methodology on a **Lemonade Stall** (`0.0 Lemonade System`):
+1. **Step 1 — List and Categorize Activities (Slides 25–27):**
+   - *Sale:* Customer Order, Serve Product, Collect Payment
+   - *Production:* Produce Product, Store Product
+   - *Procurement:* Order Raw Materials, Pay for Raw Materials
+   - *Payroll:* Pay for Labor
+2. **Step 2 — Construct Context Level DFD (Slide 28):** Identifies external sources and sinks (`CUSTOMER`, `EMPLOYEE`, `VENDOR`) interacting with `0.0 Lemonade System`:
+
+```mermaid
+flowchart LR
+    CUST["CUSTOMER"] -->|"Order, Pay"| SYS["0.0 Lemonade System"]
+    SYS -->|"Product Served, Payment"| CUST
+    EMP["EMPLOYEE"] -->|"Time Worked"| SYS
+    SYS -->|"Production Schedule, Sales Forecast, Payment"| EMP
+    VEND["VENDOR"] -->|"Received Goods"| SYS
+    SYS -->|"Purchase Order, Payment"| VEND
+```
+
+3. **Step 3 — Construct Level 0 DFD (Slide 29):** Decomposes `0.0` into four logical subsystems (`1.0 Sale`, `2.0 Production`, `3.0 Procurement`, `4.0 Payroll`):
+
+```mermaid
+flowchart TD
+    CUST["CUSTOMER"] -->|"Customer Order, Pay"| P1["1.0 Sale"]
+    P1 -->|"Payment"| CUST
+    P1 -->|"Product Ordered"| P2["2.0 Production"]
+    P1 -->|"Sales Forecast"| EMP["EMPLOYEE"]
+    P2 -->|"Product Served"| CUST
+    P2 -->|"Production Schedule"| EMP
+    P2 -->|"Inventory"| P3["3.0 Procurement"]
+    P3 -->|"Order Decisions"| EMP
+    P3 -->|"Purchase Order, Payment"| VEND["VENDOR"]
+    VEND -->|"Received Goods"| P3
+    EMP -->|"Time Worked"| P4["4.0 Payroll"]
+    P4 -->|"Pay"| EMP
+```
+
+4. **Step 4 — Construct Level 1 DFDs (Slides 30–33):** Decomposes each Level 0 process and exposes explicit data stores:
+   - **Process `1.0 Sale` (Slide 30):**
+     - `1.1 Record Order`: takes `Customer Order` from `CUSTOMER` $\to$ writes `ORDER` store; exchanges `Served Order` with `2.1 Serve Product`.
+     - `1.2 Receive Payment`: takes `Payment` from `CUSTOMER` $\to$ writes `PAYMENT` store.
+     - `1.3 Produce Sales Forecast`: reads `ORDER` and `PAYMENT` (`Request for Forecast`) $\to$ outputs `Sales Forecast`.
+   - **Process `2.0 Production` (Slide 31):**
+     - `2.1 Serve Product`: reads `Product Order` from `ORDER` and updates `INVENTORY` (`Quantity Served`).
+     - `2.2 Produce Product`: reads `Production Schedule` and `RAW MATERIALS` (`Quantity Used`) $\to$ sends `Production Data` to `2.3 Store Product`.
+     - `2.3 Store Product`: records `Quantity Produced & Location Stored` into `INVENTORY`.
+   - **Process `3.0 Procurement` (Slide 32):**
+     - `3.1 Produce Purchase Order`: reads `Order Decision` $\to$ writes `PURCHASE ORDER` and sends order to `VENDOR`.
+     - `3.2 Receive Items`: accepts `Received Goods` from `VENDOR` $\to$ updates `RAW MATERIALS` (`Quantity On-Hand`) and `RECEIVED ITEMS` (`Quantity Received`).
+     - `3.3 Pay Vendor`: reads `RECEIVED ITEMS` (`Payment Approval`) and `PURCHASE ORDER` $\to$ sends `Payment` to `VENDOR`.
+   - **Process `4.0 Payroll` (Slide 33):**
+     - `4.1 Record Time Worked`: receives `Time Worked` from `EMPLOYEE` $\to$ writes `TIME CARDS`.
+     - `4.2 Calculate Payroll`: reads `TIME CARDS` (`Unpaid time cards`) and `Payroll Request` $\to$ writes `PAYROLL`.
+     - `4.3 Pay Employee`: reads `PAYROLL` (`Payment Approval`), `EMPLOYEE` (`Employee ID`), and records `PAYMENTS` $\to$ issues `Payment` to `EMPLOYEE`.
+
+5. **Process Decomposition Hierarchy (Slide 34):**
+
+```mermaid
+flowchart LR
+    C0["Context Level:<br/>0.0 Lemonade System"] --> L0_1["1.0 Sale"]
+    C0 --> L0_2["2.0 Production"]
+    C0 --> L0_3["3.0 Procurement"]
+    C0 --> L0_4["4.0 Payroll"]
+
+    L0_1 --> L1_1["1.1 Record Order"]
+    L0_1 --> L1_2["1.2 Receive Payment"]
+    L0_2 --> L2_1["2.1 Serve Product"]
+    L0_2 --> L2_2["2.2 Produce Product"]
+    L0_2 --> L2_3["2.3 Store Product"]
+    L0_3 --> L3_1["3.1 Produce Purchase Order"]
+    L0_3 --> L3_2["3.2 Receive Items"]
+    L0_3 --> L3_3["3.3 Pay Vendor"]
+    L0_4 --> L4_1["4.1 Record Time Worked"]
+    L0_4 --> L4_2["4.2 Calculate Payroll"]
+    L0_4 --> L4_3["4.3 Pay Employee"]
+```
+
+---
+
+## 5.12 Decision Tables and Diagrams
+
+### 5.12.1 Structure and Rules of Decision Tables
+**Decision tables and diagrams** (Slides 36–37) represent complex combinations of **conditions** and **actions** as an alternative/complement to diagrams:
+- We use **activity diagrams** to represent the *flow of objects*, **collaboration diagrams** to represent *interaction among objects*, and **decision tables** to represent *conditions and actions*.
+- **Table Layout (Slide 37):**
+  - List **conditions and actions in the rows**; list **rules in the columns** ($1 \dots n$).
+  - Mark **`Y`** (*Yes*) or **`N`** (*No*) in each Condition $\times$ Rule cell.
+  - Mark **`X`** to indicate an Action is triggered (and **`-`** when inactive) in each Action $\times$ Rule cell.
+
+### 5.12.2 CRS Rental Decision Table and Supermarket XYZ Exercise
+#### Example 1: Use Case — Customer Rents a Car (Slide 38)
+Two binary conditions yield $2^2 = 4$ rule combinations:
+
+| Conditions and Actions | Rule 1 | Rule 2 | Rule 3 | Rule 4 |
+| :--- | :---: | :---: | :---: | :---: |
+| **Conditions** | | | | |
+| Does customer exist? | `N` | `Y` | `Y` | `N` |
+| Is there more rental? | `Y` | `N` | `Y` | `N` |
+| **Actions** | | | | |
+| No action | — | `-` | — | — |
+| Add new customer | `X` | — | — | `X` |
+| Add rental | `X` | — | `X` | — |
+
+- *Trace for Rule 1:* Customer does not exist (`N`) $\to$ `Add new customer` first; there is a rental (`Y`) $\to$ `Add rental`.
+
+#### Exercise: Supermarket XYZ Loyalty Scheme (Slide 39)
+- **Scenario:** Supermarket XYZ has a loyalty scheme offered to all customers:
+  - **Loyalty card holders** enjoy the benefits of *either* **additional discounts** on all purchases *or* the acquisition of **loyalty points** (convertible into supermarket vouchers or partner scheme points).
+  - Customers **without a loyalty card** receive an **additional discount** *only if* they spend **more than RM100** on any one visit; otherwise only **special offers** offered to all customers apply.
+
+> [!tip]- Worked Solution: Supermarket XYZ Decision Table
+> Conditions: $C_1$: *Has loyalty card?* (`Y`/`N`); $C_2$: *Spends > RM100?* (`Y`/`N`); $C_3$: *Chooses discount over points?* (`Y`/`N`, relevant when $C_1 = \text{Y}$).
+>
+> | Conditions and Actions | Rule 1 | Rule 2 | Rule 3 | Rule 4 |
+> | :--- | :---: | :---: | :---: | :---: |
+> | **Conditions** | | | | |
+> | Has loyalty card? | `Y` | `Y` | `N` | `N` |
+> | Spends more than RM100? | — | — | `Y` | `N` |
+> | Chooses additional discount (vs. points)? | `Y` | `N` | — | — |
+> | **Actions** | | | | |
+> | Apply special offers (all customers) | `X` | `X` | `X` | `X` |
+> | Grant additional discount | `X` | — | `X` | — |
+> | Award loyalty points (for vouchers / partner points) | — | `X` | — | — |
+
+---
+
+## 5.13 Master Summary: Static vs. Dynamic Design Notations
+
+Slide 40 classifies all **11 software design notations** by view type, programming paradigm suitability, UML 2.0 membership, and SDLC stage:
+
+| View Category | Notation | Paradigm | UML 2.0 | SDLC Stage |
+| :--- | :--- | :---: | :---: | :---: |
+| **Static View** | **Class and object diagrams** | `O` (Object-oriented) | `Y` | `A, D` |
+| **Static View** | **Component diagrams** | `O` (Object-oriented) | `Y` | `D` |
+| **Static View** | **CRC Cards** | `S, O` (Structured & OO) | `N` | `A, D` |
+| **Static View** | **Deployment diagrams** | `O` (Object-oriented) | `Y` | `D` |
+| **Static View** | **Entity-Relationship Diagrams (ERD)** | `S` (Structured) | `N` | `A, D` |
+| **Dynamic View** | **Activity diagrams** | `O` (Object-oriented) | `Y` | `A, D` |
+| **Dynamic View** | **Collaboration diagrams** | `O` (Object-oriented) | `Y` | `A, D` |
+| **Dynamic View** | **Data flow diagrams (DFD)** | `S` (Structured) | `N` | `A, D` |
+| **Dynamic View** | **Decision tables and diagrams** | `S, O` (Structured & OO) | `N` | `A, D` |
+| **Dynamic View** | **Sequence diagrams** | `O` (Object-oriented) | `Y` | `A, D` |
+| **Dynamic View** | **State transition and state-chart diagrams** | `O` (Object-oriented) | `Y` | `D` |
+
+> [!note] Legend (Lecture 14, Slide 40)
+> - **Paradigm:** `S` = Structured, `O` = Object-oriented
+> - **UML 2.0:** `Y` = Yes, `N` = No
+> - **SDLC Stage:** `A` = Analysis, `D` = Design

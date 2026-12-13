@@ -71,6 +71,7 @@ ENV/
 # ==============================================================================
 # Temporary, Cache & Download Files
 # ==============================================================================
+/scratch/
 temp_*
 *.tmp
 *.temp
@@ -137,6 +138,8 @@ temp_extracted_content.md
 # Antigravity / AI Agent CLI Local Files
 # ==============================================================================
 # Note: Keep '.agents/' tracked (contains repository skills and rules)
+# Keep local Google Drive sync state (Drive IDs & hashes) strictly machine-local
+.agents/skills/gdrive-lecture-sync/manifest.json
 .antigravity/
 .antigravitycli/
 .gemini/
