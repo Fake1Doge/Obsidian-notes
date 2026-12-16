@@ -81,10 +81,7 @@ The accounting cycle consists of eight sequential, inviolable procedural steps e
    - A final trial balance containing exclusively permanent (real/balance sheet) accounts is prepared to ensure that the ledger remains in mathematical equilibrium prior to commencing transactions in the subsequent period.
 
 ### 1.1.3 The Continuous Nature of Financial Reporting Cycles
-Accounting is inherently cyclical. An enterprise cannot delay financial accounting until its eventual corporate liquidation; stakeholders require timely, periodic assessments of performance and solvency.
-
-> [!tip] Extra Notes: The Time Period (Periodicity) Assumption
-> Under the **Time Period Assumption** (Periodicity Principle), an organization's economic lifespan is divided into distinct artificial time intervals (fiscal months, quarters, half-years, or fiscal years). The eight-step accounting cycle is repeated continuously across each successive accounting period. This periodicity ensures that financial statements provide comparable, longitudinal benchmarks for evaluating organizational liquidity, solvency, and operational efficiency over time.
+Accounting is inherently cyclical. An enterprise cannot delay financial accounting until its eventual corporate liquidation; stakeholders require timely, periodic assessments of performance and solvency, so the eight-step accounting cycle is repeated continuously for each successive accounting period.
 
 ---
 
@@ -119,15 +116,7 @@ flowchart LR
 4. **Evaluates Efficiency and Performance Within Company**:
    - Records provide the empirical data necessary to assess departmental cost centers, product-line gross profit margins, return on invested capital, and managerial efficiency across operational divisions.
 5. **Maintains Evidence of a Company's Business Activities**:
-   - Formal accounting records serve as legally admissible historical evidence required for corporate tax filings (e.g., corporate income tax, sales tax, value-added tax), independent external audits, bank loan covenants, and regulatory compliance.
-
-### 1.2.2 Computer Science Synthesis: Accounting Records as Immutable Audit Logs & Event Sourcing
-In modern computer science and software architecture, the principles of accounting records directly inspire foundational system designs:
-
-> [!tip] Extra Notes: Enterprise Event Sourcing & Distributed Ledgers
-> - **The Journal as an Append-Only Event Log**: In event-sourced architectural patterns (such as those used in financial microservices, Kafka event streams, and blockchain distributed ledgers), state changes are never overwritten with destructive SQL `UPDATE` operations. Instead, each business transaction is recorded as an immutable, timestamped event in an append-only log—directly mirroring the **General Journal**.
-> - **The Ledger as a Materialized View**: The **General Ledger** corresponds to a *materialized view* computed by replaying or reducing the journal events into running account balances.
-> - **Double-Entry Validation as Invariant Verification**: Just as database transactions enforce ACID consistency and relational integrity constraints, double-entry equality ($\sum \text{Debits} = \sum \text{Credits}$) acts as a global system invariant that validates software execution correctness across multi-party settlements.
+   - Formal accounting records serve as legally admissible historical evidence required for corporate tax filings, independent external audits, bank loan covenants, and regulatory compliance.
 
 ---
 
@@ -168,14 +157,6 @@ flowchart TD
     GL --> LiabilityAccounts
     GL --> EquityAccounts
 ```
-
-### 1.3.2 The Chart of Accounts
-The **Chart of Accounts** is a structured, indexed directory listing every account title and unique account code utilized in the general ledger. Accounts are conventionally numbered according to their financial statement category:
-- **100–199**: Asset Accounts (Current and Non-Current Assets).
-- **200–299**: Liability Accounts (Current and Long-Term Obligations).
-- **300–399**: Owner's Equity Accounts (Capital Stock, Additional Paid-in Capital, Retained Earnings).
-- **400–499**: Operating Revenue Accounts.
-- **500–599**: Operating and Administrative Expense Accounts.
 
 ---
 
@@ -379,11 +360,6 @@ To observe the practical operation of double-entry rules, consider the selected 
         1/20  80,000 | 1/21  52,000
                      | 1/22   6,000
 ```
-
-> [!tip] Extra Notes: Compound Journal Entries
-> A journal entry that involves more than one debit and/or more than one credit is termed a **Compound Journal Entry**. Regardless of the number of accounts impacted (e.g., 1 debit and 2 credits, or 3 debits and 4 credits), the fundamental requirement remains absolute:
-> $$\sum \text{Debits} \equiv \sum \text{Credits}$$
-> Here: $\text{Debit (Building)} = \$36,000 \equiv \text{Credit (Cash)} \ [\$6,000] + \text{Credit (Notes Payable)} \ [\$30,000] = \$36,000$.
 
 ### 1.6.4 Transaction 4 (Jan 23): Purchase of Equipment on Account (Trade Credit)
 - **Transaction Event**: On January 23, Overnight Auto Service purchased shop tools and diagnostic machinery for $\$13,800$ on account (trade credit from vendor, payable within 30 to 60 days).
@@ -674,7 +650,7 @@ flowchart LR
 ## 2.1 The Nature, Purpose, and Mandate of Financial Reporting
 
 ### 2.1.1 The Four Mandatory Financial Statements
-Under the statutory authority of regulatory accounting bodies—including the **Financial Accounting Standards Board (FASB)** under U.S. GAAP, the **International Accounting Standards Board (IASB)** under IFRS, and corporate securities commissions (such as the U.S. SEC)—every public enterprise is legally mandated to prepare and publish four fundamental financial statements at predictable intervals (quarterly via Form 10-Q and annually via Form 10-K):
+Under accounting and financial regulatory rules (U.S. GAAP), public companies are required to prepare and report four basic financial statements:
 
 ```mermaid
 flowchart TD
@@ -719,7 +695,7 @@ flowchart LR
 ```
 
 ### 2.2.1 The Revenue Recognition Principle
-Under U.S. GAAP (ASC 606) and IFRS 15, revenue is recognized when it is **earned and realizable**, which occurs when performance obligations are satisfied by transferring promised goods or services to the customer:
+Under GAAP, revenue is recognized when it is **earned and realizable**, which occurs when goods or services are delivered to the customer:
 - **Cash Received Prior to Delivery**: If an enterprise receives cash upfront before fulfilling services (e.g., software license subscriptions, airline tickets), it records a liability titled **Unearned Revenue** (Deferred Revenue), *not* revenue. Revenue is recognized only as services are delivered.
 - **Delivery Prior to Cash Receipt**: When goods are delivered on credit, revenue is immediately recognized on the Income Statement, and an asset (**Accounts Receivable**) is established on the Balance Sheet.
 
@@ -962,13 +938,13 @@ Fixed assets represent long-term capital investments deployed in operating the e
   $$\mathbf{Net\ PPE = Gross\ Plant\ and\ Equipment - Accumulated\ Depreciation}$$
 
 ### 3.2.3 Valuation Conventions: Historical Cost vs. Book Value vs. Market Value
-Under U.S. GAAP and IFRS, assets are primarily recorded at **Historical Cost** (the transaction price paid when acquired). However, financial statement book values generally differ significantly from current market values due to three drivers:
+Under GAAP, assets are primarily recorded at **Historical Cost** (the transaction price paid when acquired). However, financial statement book values generally differ significantly from current market values due to three drivers:
 
 | Valuation Driver | Accounting Reality & Discrepancy Mechanism | Financial Consequence |
 | :--- | :--- | :--- |
 | **1. Historical Cost Convention** | Assets are recorded at the dollar price paid at historical acquisition dates. GAAP prohibits upward revaluations of physical property based on market speculation. | Long-held real estate (e.g., land purchased decades ago) is severely understated on the balance sheet relative to prevailing commercial market values. |
 | **2. Depreciation Arbitrariness** | Accumulated depreciation reflects statutory and tax-driven accounting formulas (e.g., straight-line amortization over an arbitrary 10-year period) rather than actual economic or market value deterioration. | A corporate building or precision machine may appreciate or retain functionality while its balance sheet book value declines toward salvage value (\$0). |
-| **3. Non-Capitalized Intangibles** | Highly valuable economic assets—including intellectual property, algorithmic trade secrets, brand recognition, and engineering human capital—cannot be recognized on the balance sheet unless acquired via third-party acquisition. | Tech companies often trade at enterprise market values far exceeding their balance sheet accounting book values. |
+| **3. Non-Capitalized Intangibles** | Valuable economic assets—such as brand recognition, patents, and customer relationships—are not recorded on the balance sheet unless purchased from another firm. | Market value of the firm can significantly exceed its accounting book value. |
 
 > [!note] Lower of Cost or Market (LCM) Exception
 > Cash equivalents and marketable securities are held at the **lower of cost or fair market value**, marking them to prevailing market conditions to reflect immediate liquid realizable value.
@@ -1276,8 +1252,8 @@ The formal indirect method presentation reorganizes these variances into corpora
 | **Net increase (decrease) in cash during the year** | | **\$(4.50)** |
 | **Cash Balance as of December 31, 2023 (Ending Cash)** | | **\$90.00** |
 
-> [!note] Analytical Footnote on Net Income Reconciliation
-> Note that Table 3.4 in the course lecture presents Operating Activities Net Income as $\$204.75\text{M}$, yielding Operating Cash Flow of $\$173.25\text{M}$. When compared with Table 3.1 ($248.85\text{M}$), this demonstrates how variations in tax accounting and non-operating items are reconciled within formal SEC filings. In both scenarios, the cash variance reconciles to the exact $-\$4.50\text{ million}$ cash delta.
+> [!note] Extra Note (Not in Lecture Slides): Reconciliation Between Lecture Tables
+> Table 3.4 in the lecture slides uses Net Income of $\$204.75\text{M}$ (yielding CFO of $\$173.25\text{M}$), whereas Table 3.1 earlier in the deck lists Net Income as $\$248.85\text{M}$ (due to different textbook edition tax rates). In both tables, the final cash change reconciles to $-\$4.50\text{ million}$.
 
 ---
 
@@ -1795,11 +1771,8 @@ Liquidity ratios evaluate whether a firm can pay its short-term bills on time. L
 
 4. **Equity Multiplier Ratio**: Measures dollars of total assets on the balance sheet for every dollar of equity financing:
    $$\text{Equity Multiplier} = \frac{\text{Total Assets}}{\text{Total Equity}} = \frac{\text{Total Assets}}{\text{Common Stockholders' Equity}}$$
-
-> [!tip] Extra Notes: Algebraic Identity Linking Capital Structure Ratios
-> All three leverage measures are mathematically equivalent transformations of one another:
-> $$\text{Equity Multiplier} = \frac{1}{1 - \text{Debt Ratio}} = \text{Debt-to-Equity Ratio} + 1$$
-> For Boswell: $\text{Equity Multiplier} = \frac{1}{1 - 0.538} \approx 2.16$. As a firm increases its debt ratio, its equity multiplier rises, amplifying both returns and losses to equity holders.
+   - **Relationship Among All Three Measures**:
+     $$\text{Equity Multiplier} = \frac{1}{1 - \text{Debt Ratio}} = \text{Debt-to-Equity Ratio} + 1$$
 
 ---
 
