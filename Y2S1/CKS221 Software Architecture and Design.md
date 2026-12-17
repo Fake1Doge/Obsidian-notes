@@ -6200,49 +6200,113 @@ Demonstrates the four-step DFD creation methodology on a **Lemonade Stall** (`0.
 
 ```mermaid
 flowchart LR
-    CUST["CUSTOMER"] -->|"Order, Pay"| SYS["0.0 Lemonade System"]
-    SYS -->|"Product Served, Payment"| CUST
-    EMP["EMPLOYEE"] -->|"Time Worked"| SYS
-    SYS -->|"Production Schedule, Sales Forecast, Payment"| EMP
+    CUST["CUSTOMER"] -->|"Order"| SYS(("0.0 Lemonade System"))
+    CUST -->|"Payment"| SYS
+    SYS -->|"Product Served"| CUST
+    SYS -->|"Sales Forecast"| EMP["EMPLOYEE"]
+    SYS -->|"Pay"| EMP
+    EMP -->|"Production Schedule"| SYS
+    EMP -->|"Time Worked"| SYS
     VEND["VENDOR"] -->|"Received Goods"| SYS
-    SYS -->|"Purchase Order, Payment"| VEND
+    SYS -->|"Payment"| VEND
+    SYS -->|"Purchase Order"| VEND
 ```
 
 3. **Step 3 — Construct Level 0 DFD (Slide 29):** Decomposes `0.0` into four logical subsystems (`1.0 Sale`, `2.0 Production`, `3.0 Procurement`, `4.0 Payroll`):
 
 ```mermaid
 flowchart TD
-    CUST["CUSTOMER"] -->|"Customer Order, Pay"| P1["1.0 Sale"]
-    P1 -->|"Payment"| CUST
-    P1 -->|"Product Ordered"| P2["2.0 Production"]
+    CUST["CUSTOMER"] -->|"Customer Order"| P1(("1.0 Sale"))
+    CUST -->|"Payment"| P1
+    P1 -->|"Product Ordered"| P2(("2.0 Production"))
     P1 -->|"Sales Forecast"| EMP["EMPLOYEE"]
     P2 -->|"Product Served"| CUST
-    P2 -->|"Production Schedule"| EMP
-    P2 -->|"Inventory"| P3["3.0 Procurement"]
-    P3 -->|"Order Decisions"| EMP
-    P3 -->|"Purchase Order, Payment"| VEND["VENDOR"]
-    VEND -->|"Received Goods"| P3
-    EMP -->|"Time Worked"| P4["4.0 Payroll"]
+    EMP -->|"Production Schedule"| P2
+    P3(("3.0 Procurement")) -->|"Inventory"| P2
+    EMP -->|"Order Decisions"| P3
+    VEND["VENDOR"] -->|"Received Goods"| P3
+    P3 -->|"Purchase Order"| VEND
+    P3 -->|"Payment"| VEND
+    EMP -->|"Time Worked"| P4(("4.0 Payroll"))
     P4 -->|"Pay"| EMP
 ```
 
 4. **Step 4 — Construct Level 1 DFDs (Slides 30–33):** Decomposes each Level 0 process and exposes explicit data stores:
    - **Process `1.0 Sale` (Slide 30):**
-     - `1.1 Record Order`: takes `Customer Order` from `CUSTOMER` $\to$ writes `ORDER` store; exchanges `Served Order` with `2.1 Serve Product`.
-     - `1.2 Receive Payment`: takes `Payment` from `CUSTOMER` $\to$ writes `PAYMENT` store.
-     - `1.3 Produce Sales Forecast`: reads `ORDER` and `PAYMENT` (`Request for Forecast`) $\to$ outputs `Sales Forecast`.
+     - `1.1 Record Order`: takes external `Customer Order` and reads data store `CUSTOMER` $\to$ writes `ORDER`.
+     - `1.2 Receive Payment`: takes external `Payment` and reads `ORDER` (`Served Order`, spelled `Severed Order` on slide) $\to$ writes `PAYMENT`.
+     - `1.3 Produce Sales Forecast`: takes external `Request for Forecast` and reads `ORDER` and `PAYMENT` $\to$ outputs `Sales Forecast`.
+
+```mermaid
+flowchart LR
+    InCO["Customer Order"] --> P11(("1.1 Record Order"))
+    DS_Cust[("CUSTOMER")] --> P11
+    P11 --> DS_Ord[("ORDER")]
+    DS_Ord -->|"Served Order"| P12(("1.2 Receive Payment"))
+    InPay["Payment"] --> P12
+    P12 --> DS_Pay[("PAYMENT")]
+    DS_Ord --> P13(("1.3 Produce Sales Forecast"))
+    DS_Pay --> P13
+    InReq["Request for Forecast"] --> P13
+    P13 --> OutSF["Sales Forecast"]
+```
+
    - **Process `2.0 Production` (Slide 31):**
-     - `2.1 Serve Product`: reads `Product Order` from `ORDER` and updates `INVENTORY` (`Quantity Served`).
-     - `2.2 Produce Product`: reads `Production Schedule` and `RAW MATERIALS` (`Quantity Used`) $\to$ sends `Production Data` to `2.3 Store Product`.
-     - `2.3 Store Product`: records `Quantity Produced & Location Stored` into `INVENTORY`.
+     - `2.1 Serve Product`: takes external `Product Order` and reads `ORDER` $\to$ updates `ORDER` (`Quantity Served`, spelled `Quantity Severed` on slide).
+     - `2.2 Produce Product`: takes external `Production Schedule` and reads `RAW MATERIALS` $\to$ updates `RAW MATERIALS` (`Quantity Used`) and sends `Production Data` to `2.3 Store Product`.
+     - `2.3 Store Product`: receives `Production Data` $\to$ updates `INVENTORY` (`Quantity Produced & Location Stored`).
+
+```mermaid
+flowchart LR
+    InPO["Product Order"] --> P21(("2.1 Serve Product"))
+    DS_Ord2[("ORDER")] --> P21
+    P21 -->|"Quantity Served"| DS_Ord2
+    InPS["Production Schedule"] --> P22(("2.2 Produce Product"))
+    DS_RM[("RAW MATERIALS")] --> P22
+    P22 -->|"Quantity Used"| DS_RM
+    P22 -->|"Production Data"| P23(("2.3 Store Product"))
+    P23 -->|"Quantity Produced & Location Stored"| DS_Inv[("INVENTORY")]
+```
+
    - **Process `3.0 Procurement` (Slide 32):**
-     - `3.1 Produce Purchase Order`: reads `Order Decision` $\to$ writes `PURCHASE ORDER` and sends order to `VENDOR`.
-     - `3.2 Receive Items`: accepts `Received Goods` from `VENDOR` $\to$ updates `RAW MATERIALS` (`Quantity On-Hand`) and `RECEIVED ITEMS` (`Quantity Received`).
-     - `3.3 Pay Vendor`: reads `RECEIVED ITEMS` (`Payment Approval`) and `PURCHASE ORDER` $\to$ sends `Payment` to `VENDOR`.
+     - `3.1 Produce Purchase Order`: takes external `Order Decision` and reads `RAW MATERIALS` (`Quantity On-Hand`) $\to$ writes `PURCHASE ORDER`.
+     - `3.2 Receive Items`: takes external `Received Goods` and reads `PURCHASE ORDER` $\to$ updates `RAW MATERIALS` (`Quantity Received`), writes `RECEIVED ITEMS`, and sends `Payment Approval` to `3.3 Pay Vendor`.
+     - `3.3 Pay Vendor`: receives `Payment Approval` and reads `RECEIVED ITEMS` and `VENDOR` $\to$ outputs `Payment`.
+
+```mermaid
+flowchart LR
+    InOD["Order Decision"] --> P31(("3.1 Produce Purchase Order"))
+    DS_RM3[("RAW MATERIALS")] -->|"Quantity On-Hand"| P31
+    P31 --> DS_PO[("PURCHASE ORDER")]
+    DS_PO --> P32(("3.2 Receive Items"))
+    InRG["Received Goods"] --> P32
+    P32 -->|"Quantity Received"| DS_RM3
+    P32 --> DS_RI[("RECEIVED ITEMS")]
+    P32 -->|"Payment Approval"| P33(("3.3 Pay Vendor"))
+    DS_RI --> P33
+    DS_Vend[("VENDOR")] --> P33
+    P33 --> OutPay3["Payment"]
+```
+
    - **Process `4.0 Payroll` (Slide 33):**
-     - `4.1 Record Time Worked`: receives `Time Worked` from `EMPLOYEE` $\to$ writes `TIME CARDS`.
-     - `4.2 Calculate Payroll`: reads `TIME CARDS` (`Unpaid time cards`) and `Payroll Request` $\to$ writes `PAYROLL`.
-     - `4.3 Pay Employee`: reads `PAYROLL` (`Payment Approval`), `EMPLOYEE` (`Employee ID`), and records `PAYMENTS` $\to$ issues `Payment` to `EMPLOYEE`.
+     - `4.1 Record Time Worked`: takes external `Time Worked` and reads `EMPLOYEE` (`Employee ID`) $\to$ writes `TIME CARDS`.
+     - `4.2 Calculate Payroll`: takes external `Payroll Request` and reads `EMPLOYEE` and `TIME CARDS` (`Unpaid time cards`) $\to$ writes `PAYROLL` and sends `Payment Approval` to `4.3 Pay Employee`.
+     - `4.3 Pay Employee`: receives `Payment Approval` and reads `PAYROLL` $\to$ writes `PAYMENTS` and outputs `Payment`.
+
+```mermaid
+flowchart LR
+    InTW["Time Worked"] --> P41(("4.1 Record Time Worked"))
+    DS_Emp[("EMPLOYEE")] -->|"Employee ID"| P41
+    P41 --> DS_TC[("TIME CARDS")]
+    InPR["Payroll Request"] --> P42(("4.2 Calculate Payroll"))
+    DS_Emp --> P42
+    DS_TC -->|"Unpaid time cards"| P42
+    P42 --> DS_PR[("PAYROLL")]
+    P42 -->|"Payment Approval"| P43(("4.3 Pay Employee"))
+    DS_PR --> P43
+    P43 --> DS_Pays[("PAYMENTS")]
+    P43 --> OutPay4["Payment"]
+```
 
 5. **Process Decomposition Hierarchy (Slide 34):**
 
